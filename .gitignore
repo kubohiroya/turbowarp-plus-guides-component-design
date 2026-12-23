@@ -1,0 +1,4 @@
+node_modules/
+app-base/
+__pycache__/
+docs/*

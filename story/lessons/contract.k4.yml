@@ -1,0 +1,403 @@
+{
+  "kamishibai": "4.0",
+  "stage": {
+    "width": 480,
+    "height": 360,
+    "mode": "short",
+    "fit": "contain"
+  },
+  "presentation": {
+    "layout": "chat",
+    "history": true,
+    "chatTitle": "プラとモコ",
+    "speakers": {
+      "Pura": {
+        "name": "プラ",
+        "side": "left"
+      },
+      "Moko": {
+        "name": "モコ",
+        "side": "right"
+      }
+    }
+  },
+  "inlineStyles": {
+    "keyword": {
+      "color": "#1d4ed8",
+      "fontWeight": "bold"
+    },
+    "important": {
+      "fontWeight": "bold"
+    }
+  },
+  "variables": {
+    "title": "名前と入出力の約束",
+    "summary": "部品の名前、3入力と出力変数を明示し、境界で結果を予想する。",
+    "motivation_title": "問い・予想",
+    "feature_title": "しくみ",
+    "practice_title": "実習",
+    "more_title": "比較・振り返り"
+  },
+  "scenes": {
+    "motivation": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n1 ",
+                    {
+                      "variable": "motivation_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "星集めとクイズで得点を計算したい。名前が「計算」だけだと何を渡すのか分からない。",
+          "waitFor": "advance",
+          "anchor": "contract-motivation-1",
+          "styles": [
+            "moko"
+          ]
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "「得点を計算する (個数) (単価) (上限)」と名前を付けよう。今回の入力は0〜100の整数と約束する。",
+          "waitFor": "advance",
+          "anchor": "contract-motivation-2",
+          "styles": [
+            "pura"
+          ]
+        }
+      },
+      {
+        "goto": "feature"
+      }
+    ],
+    "feature": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n2 ",
+                    {
+                      "variable": "feature_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "Scratchのマイブロックは結果をレポーターブロックとして返せないよね。",
+          "waitFor": "advance",
+          "anchor": "contract-feature-1",
+          "styles": [
+            "moko"
+          ]
+        }
+      },
+      {
+        "Pura.say": {
+          "text": [
+            "そう。スプライトだけの変数「結果」「状態」に書く約束にするよ。今回は正しい入力だけを使い、入力検証は第11単元で足す。関数講座の知識を部品の",
+            {
+              "span": {
+                "text": "契約",
+                "style": "keyword"
+              }
+            },
+            "に応用しよう。"
+          ],
+          "waitFor": "advance",
+          "anchor": "contract-feature-2",
+          "styles": [
+            "pura"
+          ]
+        }
+      },
+      {
+        "goto": "practice"
+      }
+    ],
+    "practice": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n3 ",
+                    {
+                      "variable": "practice_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "個数4、単価3、上限10なら、結果は12か10か？",
+          "waitFor": "advance",
+          "anchor": "contract-practice-1",
+          "styles": [
+            "moko"
+          ]
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "実習を開始。結果10・状態OKを予想したら確認し、「上限を10にする」の10を15に置換して再実行。定義を変更せず結果12になるか見る。",
+          "waitFor": "advance",
+          "anchor": "contract-practice-2",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "puraSend"
+          }
+        }
+      },
+      {
+        "goto": "more"
+      }
+    ],
+    "more": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n4 ",
+                    {
+                      "variable": "more_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "上限10なら10、15なら12。入力と結果が見えるから、他の人も同じ呼出しを書けるね。",
+          "waitFor": "advance",
+          "anchor": "contract-more-1",
+          "styles": [
+            "moko"
+          ]
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "個数0・上限0も別々に試す。「結果」「状態」以外を書き換える必要があるか、契約を一文で記録しよう。",
+          "waitFor": "advance",
+          "anchor": "contract-more-2",
+          "styles": [
+            "pura"
+          ]
+        }
+      }
+    ]
+  },
+  "bubbleStyles": {
+    "pura": {
+      "fillColor": "#cfe2ff"
+    },
+    "moko": {
+      "fillColor": "#d3f1c8"
+    }
+  },
+  "textStyles": {
+    "heading": {
+      "background": "#343c78",
+      "color": "#ffffff",
+      "size": 115,
+      "align": "center"
+    }
+  },
+  "assets": {
+    "PuraExplain": {
+      "kind": "costume",
+      "target": "Pura",
+      "name": "PuraExplain"
+    },
+    "MokoThink": {
+      "kind": "costume",
+      "target": "Moko",
+      "name": "MokoThink"
+    },
+    "board": {
+      "kind": "backdrop",
+      "name": "board"
+    },
+    "Heading": {
+      "kind": "costume",
+      "target": "Heading",
+      "name": "Heading"
+    }
+  },
+  "actors": {
+    "Pura": "PuraExplain",
+    "Moko": "MokoThink",
+    "Heading": "Heading"
+  },
+  "cover": {
+    "backdrop": "board"
+  },
+  "controls": {
+    "keymaps": {
+      "tutorial": {
+        "ArrowLeft": "history.previousAction",
+        "ArrowRight": "navigation.nextAction",
+        "ArrowUp": "history.previousScene",
+        "ArrowDown": "navigation.nextScene"
+      }
+    }
+  }
+}

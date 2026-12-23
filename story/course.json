@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "id": "component-design",
+  "title": "プラとモコの再利用のための部品づくり講座",
+  "summary": "星集めとクイズを題材に、シンプルな設計、部品の契約・テスト・移植を学び、二つの作品で使える部品を作る。",
+  "lessons": [
+    {
+      "id": "simplicity",
+      "topic": "ちょうどよいシンプルさ",
+      "source": "lessons/simplicity.k4.yml",
+      "presentation": "lessons/simplicity.presentation.json"
+    },
+    {
+      "id": "responsibility",
+      "topic": "一つの部品、一つの仕事",
+      "source": "lessons/responsibility.k4.yml",
+      "presentation": "lessons/responsibility.presentation.json"
+    },
+    {
+      "id": "contract",
+      "topic": "名前と入出力の約束",
+      "source": "lessons/contract.k4.yml",
+      "presentation": "lessons/contract.presentation.json"
+    },
+    {
+      "id": "local-state",
+      "topic": "値を渡し、内部の状態を守る",
+      "source": "lessons/local-state.k4.yml",
+      "presentation": "lessons/local-state.presentation.json"
+    },
+    {
+      "id": "small-test",
+      "topic": "部品だけを小さく試す",
+      "source": "lessons/small-test.k4.yml",
+      "presentation": "lessons/small-test.presentation.json"
+    },
+    {
+      "id": "parameter",
+      "topic": "二つの用途を見て引数にする",
+      "source": "lessons/parameter.k4.yml",
+      "presentation": "lessons/parameter.presentation.json"
+    },
+    {
+      "id": "different-jobs",
+      "topic": "同じ形でも違う仕事",
+      "source": "lessons/different-jobs.k4.yml",
+      "presentation": "lessons/different-jobs.presentation.json"
+    },
+    {
+      "id": "needed-only",
+      "topic": "本当に必要になってから足す",
+      "source": "lessons/needed-only.k4.yml",
+      "presentation": "lessons/needed-only.presentation.json"
+    },
+    {
+      "id": "dependency",
+      "topic": "依存を見えるようにする",
+      "source": "lessons/dependency.k4.yml",
+      "presentation": "lessons/dependency.presentation.json"
+    },
+    {
+      "id": "replaceable",
+      "topic": "同じ約束なら交換できる",
+      "source": "lessons/replaceable.k4.yml",
+      "presentation": "lessons/replaceable.presentation.json"
+    },
+    {
+      "id": "invalid-input",
+      "topic": "エラーと境界条件を決める",
+      "source": "lessons/invalid-input.k4.yml",
+      "presentation": "lessons/invalid-input.presentation.json"
+    },
+    {
+      "id": "two-clients",
+      "topic": "二つの利用側で変更を確かめる",
+      "source": "lessons/two-clients.k4.yml",
+      "presentation": "lessons/two-clients.presentation.json"
+    },
+    {
+      "id": "instructions",
+      "topic": "使い方と制約を残す",
+      "source": "lessons/instructions.k4.yml",
+      "presentation": "lessons/instructions.presentation.json"
+    },
+    {
+      "id": "transfer",
+      "topic": "部品を別の作品に渡す",
+      "source": "lessons/transfer.k4.yml",
+      "presentation": "lessons/transfer.presentation.json"
+    },
+    {
+      "id": "capstone",
+      "topic": "二つの作品で使える部品を完成させる",
+      "source": "lessons/capstone.k4.yml",
+      "presentation": "lessons/capstone.presentation.json"
+    }
+  ],
+  "extras": [
+    {
+      "href": "component-lab.html",
+      "label": "部品の配布・使い方と総合実習"
+    },
+    {
+      "href": "english.html",
+      "label": "English companion"
+    }
+  ]
+}
