@@ -89,23 +89,25 @@ def check(browser, unit):
                 for _ in range(10):
                     if advanced(): return
                     stage.wait_for_timeout(500)
-            # Use the displayed tap affordance first; keyboard requires actual focus
-            # in the pop-out stage or the guide.
-            hint = stage.get_by_text('タップで次へ', exact=True)
-            if hint.count() and hint.last.is_visible():
+            # The DSL cursor surface is the real pointer target layered over the
+            # guide's accessible transcript. Click the visible surface, not a
+            # text node underneath it (which would not receive pointer events).
+            surface = stage.locator('[data-dsl4-cursor-surface="true"] canvas:visible').last
+            if surface.count():
                 try:
-                    hint.last.click(timeout=3000)
+                    surface.click(timeout=5000)
                     wait_next()
                 except Exception as e:
-                    print('Tap hint:', str(e), flush=True)
+                    print('Tap cursor surface:', str(e), flush=True)
             if not advanced():
-                line = stage.get_by_text(expected, exact=True)
-                if line.count() and line.last.is_visible():
-                    try:
-                        line.last.click(timeout=3000)
+                hint = stage.get_by_text('タップで次へ', exact=True)
+                if hint.count() and hint.last.is_visible():
+                    # Act at the actual on-screen hint location; a cursor canvas
+                    # overlay may receive the real click instead of the DOM node.
+                    box = hint.last.bounding_box()
+                    if box:
+                        stage.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
                         wait_next()
-                    except Exception as e:
-                        print('Tap line:', str(e), flush=True)
             if not advanced():
                 stage.keyboard.press('Space')
                 wait_next()
