@@ -46,8 +46,13 @@ def check(browser, unit):
             if len(context.pages) > 1:
                 break
             if not clicked and run.count() and run.first.is_visible() and run.first.is_enabled():
-                run.first.click()
-                clicked = True
+                try:
+                    run.first.click(timeout=1500)
+                    clicked = True
+                except Exception as e:
+                    # Loading/review overlays can temporarily cover the launcher.
+                    # Recheck the actual state rather than force-clicking through.
+                    print(ident, 'waiting for stage launcher:', str(e).splitlines()[0], flush=True)
             page.wait_for_timeout(1000)
         assert len(context.pages) > 1, 'public Editor did not open stage'
         stage = context.pages[-1]
