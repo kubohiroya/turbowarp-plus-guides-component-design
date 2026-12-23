@@ -37,25 +37,32 @@ def check(browser, unit):
         page.goto(editor_url, wait_until='domcontentloaded', timeout=90000)
         review = page.get_by_role('button', name=re.compile('すべて有効にして実行|Enable all|Allow all'))
         run = page.get_by_role('button', name='実行画面を開く', exact=True)
-        clicked = False
-        # Only the published course's declared Kamishibai extension is involved.
-        for _ in range(90):
+        # Let loading, automatic execution and the stage-layout restoration settle.
+        # Some Editor layouts render the stage in the original tab rather than a popup.
+        stage = None
+        for tick in range(60):
             if review.count() and review.first.is_visible():
                 print('Confirm course extension review', flush=True)
-                review.first.click()
+                review.first.click(timeout=5000)
             if len(context.pages) > 1:
+                stage = context.pages[-1]
                 break
-            if not clicked and run.count() and run.first.is_visible() and run.first.is_enabled():
-                try:
-                    run.first.click(timeout=1500)
-                    clicked = True
-                except Exception as e:
-                    # Loading/review overlays can temporarily cover the launcher.
-                    # Recheck the actual state rather than force-clicking through.
-                    print(ident, 'waiting for stage launcher:', str(e).splitlines()[0], flush=True)
+            if expected in page.locator('body').inner_text(timeout=3000) and page.locator('canvas').count():
+                stage = page
+                break
+            if tick == 12 or tick == 25 or tick == 40:
+                if run.count() and run.first.is_visible() and run.first.is_enabled():
+                    try:
+                        run.first.click(timeout=8000)
+                    except Exception as e:
+                        print(ident, 'stage launcher:', str(e).splitlines()[0], flush=True)
             page.wait_for_timeout(1000)
-        assert len(context.pages) > 1, 'public Editor did not open stage'
-        stage = context.pages[-1]
+        if stage is None:
+            page.screenshot(path=str(OUT/(ident+'-launcher.png')))
+            (OUT/(ident+'-launcher.txt')).write_text(page.locator('body').inner_text(), encoding='utf-8')
+            print('Launcher text:', page.locator('body').inner_text()[:1600], flush=True)
+            print('Open pages:', [p.url for p in context.pages], flush=True)
+            raise AssertionError('public Editor did not show a stage: ' + ident)
         stage.wait_for_load_state('domcontentloaded')
         stage.locator('canvas').first.wait_for(timeout=90000)
         def readable():
@@ -113,7 +120,13 @@ def check(browser, unit):
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     try:
+        failures = []
         for unit in SELECTED:
-            check(browser, unit)
+            try:
+                check(browser, unit)
+            except Exception as exc:
+                print('FAIL', unit['id'], str(exc), flush=True)
+                failures.append(unit['id'])
+        assert not failures, 'Failed published openings or interactions: ' + ', '.join(failures)
     finally:
         browser.close()
