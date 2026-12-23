@@ -71,11 +71,36 @@ def check(browser, unit):
         if ident == 'simplicity':
             next_text = manifest['sections'][0]['steps'][1]['text']
             stage.bring_to_front()
-            stage.keyboard.press('Space')
-            for _ in range(12):
-                if next_text in stage.locator('body').inner_text(): break
-                stage.wait_for_timeout(500)
-            assert next_text in stage.locator('body').inner_text(), 'conversation did not advance'
+            def advanced():
+                return next_text in stage.locator('body').inner_text()
+            def wait_next():
+                for _ in range(10):
+                    if advanced(): return
+                    stage.wait_for_timeout(500)
+            # Use the displayed tap affordance first; keyboard requires actual focus
+            # in the pop-out stage or the guide.
+            hint = stage.get_by_text('タップで次へ', exact=True)
+            if hint.count() and hint.last.is_visible():
+                try:
+                    hint.last.click(timeout=3000)
+                    wait_next()
+                except Exception as e:
+                    print('Tap hint:', str(e), flush=True)
+            if not advanced():
+                line = stage.get_by_text(expected, exact=True)
+                if line.count() and line.last.is_visible():
+                    try:
+                        line.last.click(timeout=3000)
+                        wait_next()
+                    except Exception as e:
+                        print('Tap line:', str(e), flush=True)
+            if not advanced():
+                stage.keyboard.press('Space')
+                wait_next()
+            stage.screenshot(path=str(OUT/'simplicity-after-next.png'))
+            (OUT/'simplicity-after-next.txt').write_text(stage.locator('body').inner_text(), encoding='utf-8')
+            print('After next:', stage.locator('body').inner_text()[:1800], flush=True)
+            assert advanced(), 'conversation did not advance'
         print('PASS published opening:', ident, flush=True)
     finally:
         context.close()
