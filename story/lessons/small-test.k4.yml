@@ -1,0 +1,394 @@
+{
+  "kamishibai": "4.0",
+  "stage": {
+    "width": 480,
+    "height": 360,
+    "mode": "short",
+    "fit": "contain"
+  },
+  "presentation": {
+    "layout": "chat",
+    "history": true,
+    "chatTitle": "プラとモコ",
+    "speakers": {
+      "Pura": {
+        "name": "プラ",
+        "side": "left"
+      },
+      "Moko": {
+        "name": "モコ",
+        "side": "right"
+      }
+    }
+  },
+  "inlineStyles": {
+    "keyword": {
+      "color": "#1d4ed8",
+      "fontWeight": "bold"
+    },
+    "important": {
+      "fontWeight": "bold"
+    }
+  },
+  "variables": {
+    "title": "部品だけを小さく試す",
+    "summary": "通常・ゼロ・上限の独立テストを行い、期待値の誤りと実装の誤りを区別する。",
+    "motivation_title": "問い・予想",
+    "feature_title": "しくみ",
+    "practice_title": "実習",
+    "more_title": "比較・振り返り"
+  },
+  "scenes": {
+    "motivation": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n1 ",
+                    {
+                      "variable": "motivation_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "星集めのゲームを毎回全部遊ばないと、部品が正しいか分からない？",
+          "waitFor": "advance",
+          "anchor": "small-test-motivation-1",
+          "styles": [
+            "moko"
+          ]
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "部品だけに入力を渡して、期待値と結果を比べればよい。通常、ゼロ、上限を超える例の3つを用意したよ。",
+          "waitFor": "advance",
+          "anchor": "small-test-motivation-2",
+          "styles": [
+            "pura"
+          ]
+        }
+      },
+      {
+        "goto": "feature"
+      }
+    ],
+    "feature": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n2 ",
+                    {
+                      "variable": "feature_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "テストの期待値は、部品を動かした結果から写せばいい？",
+          "waitFor": "advance",
+          "anchor": "small-test-feature-1",
+          "styles": [
+            "moko"
+          ]
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "契約から独立に計算しよう。誤った実装の結果を期待値にすると、間違いを見逃すよ。こうした部品の約束を検査するのが契約テスト。",
+          "waitFor": "advance",
+          "anchor": "small-test-feature-2",
+          "styles": [
+            "pura"
+          ]
+        }
+      },
+      {
+        "goto": "practice"
+      }
+    ],
+    "practice": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n3 ",
+                    {
+                      "variable": "practice_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "3つのテスト中1つの期待値だけ間違えると成功・失敗は何件？",
+          "waitFor": "advance",
+          "anchor": "small-test-practice-1",
+          "styles": [
+            "moko"
+          ]
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "成功3・失敗0を確認。最初の比較ブロック内の期待値6を7へ。成功2・失敗1を確かめ、6に戻して成功3を確認。",
+          "waitFor": "advance",
+          "anchor": "small-test-practice-2",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "puraSend"
+          }
+        }
+      },
+      {
+        "goto": "more"
+      }
+    ],
+    "more": [
+      {
+        "stage": "board"
+      },
+      {
+        "Pura.show": {
+          "skin": "PuraExplain",
+          "x": -85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Moko.show": {
+          "skin": "MokoThink",
+          "x": 85,
+          "y": -95,
+          "scale": 22
+        }
+      },
+      {
+        "Heading.show": {
+          "skin": "Heading",
+          "x": 0,
+          "y": 146,
+          "scale": 100
+        }
+      },
+      {
+        "Heading.setText": {
+          "style": "heading",
+          "text": {
+            "interpolate": {
+              "join": [
+                {
+                  "variable": "title"
+                },
+                {
+                  "join": [
+                    "\n4 ",
+                    {
+                      "variable": "more_title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "失敗は「結果と期待が違う」という知らせで、いつも実装が悪いとは限らないね。",
+          "waitFor": "advance",
+          "anchor": "small-test-more-1",
+          "styles": [
+            "moko"
+          ]
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "追加の境界例（上限と積が等しい）を一件書き足そう。入力 (5,2,10)、期待10。追加した根拠も記録する。",
+          "waitFor": "advance",
+          "anchor": "small-test-more-2",
+          "styles": [
+            "pura"
+          ]
+        }
+      }
+    ]
+  },
+  "bubbleStyles": {
+    "pura": {
+      "fillColor": "#cfe2ff"
+    },
+    "moko": {
+      "fillColor": "#d3f1c8"
+    }
+  },
+  "textStyles": {
+    "heading": {
+      "background": "#343c78",
+      "color": "#ffffff",
+      "size": 115,
+      "align": "center"
+    }
+  },
+  "assets": {
+    "PuraExplain": {
+      "kind": "costume",
+      "target": "Pura",
+      "name": "PuraExplain"
+    },
+    "MokoThink": {
+      "kind": "costume",
+      "target": "Moko",
+      "name": "MokoThink"
+    },
+    "board": {
+      "kind": "backdrop",
+      "name": "board"
+    },
+    "Heading": {
+      "kind": "costume",
+      "target": "Heading",
+      "name": "Heading"
+    }
+  },
+  "actors": {
+    "Pura": "PuraExplain",
+    "Moko": "MokoThink",
+    "Heading": "Heading"
+  },
+  "cover": {
+    "backdrop": "board"
+  },
+  "controls": {
+    "keymaps": {
+      "tutorial": {
+        "ArrowLeft": "history.previousAction",
+        "ArrowRight": "navigation.nextAction",
+        "ArrowUp": "history.previousScene",
+        "ArrowDown": "navigation.nextScene"
+      }
+    }
+  }
+}

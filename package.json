@@ -1,0 +1,16 @@
+{
+  "name": "turbowarp-plus-guides-component-design",
+  "private": true,
+  "scripts": {
+    "build": "python3 scripts/build.py && pura-guides prepare && pura-guides build && python3 scripts/glossary.py",
+    "test": "python3 scripts/test.py"
+  },
+  "dependencies": {
+    "@kubohiroya/turbowarp-kamishibai-app": "4.0.125",
+    "@kubohiroya/turbowarp-plus-guides-template": "0.5.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  }
+}

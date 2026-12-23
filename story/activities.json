@@ -1,0 +1,755 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "simplicity-check",
+      "lesson": "simplicity",
+      "anchor": "simplicity-more-2",
+      "version": 1,
+      "type": "single",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "prompt": "2つの実装を比べるとき、何を優先する？",
+      "options": [
+        {
+          "id": "1",
+          "label": "同じ要求を満たし理解しやすい構成",
+          "feedback": "同じ要求を満たした上で理解と変更のしやすさを比べる。必要な検証は削らない。"
+        },
+        {
+          "id": "2",
+          "label": "とにかくブロック数が最少",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "3",
+          "label": "可能な条件をすべて先に追加",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        }
+      ],
+      "answer": [
+        "1"
+      ],
+      "hints": [
+        "今必要な要求を満たし、理解・変更しやすい構成を選ぶ原則。短さそのものが目的ではない。"
+      ],
+      "retry": "実習で変更前後を再確認しよう。",
+      "explanation": "同じ要求を満たした上で理解と変更のしやすさを比べる。必要な検証は削らない。",
+      "terms": [
+        "KISS原則"
+      ]
+    },
+    {
+      "id": "simplicity-practice",
+      "lesson": "simplicity",
+      "anchor": "simplicity-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "個数を3、0、6に変更して再実行し、簡単・複雑の結果と分岐を比べる。 単価を2から3へ変更するなら、どこを変える？ 両方で結果をそろえ、変更箇所と理由を記録しよう。",
+      "rubric": "3入力の結果と、単価変更に必要な箇所を示し、必要な条件を消さない理由を説明できる。",
+      "record": "入力・変更箇所・実行前の予想・実際の結果・理由を作品または画面とともに記録する。総合実習では部品と二作品、説明、テスト表、利用者確認を添える。"
+    },
+    {
+      "id": "responsibility-check",
+      "lesson": "responsibility",
+      "anchor": "responsibility-more-2",
+      "version": 1,
+      "type": "single",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "prompt": "表示の色や文言だけを変えたい。優先して変えるのは？",
+      "options": [
+        {
+          "id": "1",
+          "label": "得点計算の式",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "2",
+          "label": "表示を担当する部品",
+          "feedback": "表示側の責務だけを変更すれば、得点規則は保持できる。"
+        },
+        {
+          "id": "3",
+          "label": "すべての部品",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        }
+      ],
+      "answer": [
+        "2"
+      ],
+      "hints": [
+        "部品が担当する仕事と、担当しない仕事の境界。"
+      ],
+      "retry": "実習で変更前後を再確認しよう。",
+      "explanation": "表示側の責務だけを変更すれば、得点規則は保持できる。",
+      "terms": [
+        "責務"
+      ]
+    },
+    {
+      "id": "responsibility-practice",
+      "lesson": "responsibility",
+      "anchor": "responsibility-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "「表示する」の接頭語を Score: に変更し、得点と表示を比較する。 次は計算する部品の×2を×4へ。表示のコードを変更せず得点12を表示できるか確かめよう。",
+      "rubric": "表示変更で得点が不変、計算変更で表示が追従することを確かめ、二つの責務を説明できる。",
+      "record": "入力・変更箇所・実行前の予想・実際の結果・理由を作品または画面とともに記録する。総合実習では部品と二作品、説明、テスト表、利用者確認を添える。"
+    },
+    {
+      "id": "contract-check",
+      "lesson": "contract",
+      "anchor": "contract-more-2",
+      "version": 1,
+      "type": "single",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "prompt": "4個×3点、上限10のとき結果は？",
+      "options": [
+        {
+          "id": "1",
+          "label": "12",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "2",
+          "label": "10",
+          "feedback": "契約により積と上限の小さい方、つまり10になる。"
+        },
+        {
+          "id": "3",
+          "label": "0",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        }
+      ],
+      "answer": [
+        "2"
+      ],
+      "hints": [
+        "利用側と部品の間で共有する、入力条件、結果、変更する状態、使い方の約束。"
+      ],
+      "retry": "実習で変更前後を再確認しよう。",
+      "explanation": "契約により積と上限の小さい方、つまり10になる。",
+      "terms": [
+        "契約"
+      ]
+    },
+    {
+      "id": "contract-practice",
+      "lesson": "contract",
+      "anchor": "contract-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "個数4・単価3・上限10で実行し、上限を15に変えて再実行する。 個数0・上限0も別々に試す。「結果」「状態」以外を書き換える必要があるか、契約を一文で記録しよう。",
+      "rubric": "入力・出力・前提・変更するローカル変数を記録し、上限と0の例を予想して確かめられる。",
+      "record": "入力・変更箇所・実行前の予想・実際の結果・理由を作品または画面とともに記録する。総合実習では部品と二作品、説明、テスト表、利用者確認を添える。"
+    },
+    {
+      "id": "local-state-check",
+      "lesson": "local-state",
+      "anchor": "local-state-more-2",
+      "version": 1,
+      "type": "single",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "prompt": "Aの値を後で使うには、Bを呼ぶ前に何をする？",
+      "options": [
+        {
+          "id": "1",
+          "label": "結果を利用側の変数に保存する",
+          "feedback": "出力変数は次の呼出しで上書きされる。必要な値を直後に保存する。"
+        },
+        {
+          "id": "2",
+          "label": "結果を全スプライト用に変える",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "3",
+          "label": "何もしない",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        }
+      ],
+      "answer": [
+        "1"
+      ],
+      "hints": [
+        "部品内部の状態を利用側から直接操作させず、定めた入口と結果を使う設計。"
+      ],
+      "retry": "実習で変更前後を再確認しよう。",
+      "explanation": "出力変数は次の呼出しで上書きされる。必要な値を直後に保存する。",
+      "terms": [
+        "カプセル化"
+      ]
+    },
+    {
+      "id": "local-state-practice",
+      "lesson": "local-state",
+      "anchor": "local-state-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "A・Bを連続呼出しし、Aの単価を2から3へ変えてA結果・B結果を見る。 Bを追加したのにAの結果が変わらない理由を、引数・内部変数・利用側の保存変数に分けて説明しよう。",
+      "rubric": "連続呼出しでA結果とB結果を保持し、共有変数、ローカル変数、同一スプライト内の呼出しを区別する。",
+      "record": "入力・変更箇所・実行前の予想・実際の結果・理由を作品または画面とともに記録する。総合実習では部品と二作品、説明、テスト表、利用者確認を添える。"
+    },
+    {
+      "id": "small-test-check",
+      "lesson": "small-test",
+      "anchor": "small-test-more-2",
+      "version": 1,
+      "type": "single",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "prompt": "期待値は何から決める？",
+      "options": [
+        {
+          "id": "1",
+          "label": "実装を一度動かした出力",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "2",
+          "label": "契約と具体的な計算",
+          "feedback": "独立した期待値でないと実装と一緒に同じ誤りを含む恐れがある。"
+        },
+        {
+          "id": "3",
+          "label": "成功件数を増やしやすい数値",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        }
+      ],
+      "answer": [
+        "2"
+      ],
+      "hints": [
+        "利用側の演出を切り離し、部品が決めた入力・出力の約束を満たすかを確かめるテスト。"
+      ],
+      "retry": "実習で変更前後を再確認しよう。",
+      "explanation": "独立した期待値でないと実装と一緒に同じ誤りを含む恐れがある。",
+      "terms": [
+        "契約テスト"
+      ]
+    },
+    {
+      "id": "small-test-practice",
+      "lesson": "small-test",
+      "anchor": "small-test-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "3件を実行し、最初の期待値6を7に変えて失敗を起こし、戻して再実行する。 追加の境界例（上限と積が等しい）を一件書き足そう。入力 (5,2,10)、期待10。追加した根拠も記録する。",
+      "rubric": "3件の初期結果、期待値を誤らせた結果、復元、追加した境界1件の根拠を示す。",
+      "record": "入力・変更箇所・実行前の予想・実際の結果・理由を作品または画面とともに記録する。総合実習では部品と二作品、説明、テスト表、利用者確認を添える。"
+    },
+    {
+      "id": "parameter-check",
+      "lesson": "parameter",
+      "anchor": "parameter-more-2",
+      "version": 1,
+      "type": "single",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "prompt": "クイズ側だけ単価を変えるには？",
+      "options": [
+        {
+          "id": "1",
+          "label": "共通部品内で定数を書き換える",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "2",
+          "label": "クイズ側で渡す単価を変える",
+          "feedback": "変わる要件は利用側から入力として渡す。"
+        },
+        {
+          "id": "3",
+          "label": "無関係の設定を引数に追加する",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        }
+      ],
+      "answer": [
+        "2"
+      ],
+      "hints": [
+        "同じ責務の処理で用途によって変わる値を、引数として利用側から指定できるようにすること。"
+      ],
+      "retry": "実習で変更前後を再確認しよう。",
+      "explanation": "変わる要件は利用側から入力として渡す。",
+      "terms": [
+        "パラメータ化"
+      ]
+    },
+    {
+      "id": "parameter-practice",
+      "lesson": "parameter",
+      "anchor": "parameter-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "固定と引数版の結果を比べ、クイズ側の単価3を4にして再実行する。 星の上限を5にしたい。利用側の引数だけを変えて確認し、部品に設定を増やさない理由を説明する。",
+      "rubric": "固定値と引数版を二用途で比較し、単価・上限変更が一方の利用側だけに反映されると示す。",
+      "record": "入力・変更箇所・実行前の予想・実際の結果・理由を作品または画面とともに記録する。総合実習では部品と二作品、説明、テスト表、利用者確認を添える。"
+    },
+    {
+      "id": "different-jobs-check",
+      "lesson": "different-jobs",
+      "anchor": "different-jobs-more-2",
+      "version": 1,
+      "type": "single",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "prompt": "今は式が同じだが別々に変更される二規則は？",
+      "options": [
+        {
+          "id": "1",
+          "label": "一つの設定値に統合する",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "2",
+          "label": "変更理由を調べ、規則を分離する",
+          "feedback": "同じ見た目は同じ責務を保証しない。"
+        },
+        {
+          "id": "3",
+          "label": "将来の全規則を一つの条件に入れる",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        }
+      ],
+      "answer": [
+        "2"
+      ],
+      "hints": [
+        "同じ知識・規則を複数箇所に重ねない考え方。見た目が似ていても別の規則なら無理に統合しない。"
+      ],
+      "retry": "実習で変更前後を再確認しよう。",
+      "explanation": "同じ見た目は同じ責務を保証しない。",
+      "terms": [
+        "DRY原則"
+      ]
+    },
+    {
+      "id": "different-jobs-practice",
+      "lesson": "different-jobs",
+      "anchor": "different-jobs-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "問倍率を2から3へ変え、星別・問別と星共通・問共通の結果を比べる。 共通版の星呼出しでは独立した倍率2を渡す。どの知識なら共有し、どの規則なら分離するかを図にしよう。",
+      "rubric": "差が生じる具体例を実行し、同じ知識の重複と別規則の偶然の一致を説明する。",
+      "record": "入力・変更箇所・実行前の予想・実際の結果・理由を作品または画面とともに記録する。総合実習では部品と二作品、説明、テスト表、利用者確認を添える。"
+    },
+    {
+      "id": "needed-only-check",
+      "lesson": "needed-only",
+      "anchor": "needed-only-more-2",
+      "version": 1,
+      "type": "single",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "prompt": "ボーナスがまだ要求されていないとき、何をする？",
+      "options": [
+        {
+          "id": "1",
+          "label": "すべての設定を先に追加",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "2",
+          "label": "今の要求を満たす最小の設計とテストを用意",
+          "feedback": "将来用の設定はコストと不具合の原因になることがある。"
+        },
+        {
+          "id": "3",
+          "label": "上限の検証を削除",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        }
+      ],
+      "answer": [
+        "2"
+      ],
+      "hints": [
+        "まだ要求されていない機能を先回りして追加しない考え方。必要になった時点で設計・検証する。"
+      ],
+      "retry": "実習で変更前後を再確認しよう。",
+      "explanation": "将来用の設定はコストと不具合の原因になることがある。",
+      "terms": [
+        "YAGNI原則"
+      ]
+    },
+    {
+      "id": "needed-only-practice",
+      "lesson": "needed-only",
+      "anchor": "needed-only-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "方式0と1で必要な結果・多機能結果を比較し、上限を守る版を選ぶ。 本当にボーナス要求が来た場合、上限の前か後かを決めてから契約と境界テストを更新する。今は方式を0へ戻す。",
+      "rubric": "未依頼モードによる不一致を示し、要望・契約・テストの順で追加を検討する理由を説明する。",
+      "record": "入力・変更箇所・実行前の予想・実際の結果・理由を作品または画面とともに記録する。総合実習では部品と二作品、説明、テスト表、利用者確認を添える。"
+    },
+    {
+      "id": "dependency-check",
+      "lesson": "dependency",
+      "anchor": "dependency-more-2",
+      "version": 1,
+      "type": "single",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "prompt": "部品が必要とする値を移植先に知らせる最善の方法は？",
+      "options": [
+        {
+          "id": "1",
+          "label": "変数名を推測してもらう",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "2",
+          "label": "必要な値を引数や依存一覧に明記",
+          "feedback": "必要なものを利用側が確認できるようにする。"
+        },
+        {
+          "id": "3",
+          "label": "すべての変数を共有する",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        }
+      ],
+      "answer": [
+        "2"
+      ],
+      "hints": [
+        "ある部品の動作に必要な値、他の部品、メッセージ、環境などとの関係。"
+      ],
+      "retry": "実習で変更前後を再確認しよう。",
+      "explanation": "必要なものを利用側が確認できるようにする。",
+      "terms": [
+        "依存関係"
+      ]
+    },
+    {
+      "id": "dependency-practice",
+      "lesson": "dependency",
+      "anchor": "dependency-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "隠れ単価2→5の前後の暗黙版・明示版を比較し、5を7へ変更する。 最後の明示版の引数を7へ変更して、結果の変化が入力から説明できるか確認。必要な変数と前提を部品仕様に書こう。",
+      "rubric": "暗黙前後・明示前後を記録し、値・メッセージ・必要なスプライトの依存を明記できる。",
+      "record": "入力・変更箇所・実行前の予想・実際の結果・理由を作品または画面とともに記録する。総合実習では部品と二作品、説明、テスト表、利用者確認を添える。"
+    },
+    {
+      "id": "replaceable-check",
+      "lesson": "replaceable",
+      "anchor": "replaceable-more-2",
+      "version": 1,
+      "type": "single",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "prompt": "別の実装に交換できる判断基準は？",
+      "options": [
+        {
+          "id": "1",
+          "label": "見た目が同じ",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "2",
+          "label": "名前だけ同じ",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "3",
+          "label": "入力・結果・副作用の契約が同じでテストも通る",
+          "feedback": "名前や一例だけで判断せず、契約と境界を検証する。"
+        }
+      ],
+      "answer": [
+        "3"
+      ],
+      "hints": [
+        "同じ入力条件・結果・副作用の契約を満たす実装を、利用側を壊さず交換できる性質。"
+      ],
+      "retry": "実習で変更前後を再確認しよう。",
+      "explanation": "名前や一例だけで判断せず、契約と境界を検証する。",
+      "terms": [
+        "交換可能性"
+      ]
+    },
+    {
+      "id": "replaceable-practice",
+      "lesson": "replaceable",
+      "anchor": "replaceable-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "個数を2、4、0に変え、上限を積と等しくしたケースも試す。 代替部品Bの小さい場合の結果に+1を入れて一例を再実行し、比較で差が見つかることを確かめて戻そう。",
+      "rubric": "未満・等しい・超える・ゼロで両実装を比較し、不一致を検出する変更と復元を記録する。",
+      "record": "入力・変更箇所・実行前の予想・実際の結果・理由を作品または画面とともに記録する。総合実習では部品と二作品、説明、テスト表、利用者確認を添える。"
+    },
+    {
+      "id": "invalid-input-check",
+      "lesson": "invalid-input",
+      "anchor": "invalid-input-more-2",
+      "version": 1,
+      "type": "single",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "prompt": "入力0個と、入力−1個の結果がともに0。どう判別する？",
+      "options": [
+        {
+          "id": "1",
+          "label": "結果だけ見る",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "2",
+          "label": "状態OK/NGを読む",
+          "feedback": "0は正しい結果、負数はNG。結果と状態が契約。"
+        },
+        {
+          "id": "3",
+          "label": "どちらもエラーと判定",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        }
+      ],
+      "answer": [
+        "2"
+      ],
+      "hints": [
+        "入力の許容範囲の端、その内側・外側など、挙動が切り替わる条件。"
+      ],
+      "retry": "実習で変更前後を再確認しよう。",
+      "explanation": "0は正しい結果、負数はNG。結果と状態が契約。",
+      "terms": [
+        "境界条件"
+      ]
+    },
+    {
+      "id": "invalid-input-practice",
+      "lesson": "invalid-input",
+      "anchor": "invalid-input-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "個数−1、0、100、101、2.5で結果と状態を予想して実行する。 個数3のまま単価−1、上限−1を別々に試す。利用側はNGを表示し、0点のOKと区別しよう。",
+      "rubric": "範囲端・範囲外・小数・回復後を記録し、NGと正しい0点を区別する。",
+      "record": "入力・変更箇所・実行前の予想・実際の結果・理由を作品または画面とともに記録する。総合実習では部品と二作品、説明、テスト表、利用者確認を添える。"
+    },
+    {
+      "id": "two-clients-check",
+      "lesson": "two-clients",
+      "anchor": "two-clients-more-2",
+      "version": 1,
+      "type": "single",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "prompt": "星の回帰テストが失敗、クイズは成功。この変更は？",
+      "options": [
+        {
+          "id": "1",
+          "label": "両方成功とする",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "2",
+          "label": "星の契約違反を調べて修正・再テスト",
+          "feedback": "二つの利用側の既存契約を両方守る必要がある。"
+        },
+        {
+          "id": "3",
+          "label": "クイズが成功なら採用",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        }
+      ],
+      "answer": [
+        "2"
+      ],
+      "hints": [
+        "変更の後に、今まで正しく動いていた契約・利用側の動作が保たれるかを確認するテスト。"
+      ],
+      "retry": "実習で変更前後を再確認しよう。",
+      "explanation": "二つの利用側の既存契約を両方守る必要がある。",
+      "terms": [
+        "回帰テスト"
+      ]
+    },
+    {
+      "id": "two-clients-practice",
+      "lesson": "two-clients",
+      "anchor": "two-clients-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "まず4件成功。上限分岐で「結果を上限にする」を外し、失敗を検出して戻す。 同じ部品で上限ちょうどのテストも追加し、全部を実行する。実際の星・クイズ作品での検証は第14単元でも行う。",
+      "rubric": "4件の基準結果、変更で失敗1、復元で成功4を記録し、一方だけを試す危険を説明する。",
+      "record": "入力・変更箇所・実行前の予想・実際の結果・理由を作品または画面とともに記録する。総合実習では部品と二作品、説明、テスト表、利用者確認を添える。"
+    },
+    {
+      "id": "instructions-check",
+      "lesson": "instructions",
+      "anchor": "instructions-more-2",
+      "version": 1,
+      "type": "single",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "prompt": "配布用部品の説明で不足しているのは？ 名前・入力・正常例は書いた。",
+      "options": [
+        {
+          "id": "1",
+          "label": "配布者の趣味",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "2",
+          "label": "エラー時の結果、依存、版・出典",
+          "feedback": "正常例だけでなく制約と移植に必要な情報が必要。"
+        },
+        {
+          "id": "3",
+          "label": "装飾のアニメーション",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        }
+      ],
+      "answer": [
+        "2"
+      ],
+      "hints": [
+        "具体的な入力、期待結果、呼出し順、前提などを示し、他の人が部品を試すための短い例。"
+      ],
+      "retry": "実習で変更前後を再確認しよう。",
+      "explanation": "正常例だけでなく制約と移植に必要な情報が必要。",
+      "terms": [
+        "使用例"
+      ]
+    },
+    {
+      "id": "instructions-practice",
+      "lesson": "instructions",
+      "anchor": "instructions-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "5,2,8で実行し、個数を−1へ変更。応答を確認し、使用例を二件記述する。 自分の部品向けに、名前・目的・入力・結果・状態・依存・版・出典を1枚にまとめ、別の人に初見で試してもらう。",
+      "rubric": "別の人が二つの例を再現可能な説明と、制約・依存・出典・版を含む契約を書く。",
+      "record": "入力・変更箇所・実行前の予想・実際の結果・理由を作品または画面とともに記録する。総合実習では部品と二作品、説明、テスト表、利用者確認を添える。"
+    },
+    {
+      "id": "transfer-check",
+      "lesson": "transfer",
+      "anchor": "transfer-more-2",
+      "version": 1,
+      "type": "single",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "prompt": "標準Scratchのマイブロックを移植後に呼び出す場所は？",
+      "options": [
+        {
+          "id": "1",
+          "label": "読み込んだ部品のスプライト内",
+          "feedback": "マイブロックはスプライト単位。利用側の呼出しをそのスプライト内に作る。"
+        },
+        {
+          "id": "2",
+          "label": "別スプライトならどこでも直接",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "3",
+          "label": "ステージの背景画像",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        }
+      ],
+      "answer": [
+        "1"
+      ],
+      "hints": [
+        "契約と必要な素材を保って、部品を別の作品に組み込み、利用側で動作を確認すること。"
+      ],
+      "retry": "実習で変更前後を再確認しよう。",
+      "explanation": "マイブロックはスプライト単位。利用側の呼出しをそのスプライト内に作る。",
+      "terms": [
+        "部品の移植"
+      ]
+    },
+    {
+      "id": "transfer-practice",
+      "lesson": "transfer",
+      "anchor": "transfer-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "配布ページからsprite3と空の作品を開き、得点部品を読み込んで2,3,10を呼ぶ。 星集めとクイズのSB3を別々に開き、結果を記録。Git前編を使えるなら変更前後を保存して差分を確認する。部品の配布版はv1として識別する。",
+      "rubric": "sprite3の取込、自作呼出しの結果6・OK、星とクイズの別作品の結果と版を記録できる。",
+      "record": "入力・変更箇所・実行前の予想・実際の結果・理由を作品または画面とともに記録する。総合実習では部品と二作品、説明、テスト表、利用者確認を添える。"
+    },
+    {
+      "id": "capstone-check",
+      "lesson": "capstone",
+      "anchor": "capstone-more-2",
+      "version": 1,
+      "type": "single",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "prompt": "再利用できることのもっとも強い証拠は？",
+      "options": [
+        {
+          "id": "1",
+          "label": "コードが長い",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        },
+        {
+          "id": "2",
+          "label": "同じ契約の部品が二作品で動き、テストと初見利用の結果がある",
+          "feedback": "実際の複数の利用側と契約・テスト・他者利用が設計の証拠。"
+        },
+        {
+          "id": "3",
+          "label": "作者だけが動かせる",
+          "feedback": "契約と実習の結果をもう一度比較しよう。"
+        }
+      ],
+      "answer": [
+        "2"
+      ],
+      "hints": [
+        "同じ契約で複数の利用側に組み込め、必要な依存・使用例・テストとともに渡せる部品。"
+      ],
+      "retry": "実習で変更前後を再確認しよう。",
+      "explanation": "実際の複数の利用側と契約・テスト・他者利用が設計の証拠。",
+      "terms": [
+        "再利用可能な部品"
+      ]
+    },
+    {
+      "id": "capstone-practice",
+      "lesson": "capstone",
+      "anchor": "capstone-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "発展",
+      "minutes": 40,
+      "prompt": "基準4件を実行し、自分の二用途で入力を変え、同じ契約の部品を二作品に移植する。 自作sprite3、利用例2作品、契約メモ、テスト表を渡し、別の学習者に説明なしで1例を実行してもらう。失敗した点だけ改善して版を付け直す。",
+      "rubric": "同じ部品の二つの作品、契約・版・出典、正常/境界/NG・回帰結果、初見利用者の確認と改善点を提示する。",
+      "record": "入力・変更箇所・実行前の予想・実際の結果・理由を作品または画面とともに記録する。総合実習では部品と二作品、説明、テスト表、利用者確認を添える。"
+    }
+  ]
+}
