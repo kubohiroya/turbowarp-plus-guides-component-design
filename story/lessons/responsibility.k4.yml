@@ -189,7 +189,12 @@
           "anchor": "responsibility-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_responsibility",
+            "alt": "個数3を計算部品に渡すと得点6になり、その値を表示部品に渡す。計算は点数の決まり、表示は見せ方が変わったときに直す。",
+            "caption": "計算と表示は、変わる理由が違う"
+          }
         }
       },
       {
@@ -380,6 +385,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_responsibility": {
+      "kind": "image",
+      "file": "figures/responsibility.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

@@ -180,7 +180,12 @@
           "anchor": "replaceable-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_replaceable",
+            "alt": "利用側から見た約束は同じで、中身がAとBの二通りある。Aは積を求めてから上限で止め、Bは先に上限を置いて積が小さければ直す。",
+            "caption": "中が違っても、約束が同じなら交換できる"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_replaceable": {
+      "kind": "image",
+      "file": "figures/replaceable.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

@@ -180,7 +180,12 @@
           "anchor": "instructions-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_instructions",
+            "alt": "部品の説明書の項目。入力、結果と状態、使用例5、2、8なら8でOK、誤った例−1なら0でNG、依存と呼び出し場所、版と出典。",
+            "caption": "説明書に書くこと"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_instructions": {
+      "kind": "image",
+      "file": "figures/instructions.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

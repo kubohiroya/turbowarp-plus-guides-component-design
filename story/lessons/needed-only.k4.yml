@@ -340,7 +340,12 @@
           "anchor": "needed-only-more-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_needed_only",
+            "alt": "積12、上限10に5点のボーナスを足す例。上限の前に足すと10、後に足すと15になり上限を超える。要求が決まってから順番を決める。",
+            "caption": "ボーナスは、上限の前か後か"
+          }
         }
       }
     ]
@@ -380,6 +385,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_needed_only": {
+      "kind": "image",
+      "file": "figures/needed-only.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

@@ -180,7 +180,12 @@
           "anchor": "parameter-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_parameter",
+            "alt": "星集めは3、2、10、クイズは2、3、10を同じ部品に渡し、どちらも6点を得る。違う値だけを引数にする。",
+            "caption": "違うところだけを、引数で渡す"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_parameter": {
+      "kind": "image",
+      "file": "figures/parameter.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

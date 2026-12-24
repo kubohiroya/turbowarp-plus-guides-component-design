@@ -180,7 +180,12 @@
           "anchor": "small-test-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_small_test",
+            "alt": "入力3、2、10に対し、約束から計算した期待値6と、部品を動かした実際の値6を別々に求めて比べる。部品の結果を期待値に写さない。",
+            "caption": "期待値は、約束の方から計算する"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_small_test": {
+      "kind": "image",
+      "file": "figures/small-test.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

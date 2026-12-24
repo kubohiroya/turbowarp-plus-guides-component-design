@@ -189,7 +189,12 @@
           "anchor": "contract-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_contract",
+            "alt": "部品「得点を計算する」の約束。個数・単価・上限を0から100の整数で渡すと、結果と状態がスプライトの変数に書かれ、利用側がそれを読む。",
+            "caption": "入れるものと、返るものを決める"
+          }
         }
       },
       {
@@ -380,6 +385,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_contract": {
+      "kind": "image",
+      "file": "figures/contract.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

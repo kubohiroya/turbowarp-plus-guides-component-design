@@ -321,7 +321,12 @@
           "anchor": "local-state-more-1",
           "styles": [
             "moko"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_local_state",
+            "alt": "Aを呼ぶと部品の結果は9になり、利用側がA結果に保存する。続けてBを呼ぶと結果は8に上書きされるが、A結果は9のまま残り、B結果に8を保存する。",
+            "caption": "次に呼ぶ前に、結果を保存する"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_local_state": {
+      "kind": "image",
+      "file": "figures/local-state.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

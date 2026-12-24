@@ -321,7 +321,12 @@
           "anchor": "different-jobs-more-1",
           "styles": [
             "moko"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_different_jobs",
+            "alt": "クイズの倍率を2から3に変えた例。倍率を共有すると星も6から9に変わる。別々に持てば、星は6のままクイズだけ9になる。",
+            "caption": "倍率を共有すると、変更も伝わる"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_different_jobs": {
+      "kind": "image",
+      "file": "figures/different-jobs.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

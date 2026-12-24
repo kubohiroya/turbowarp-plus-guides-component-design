@@ -180,7 +180,12 @@
           "anchor": "capstone-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_capstone",
+            "alt": "同じ部品v1を星集めとクイズの二つの作品で使い、正常、境界、不正入力、回帰の各テストを両方で行う。最後に別の人が取り込んで確かめる。",
+            "caption": "再利用できると言うための証拠"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_capstone": {
+      "kind": "image",
+      "file": "figures/capstone.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

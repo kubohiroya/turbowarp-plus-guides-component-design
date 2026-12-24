@@ -180,7 +180,12 @@
           "anchor": "transfer-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_transfer",
+            "alt": "得点部品スプライトをsprite3で新しい作品へ渡し、読み込んだスプライトの中に緑の旗からの呼び出しを追加する。定義ブロックは同じスプライトからだけ呼べる。",
+            "caption": "部品のスプライトごと、別の作品へ"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_transfer": {
+      "kind": "image",
+      "file": "figures/transfer.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

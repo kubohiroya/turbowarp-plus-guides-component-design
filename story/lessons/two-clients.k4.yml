@@ -321,7 +321,12 @@
           "anchor": "two-clients-more-1",
           "styles": [
             "moko"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_two_clients",
+            "alt": "部品の上限の処理を壊した例。星集めは期待10に対して12になり失敗するが、クイズは積6が上限に届かないので成功する。",
+            "caption": "片方だけ試すと、壊れたことを見逃す"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_two_clients": {
+      "kind": "image",
+      "file": "figures/two-clients.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

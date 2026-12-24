@@ -189,7 +189,12 @@
           "anchor": "simplicity-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_simplicity",
+            "alt": "簡単な方は個数×2だけ。複雑な方は個数が5より大きいか、0かで分かれるが、どちらの式も個数×2で答えは同じ。式を直す場所は1か所と2か所で違う。",
+            "caption": "同じ答えなら、読みやすい方を選ぶ"
+          }
         }
       },
       {
@@ -380,6 +385,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_simplicity": {
+      "kind": "image",
+      "file": "figures/simplicity.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

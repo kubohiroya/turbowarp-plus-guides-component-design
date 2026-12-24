@@ -321,7 +321,12 @@
           "anchor": "invalid-input-more-1",
           "styles": [
             "moko"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_invalid_input",
+            "alt": "個数の範囲を示す数直線。0と100はOK、−1と101は範囲外でNG、2.5は整数ではないのでNG。結果が0でも、状態がOKなら0点、NGなら入力の誤り。",
+            "caption": "使える入力の範囲と、端の値"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_invalid_input": {
+      "kind": "image",
+      "file": "figures/invalid-input.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

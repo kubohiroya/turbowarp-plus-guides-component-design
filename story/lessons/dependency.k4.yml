@@ -180,7 +180,12 @@
           "anchor": "dependency-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_dependency",
+            "alt": "個数3で呼ぶ部品の比較。隠れ単価を読む部品は、単価が2から5に変わると結果が6から15に変わる。単価2を引数で渡す部品は6のまま。",
+            "caption": "同じ呼び出しで、結果が変わる理由"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_dependency": {
+      "kind": "image",
+      "file": "figures/dependency.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {
