@@ -261,6 +261,34 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "壊すのはここ。上限で止める「もし」の中の「結果を上限にする」を外して実行しよう。",
+          "waitFor": "advance",
+          "anchor": "two-clients-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b49"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "星結果は12になって、失敗が1件。問結果は6のままだ。クイズだけ試していたら、壊れたことに気づけなかったね。",
+          "waitFor": "advance",
+          "anchor": "two-clients-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「もし 結果＞上限 なら」の中が空になっている。星結果は12、問結果は6、成功は3、失敗は1。",
+            "caption": "上限の処理を外した場合"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +411,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/two-clients-1.svg"
     }
   },
   "actors": {

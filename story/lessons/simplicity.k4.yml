@@ -275,6 +275,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "1個3点に変えたい。「簡単」の式の2を3にしたら、「複雑」のほうも、最初に見つけたこの2を3に変えよう。",
+          "waitFor": "advance",
+          "anchor": "simplicity-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b8",
+            "input": "NUM2"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "あれ、簡単は9、複雑は6。3個のときに通るのは、もう一つの式だった。同じ式が二つあると、直し忘れるんだね。",
+          "waitFor": "advance",
+          "anchor": "simplicity-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「簡単」の式と、「複雑」の一つ目の式が×3に変わっている。二つ目の「複雑」の式は×2のまま。簡単は9、複雑は6。",
+            "caption": "「複雑」を一か所だけ直した場合"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "そのまま、個数を3から6に変えて実行してみて。直し忘れは見つかるかな？",
+          "waitFor": "advance",
+          "anchor": "simplicity-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b2",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "両方18でそろってしまった！ 6個だけ試していたら、間違いに気づけないね。だから3、0、6と条件ごとに試すんだ。",
+          "waitFor": "advance",
+          "anchor": "simplicity-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "「個数を6にする」が赤い枠。簡単も複雑も18。",
+            "caption": "6個だけを試したとき"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -392,6 +450,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/simplicity-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/simplicity-2.svg"
     }
   },
   "actors": {

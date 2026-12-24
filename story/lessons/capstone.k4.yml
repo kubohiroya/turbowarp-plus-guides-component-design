@@ -266,6 +266,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "クイズを1問2点にしたい。変えるのは定義かな、呼び出しかな？ ここの3を2に変えて実行しよう。",
+          "waitFor": "advance",
+          "anchor": "capstone-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b57",
+            "input": "p1"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "問結果は4、星結果は10のまま。4件のテストも全部成功。使う側だけ変えて、部品は触らずに済んだね。",
+          "waitFor": "advance",
+          "anchor": "capstone-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「得点を計算する 問正解 2 10」が赤い枠。星結果は10、問結果は4、成功は4、失敗は0。",
+            "caption": "使う側の引数だけを変えた後"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "では、問正解を2から7に増やすと？ 3点に戻してから、予想して試そう。",
+          "waitFor": "advance",
+          "anchor": "capstone-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b54",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "21ではなく10。上限も同じ部品が守ってくれた。クイズ側に上限を書き直さなくていいんだ。",
+          "waitFor": "advance",
+          "anchor": "capstone-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "「問正解を7にする」が赤い枠。星結果は10、問結果は10、成功は4、失敗は0。",
+            "caption": "上限を超える入力"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +441,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/capstone-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/capstone-2.svg"
     }
   },
   "actors": {

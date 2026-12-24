@@ -2,7 +2,8 @@
   "name": "turbowarp-plus-guides-component-design",
   "private": true,
   "scripts": {
-    "build": "python3 scripts/build.py && pura-guides prepare && pura-guides build && python3 scripts/glossary.py",
+    "build": "python3 scripts/build.py && node scripts/guide.mjs && pura-guides prepare && pura-guides build && python3 scripts/glossary.py",
+    "figures:guide": "node scripts/render-guide-figures.mjs",
     "test": "python3 scripts/test.py"
   },
   "dependencies": {

@@ -266,6 +266,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "クイズの単価はここ。最後の呼び出しの3を4に変えて実行しよう。",
+          "waitFor": "advance",
+          "anchor": "parameter-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b29",
+            "input": "p1"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "問部品だけが8になって、星部品は6のまま。違いを引数で渡しているから、星には影響しないね。",
+          "waitFor": "advance",
+          "anchor": "parameter-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "最後の「得点を計算する 2 4 10」が赤い枠。星部品は6、問部品は8。",
+            "caption": "クイズの単価を変えた後"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "では、固定のほうはどうだろう。クイズを1問3点にしようと、「固定得点」の定義のこの2を3に変えたら？",
+          "waitFor": "advance",
+          "anchor": "parameter-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b20",
+            "input": "NUM2"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "問固定は6に直ったのに、星固定まで9に変わっちゃった！ 決まりを中に書き込むと、使う側を分けられないんだ。",
+          "waitFor": "advance",
+          "anchor": "parameter-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "「固定得点」の定義が×3に変わっている。星固定は9、問固定は6。",
+            "caption": "定義の単価を直接変えた場合"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +441,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/parameter-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/parameter-2.svg"
     }
   },
   "actors": {

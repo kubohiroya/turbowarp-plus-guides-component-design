@@ -275,6 +275,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "上限をここで10から15に変えよう。部品の定義には触らないよ。",
+          "waitFor": "advance",
+          "anchor": "contract-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b19",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "結果は12。4×3がそのまま出た。入力を変えるだけで、部品の中は知らなくても使えるね。",
+          "waitFor": "advance",
+          "anchor": "contract-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「上限を15にする」が赤い枠。結果は12、状態はOK。",
+            "caption": "上限を15に変えた後"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "上限を10に戻して、個数を0にしてみよう。計算できなかったのかどうか、どこを見れば分かる？",
+          "waitFor": "advance",
+          "anchor": "contract-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b17",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "結果は0でも、状態はOK。正しく計算した0点だと分かる。結果と状態は、いつも一緒に見るんだね。",
+          "waitFor": "advance",
+          "anchor": "contract-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "「個数を0にする」が赤い枠。結果は0、状態はOK。",
+            "caption": "0個のとき"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -392,6 +450,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/contract-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/contract-2.svg"
     }
   },
   "actors": {

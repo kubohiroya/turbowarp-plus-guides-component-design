@@ -266,6 +266,35 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "間違った入力の例も、説明書に書けるよう確かめよう。個数を5から-1に変えてね。",
+          "waitFor": "advance",
+          "anchor": "instructions-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b53",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "応答は「入力を確認」になった。使う人は、これを見て入力を直せるね。この入力と結果も、使用例に書いておこう。",
+          "waitFor": "advance",
+          "anchor": "instructions-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「個数を−1にする」が赤い枠。応答は「入力を確認」、結果は0。",
+            "caption": "入力が範囲外のとき"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +412,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/instructions-1.svg"
     }
   },
   "actors": {

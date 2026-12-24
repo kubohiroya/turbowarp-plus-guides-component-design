@@ -266,6 +266,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "上限より小さい場合も比べよう。個数を4から2に変えてね。",
+          "waitFor": "advance",
+          "anchor": "replaceable-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b35",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "A、Bとも6で、一致はOK。中の作り方が違っても、同じ答えになった。",
+          "waitFor": "advance",
+          "anchor": "replaceable-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「個数を2にする」が赤い枠。A結果もB結果も6、一致はOK。",
+            "caption": "積が上限より小さいとき"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "個数を4に戻して、上限を12に変えるよ。まず、Bの呼び出しのここだけ変えて実行してみて。",
+          "waitFor": "advance",
+          "anchor": "replaceable-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b38",
+            "input": "p2"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "A結果は10、B結果は12でNG。でも部品が悪いわけじゃない。渡した条件が違うから、比べたことにならないんだ。Aの上限も12にしよう。",
+          "waitFor": "advance",
+          "anchor": "replaceable-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "「得点を計算する 個数 3 10」と「代替部品 個数 3 12」が赤い枠。A結果は10、B結果は12、一致はNG。",
+            "caption": "片方の上限だけ変えた場合"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +441,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/replaceable-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/replaceable-2.svg"
     }
   },
   "actors": {

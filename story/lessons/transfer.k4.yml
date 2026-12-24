@@ -266,6 +266,35 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "渡す前に、上限もきちんと働くか試そう。個数を2から4に変えてね。",
+          "waitFor": "advance",
+          "anchor": "transfer-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b53",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "4×3は12だけど、結果は10でOK。移した先でも、2なら6、4なら10になるか確かめればいいね。",
+          "waitFor": "advance",
+          "anchor": "transfer-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「個数を4にする」が赤い枠。結果は10、状態はOK。",
+            "caption": "移す前に確かめた値"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +412,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/transfer-1.svg"
     }
   },
   "actors": {

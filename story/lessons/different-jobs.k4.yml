@@ -261,6 +261,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "クイズだけ3倍にするつもりで、ここの2を3に変えよう。",
+          "waitFor": "advance",
+          "anchor": "different-jobs-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b24",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "星別は6のままなのに、星共通は9。頼まれていない星のボーナスまで上がっちゃった！",
+          "waitFor": "advance",
+          "anchor": "different-jobs-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「問倍率を3にする」が赤い枠。星別は6、問別は9、星共通は9、問共通は9。",
+            "caption": "クイズの倍率を変えたとき"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "原因は、星の計算にもクイズの倍率を渡しているこの場所。変数を外して、2を入れよう。",
+          "waitFor": "advance",
+          "anchor": "different-jobs-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b27",
+            "input": "p1"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "星共通は6、問共通は9。計算の部品は一つでも、渡す決まりは別々にすればいいんだね。",
+          "waitFor": "advance",
+          "anchor": "different-jobs-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "一つ目の「共通ボーナス 3 2」と、二つ目の「共通ボーナス 3 問倍率」が赤い枠。星共通は6、問共通は9。",
+            "caption": "星には独立した倍率を渡す"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +441,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/different-jobs-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/different-jobs-2.svg"
     }
   },
   "actors": {

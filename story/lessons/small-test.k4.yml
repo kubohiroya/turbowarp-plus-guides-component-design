@@ -266,6 +266,63 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "期待値をわざと間違えよう。最初の比較の6を7に変えて実行してね。",
+          "waitFor": "advance",
+          "anchor": "small-test-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b23",
+            "input": "OPERAND2"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "成功2、失敗1。部品は正しいのに失敗と出た。今回は期待値のほうが間違いだね。",
+          "waitFor": "advance",
+          "anchor": "small-test-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「結果＝7」が赤い枠。成功は2、失敗は1、結果は10。",
+            "caption": "期待値を間違えたとき"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "6に戻したら、今度は定義の中の、上限で止めるこの「もし」を丸ごと外してみよう。",
+          "waitFor": "advance",
+          "anchor": "small-test-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b10"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "また成功2、失敗1。数は同じなのに、今度は部品が間違っている。どの例が失敗したかまで見ないと、直す所は分からないね。",
+          "waitFor": "advance",
+          "anchor": "small-test-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "定義には「結果を個数×単価にする」と「状態をOKにする」だけが残っている。成功は2、失敗は1、結果は12。",
+            "caption": "部品を間違えたとき"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +440,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/small-test-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/small-test-2.svg"
     }
   },
   "actors": {

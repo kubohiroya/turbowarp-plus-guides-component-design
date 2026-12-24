@@ -261,6 +261,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "最初の-1では、結果0でNGだったね。ここを0に変えて実行しよう。",
+          "waitFor": "advance",
+          "anchor": "invalid-input-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b53",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "結果は同じ0なのに、今度はOK。結果だけ見ていたら、-1のときと区別できないよ。",
+          "waitFor": "advance",
+          "anchor": "invalid-input-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「個数を0にする」が赤い枠。結果は0、状態はOK。",
+            "caption": "0個のとき"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "次は範囲のすぐ外。101にしてみよう。その後で100とも比べてね。",
+          "waitFor": "advance",
+          "anchor": "invalid-input-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b53",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "101は結果0でNG。100なら結果10でOKだったよ。境目の両側を試すと、決めた範囲どおりか確かめられるね。",
+          "waitFor": "advance",
+          "anchor": "invalid-input-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "「個数を101にする」が赤い枠。結果は0、状態はNG。",
+            "caption": "範囲をひとつ超えたとき"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +441,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/invalid-input-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/invalid-input-2.svg"
     }
   },
   "actors": {
