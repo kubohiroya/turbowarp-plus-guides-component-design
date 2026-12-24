@@ -89,6 +89,27 @@ class Links(HTMLParser):
         if 'href' in a:self.hrefs.append(a['href'])
 
 class Tests(unittest.TestCase):
+    def test_guided_operations(self):
+        """操作を頼む台詞は実在のブロックを指し、直後の台詞が結果の図を見せる。"""
+        guide=json.loads((ROOT/'story/guide.json').read_text())
+        course=json.loads((ROOT/'story/course.json').read_text())
+        self.assertEqual({l['id'] for l in course['lessons']}-set(guide),set())
+        for ident,steps in guide.items():
+            d=json.loads((ROOT/f'story/lessons/{ident}.k4.yml').read_text())
+            says=[(k,v) for a in d['scenes']['practice'] for k,v in a.items() if k.endswith('.say')]
+            blocks=Runner(lab(ident)).blocks
+            for i,step in enumerate(steps,1):
+                with self.subTest(ident=ident,step=i):
+                    at=next(n for n,(_,v) in enumerate(says) if v['anchor']==f'{ident}-guide-{i}-ask')
+                    (who,ask),(other,result)=says[at:at+2]
+                    self.assertEqual((who,other,result['anchor']),('Pura.say','Moko.say',f'{ident}-guide-{i}-result'))
+                    self.assertEqual((ask['text'],result['text']),(step['ask'],step['see']))
+                    self.assertEqual(blocks[ask['point']['block']]['opcode'],step['point']['block'])
+                    if 'input' in ask['point']:self.assertIn(ask['point']['input'],blocks[ask['point']['block']]['inputs'])
+                    svg=(ROOT/'story/lessons'/d['assets'][result['figure']['asset']]['file']).read_text()
+                    self.assertIn(f"<title>{step['figure']['title']}</title>",svg,'npm run figures:guide')
+                    for e in step['figure']['edit']:
+                        if 'remove' not in e:self.assertIn(f">{e.get('to',e.get('item'))}<",svg)
     def test_all_practices(self):
         cases={
         'simplicity':{'簡単':6,'複雑':6},'responsibility':{'得点':6,'表示':'得点: 6'},

@@ -270,6 +270,35 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "方式をここで0から1に変えて実行しよう。上限はどちらも10だよ。",
+          "waitFor": "advance",
+          "anchor": "needed-only-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b33",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "多機能のほうは15。上限の後で5を足したから、10までという約束を破ってしまった！",
+          "waitFor": "advance",
+          "anchor": "needed-only-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「方式を1にする」が赤い枠。必要な結果は10、多機能結果は15。",
+            "caption": "使わない機能が約束を破る"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -340,7 +369,12 @@
           "anchor": "needed-only-more-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_needed_only",
+            "alt": "積12、上限10に5点のボーナスを足す例。上限の前に足すと10、後に足すと15になり上限を超える。要求が決まってから順番を決める。",
+            "caption": "ボーナスは、上限の前か後か"
+          }
         }
       }
     ]
@@ -380,6 +414,17 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_needed_only": {
+      "kind": "image",
+      "file": "figures/needed-only.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/needed-only-1.svg"
     }
   },
   "actors": {

@@ -109,7 +109,7 @@ class Project:
     def proc(self,name,names,body):
         # Definitions are created before callers; stable component block ids
         # permit a bytewise comparison of the procedure closure across projects.
-        d=self.emit(e('procedures_definition'));self.blocks[d].update(x=510,y=36+330*sum(b['opcode']=='procedures_definition' for b in self.blocks.values()))
+        d=self.emit(e('procedures_definition'));self.blocks[d].update(x=860,y=-424+460*sum(b['opcode']=='procedures_definition' for b in self.blocks.values()))
         proto=self.emit(E('procedures_prototype',mutation=mutation(name,len(names),names)),d)
         self.blocks[proto]['shadow']=True
         for i,nm in enumerate(names):

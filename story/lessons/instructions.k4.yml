@@ -180,7 +180,12 @@
           "anchor": "instructions-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_instructions",
+            "alt": "部品の説明書の項目。入力、結果と状態、使用例5、2、8なら8でOK、誤った例−1なら0でNG、依存と呼び出し場所、版と出典。",
+            "caption": "説明書に書くこと"
+          }
         }
       },
       {
@@ -257,6 +262,35 @@
           ],
           "point": {
             "block": "puraSend"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "間違った入力の例も、説明書に書けるよう確かめよう。個数を5から-1に変えてね。",
+          "waitFor": "advance",
+          "anchor": "instructions-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b53",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "応答は「入力を確認」になった。使う人は、これを見て入力を直せるね。この入力と結果も、使用例に書いておこう。",
+          "waitFor": "advance",
+          "anchor": "instructions-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「個数を−1にする」が赤い枠。応答は「入力を確認」、結果は0。",
+            "caption": "入力が範囲外のとき"
           }
         }
       },
@@ -371,6 +405,17 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_instructions": {
+      "kind": "image",
+      "file": "figures/instructions.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/instructions-1.svg"
     }
   },
   "actors": {

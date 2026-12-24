@@ -189,7 +189,12 @@
           "anchor": "responsibility-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_responsibility",
+            "alt": "個数3を計算部品に渡すと得点6になり、その値を表示部品に渡す。計算は点数の決まり、表示は見せ方が変わったときに直す。",
+            "caption": "計算と表示は、変わる理由が違う"
+          }
         }
       },
       {
@@ -266,6 +271,64 @@
           ],
           "point": {
             "block": "puraSend"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "表示の言葉を変えるのはここ。「得点: 」を「Score: 」に変えて実行しよう。",
+          "waitFor": "advance",
+          "anchor": "responsibility-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b18",
+            "input": "p0"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "表示は「Score: 6」に変わって、得点は6のまま。計算する部品には触らなかったよ。",
+          "waitFor": "advance",
+          "anchor": "responsibility-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「表示する」の接頭語が「Score: 」に変わっている。得点は6、表示は「Score: 6」。",
+            "caption": "表示だけを変えた後"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "今度は計算の決まりを変えよう。直すのは「計算する」の定義の、この2だけ。4に変えてね。",
+          "waitFor": "advance",
+          "anchor": "responsibility-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b5",
+            "input": "NUM2"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "得点も表示も12になった。表示する部品は直していないのに、正しい点が出たね。",
+          "waitFor": "advance",
+          "anchor": "responsibility-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "「計算する」の定義が×4に変わっている。得点は12、表示は「得点: 12」。",
+            "caption": "計算だけを変えた後"
           }
         }
       },
@@ -380,6 +443,21 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_responsibility": {
+      "kind": "image",
+      "file": "figures/responsibility.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/responsibility-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/responsibility-2.svg"
     }
   },
   "actors": {

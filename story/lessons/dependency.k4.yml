@@ -180,7 +180,12 @@
           "anchor": "dependency-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_dependency",
+            "alt": "個数3で呼ぶ部品の比較。隠れ単価を読む部品は、単価が2から5に変わると結果が6から15に変わる。単価2を引数で渡す部品は6のまま。",
+            "caption": "同じ呼び出しで、結果が変わる理由"
+          }
         }
       },
       {
@@ -257,6 +262,64 @@
           ],
           "point": {
             "block": "puraSend"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "二つ目の「隠れ単価」の5を7に変えて実行しよう。呼び出しは変えないよ。",
+          "waitFor": "advance",
+          "anchor": "dependency-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b28",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "暗黙後だけが21になった。「暗黙得点 3」を見ても、どうして変わったのか分からないね。",
+          "waitFor": "advance",
+          "anchor": "dependency-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「隠れ単価を7にする」と、その下の「暗黙得点 3」が赤い枠。暗黙前は6、暗黙後は21、明示前と明示後は6。",
+            "caption": "隠れた値を変えたとき"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "5に戻して、今度は最後の明示版の呼び出しで、単価の2を7に変えよう。",
+          "waitFor": "advance",
+          "anchor": "dependency-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b31",
+            "input": "p1"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "明示後が10になった。3×7は21だけど、上限の10で止まるからだ。理由が全部、呼び出しに書いてあるね。",
+          "waitFor": "advance",
+          "anchor": "dependency-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "最後の「得点を計算する 3 7 10」が赤い枠。暗黙後は15、明示前は6、明示後は10。",
+            "caption": "引数で渡す値を変えたとき"
           }
         }
       },
@@ -371,6 +434,21 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_dependency": {
+      "kind": "image",
+      "file": "figures/dependency.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/dependency-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/dependency-2.svg"
     }
   },
   "actors": {

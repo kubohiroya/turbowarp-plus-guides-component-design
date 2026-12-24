@@ -180,7 +180,12 @@
           "anchor": "transfer-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_transfer",
+            "alt": "得点部品スプライトをsprite3で新しい作品へ渡し、読み込んだスプライトの中に緑の旗からの呼び出しを追加する。定義ブロックは同じスプライトからだけ呼べる。",
+            "caption": "部品のスプライトごと、別の作品へ"
+          }
         }
       },
       {
@@ -257,6 +262,35 @@
           ],
           "point": {
             "block": "puraSend"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "渡す前に、上限もきちんと働くか試そう。個数を2から4に変えてね。",
+          "waitFor": "advance",
+          "anchor": "transfer-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b53",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "4×3は12だけど、結果は10でOK。移した先でも、2なら6、4なら10になるか確かめればいいね。",
+          "waitFor": "advance",
+          "anchor": "transfer-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「個数を4にする」が赤い枠。結果は10、状態はOK。",
+            "caption": "移す前に確かめた値"
           }
         }
       },
@@ -371,6 +405,17 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_transfer": {
+      "kind": "image",
+      "file": "figures/transfer.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/transfer-1.svg"
     }
   },
   "actors": {

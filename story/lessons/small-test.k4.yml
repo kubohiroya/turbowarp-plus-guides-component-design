@@ -180,7 +180,12 @@
           "anchor": "small-test-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_small_test",
+            "alt": "入力3、2、10に対し、約束から計算した期待値6と、部品を動かした実際の値6を別々に求めて比べる。部品の結果を期待値に写さない。",
+            "caption": "期待値は、約束の方から計算する"
+          }
         }
       },
       {
@@ -257,6 +262,63 @@
           ],
           "point": {
             "block": "puraSend"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "期待値をわざと間違えよう。最初の比較の6を7に変えて実行してね。",
+          "waitFor": "advance",
+          "anchor": "small-test-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b23",
+            "input": "OPERAND2"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "成功2、失敗1。部品は正しいのに失敗と出た。今回は期待値のほうが間違いだね。",
+          "waitFor": "advance",
+          "anchor": "small-test-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「結果＝7」が赤い枠。成功は2、失敗は1、結果は10。",
+            "caption": "期待値を間違えたとき"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "6に戻したら、今度は定義の中の、上限で止めるこの「もし」を丸ごと外してみよう。",
+          "waitFor": "advance",
+          "anchor": "small-test-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b10"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "また成功2、失敗1。数は同じなのに、今度は部品が間違っている。どの例が失敗したかまで見ないと、直す所は分からないね。",
+          "waitFor": "advance",
+          "anchor": "small-test-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "定義には「結果を個数×単価にする」と「状態をOKにする」だけが残っている。成功は2、失敗は1、結果は12。",
+            "caption": "部品を間違えたとき"
           }
         }
       },
@@ -371,6 +433,21 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_small_test": {
+      "kind": "image",
+      "file": "figures/small-test.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/small-test-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/small-test-2.svg"
     }
   },
   "actors": {

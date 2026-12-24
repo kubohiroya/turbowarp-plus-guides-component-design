@@ -261,6 +261,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "Aの呼び出しはこれ。単価の2を3に変えて実行しよう。",
+          "waitFor": "advance",
+          "anchor": "local-state-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b17",
+            "input": "p1"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "A結果は9、B結果は8。「結果」はBで上書きされて8だけど、Aはその前に保存してあったから残ったよ。",
+          "waitFor": "advance",
+          "anchor": "local-state-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「得点を計算する 3 3 10」と、すぐ下の「A結果を結果にする」が赤い枠。A結果は9、B結果は8、結果は8。",
+            "caption": "Aの単価を変えた後"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "Aを戻して、次はBの個数を2から5に変えてみて。Aの結果も変わるかな？",
+          "waitFor": "advance",
+          "anchor": "local-state-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b19",
+            "input": "p0"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "Bは5×4が上限で止まって10、Aは6のまま。別々に保存したから、影響しないんだ。",
+          "waitFor": "advance",
+          "anchor": "local-state-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "「得点を計算する 5 4 10」が赤い枠。A結果は6、B結果は10、結果は10。",
+            "caption": "Bの個数を変えた後"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -321,7 +379,12 @@
           "anchor": "local-state-more-1",
           "styles": [
             "moko"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_local_state",
+            "alt": "Aを呼ぶと部品の結果は9になり、利用側がA結果に保存する。続けてBを呼ぶと結果は8に上書きされるが、A結果は9のまま残り、B結果に8を保存する。",
+            "caption": "次に呼ぶ前に、結果を保存する"
+          }
         }
       },
       {
@@ -371,6 +434,21 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_local_state": {
+      "kind": "image",
+      "file": "figures/local-state.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/local-state-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/local-state-2.svg"
     }
   },
   "actors": {
