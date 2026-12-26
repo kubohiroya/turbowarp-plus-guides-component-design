@@ -18,5 +18,7 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npx --no-install playwright install --with-deps --only-shell chromium
+      # Keep the browser check independent of the version used to build practice projects.
+      - run: npm ci --prefix tests/browser --ignore-scripts --no-audit --no-fund
       - name: Check headings after following expanded chapter links
-        run: node tests/browser/chapter-scroll.mjs
+        run: npm run check:chapter-scroll
