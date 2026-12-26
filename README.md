@@ -75,7 +75,7 @@
 
 ## 編集・検証・公開
 
-Node 24、Python 3.12。公開npm版 guides-template 0.8.0 と kamishibai-app 4.0.125、
+Node 24、Python 3.12。guides-template（版は package.json を参照） と kamishibai-app 4.0.125、
 ベース作品のハッシュを固定。公開時に生成するのでランタイムやSB3をGitに重複保存しない。
 講座の日本語会話・確認問題に加え、全15単元の英語実習案内と英語UIのEditorリンクを用意。
 英語の独立した全会話翻訳版ではない。
@@ -85,6 +85,8 @@ npm ci --ignore-scripts
 npm run build
 npm test
 ```
+
+`npm test` は共通の `npm run check:variable-panel` を実行します。実習単体と会話付き作品を照合し、変数・リストの表示対象がある15単元に「変数」ボタンの案内があることも確認します。
 
 - `story/course.json`、`story/lessons/`：順序・台本・単元の正本
 - `story/activities.json`：確認問題15、実習/説明課題15
