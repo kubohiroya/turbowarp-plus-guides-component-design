@@ -17,3 +17,6 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npm test
+      - run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Check headings after following expanded chapter links
+        run: node tests/browser/chapter-scroll.mjs
