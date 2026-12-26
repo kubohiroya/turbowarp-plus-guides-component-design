@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "check": "cd ../.. && pura-guides check:chapter-scroll --require-multiple"
+  },
+  "dependencies": {
+    "@kubohiroya/turbowarp-plus-guides-template": "0.8.0"
+  }
+}
