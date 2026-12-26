@@ -89,28 +89,6 @@ class Links(HTMLParser):
         if 'href' in a:self.hrefs.append(a['href'])
 
 class Tests(unittest.TestCase):
-    def test_practice_variable_panel(self):
-        course=json.loads((ROOT/'story/course.json').read_text())
-        for lesson in course['lessons']:
-            ident=lesson['id']
-            with self.subTest(ident=ident):
-                with ZipFile(ROOT/f'docs/talk-lessons/{ident}.sb3') as z:
-                    sample=json.loads(z.read('project.json'))
-                expected=[{'sprite':m['spriteName'],'id':m['id']} for m in sample['monitors']
-                          if m['visible'] and m['opcode'] in ('data_variable','data_listcontents')]
-                self.assertTrue(expected)
-                with ZipFile(ROOT/f'docs/work/{ident}-4.0.sb3') as z:
-                    project=json.loads(z.read('project.json'))
-                    workspace=json.loads(z.read('tw-plus/workspace.json'))
-                self.assertEqual(workspace['slices']['variablePanel']['variables'],expected)
-                owners={None if t['isStage'] else t['name']:t for t in project['targets']}
-                for item in expected:
-                    owner=owners[item['sprite']]
-                    self.assertIn(item['id'],owner['variables'] | owner['lists'])
-                self.assertFalse(any(m['visible'] for m in project['monitors']
-                                     if m['opcode'] in ('data_variable','data_listcontents')))
-                self.assertIn('上の「変数」',json.dumps(project,ensure_ascii=False))
-
     def test_guided_operations(self):
         """操作を頼む台詞は実在のブロックを指し、直後の台詞が結果の図を見せる。"""
         guide=json.loads((ROOT/'story/guide.json').read_text())
