@@ -1,0 +1,96 @@
+strings:
+- ja: "本当に必要になってから足す"
+  en: "Add it only when you really need it"
+- ja: "将来用の設定が今の契約を壊す例を比較し、追加機能の判断基準を持つ。"
+  en: "Compare a case where a setting for the future breaks today's contract, and learn how to decide on new features."
+- ja: "YAGNI原則"
+  en: "YAGNI principle"
+- ja: "まだ要求されていない機能を先回りして追加しない考え方。必要になった時点で設計・検証する。"
+  en: "Don't add features in advance that nobody has asked for yet. Design and test them when they are needed."
+- ja: "方式0と1で必要な結果・多機能結果を比較し、上限を守る版を選ぶ。"
+  en: "Compare needed result and extra result with mode 0 and 1, and choose the version that keeps to the cap."
+- ja: "上限10という約束に、未依頼の+5ボーナスを足したらどうなる？"
+  en: "The promise is a cap of 10. What happens if we add a +5 bonus that nobody asked for?"
+- ja: "未依頼モードによる不一致を示し、要望・契約・テストの順で追加を検討する理由を説明する。"
+  en: "Show how a mode that nobody asked for breaks the match, and explain why you look at the request, the contract and the tests in that order before you add something."
+- ja: "ボーナスがまだ要求されていないとき、何をする？"
+  en: "Nobody has asked for a bonus yet. What do you do?"
+- ja: "すべての設定を先に追加"
+  en: "Add every setting in advance"
+- ja: "上限の検証を削除"
+  en: "Take out the check for the cap"
+- ja: "今の要求を満たす最小の設計とテストを用意"
+  en: "Prepare the smallest design and tests that meet today's needs"
+- ja: "将来用の設定はコストと不具合の原因になることがある。"
+  en: "Settings for the future can cost you time and cause bugs."
+- ja: "方式0と1で必要な結果・多機能結果を比較し、上限を守る版を選ぶ。 本当にボーナス要求が来た場合、上限の前か後かを決めてから契約と境界テストを更新する。今は方式を0へ戻す。"
+  en: "Compare needed result and extra result with mode 0 and 1, and choose the version that keeps to the cap. If someone really asks for a bonus, first decide whether it comes before or after the cap, then update the contract and the tests at the edges. For now, set mode back to 0."
+- ja: "方式"
+  en: "mode"
+- ja: "必要な結果"
+  en: "needed result"
+- ja: "多機能結果"
+  en: "extra result"
+- ja: "多機能得点 %s %s %s %s"
+  en: "extra score %s %s %s %s"
+- ja: "[\"個数\", \"単価\", \"上限\", \"方式\"]"
+  en: "[\"count\", \"rate\", \"cap\", \"mode\"]"
+lines:
+  needed-only-motivation-1:
+    ja: "将来は特別モードやボーナスも必要かもしれない。今からモードを付けておく？"
+    en: "We might need special modes and bonuses some day. Should I add a mode now?"
+  needed-only-motivation-2:
+    ja: "今の要求は上限までの得点だけ。追加の要望が明確になるまで、使わない設定を設けなくてよい。"
+    en: "All that's needed today is a score up to the cap. Until a new request is clear, you don't need a setting that nobody uses."
+  needed-only-feature-1:
+    ja: "でも後から足すのは大変じゃない？"
+    en: "But isn't it hard to add it later?"
+  needed-only-feature-2:
+    ja: "YAGNI原則は変更を禁止するのではない。契約とテストを保ち、実際に要求されたときに必要な追加だけを考える。"
+    en: ["The ", {"span": {"text": "YAGNI principle", "style": "keyword"}}, " doesn't forbid changes. Keep the contract and the tests, and think about only the addition you need when someone really asks for it."]
+  needed-only-practice-1:
+    ja: "上限10という約束に、未依頼の+5ボーナスを足したらどうなる？"
+    en: "The promise is a cap of 10. What happens if we add a +5 bonus that nobody asked for?"
+  needed-only-practice-2:
+    ja: "方式0で実行し、上の「変数」を押して両方10を確認。方式を1に変更して再実行。多機能結果15は上限10を破っていないか、必要な結果10と比べる。"
+    en: "Run it with mode 0, click \"Variables\" at the top and check that both are 10. Change mode to 1 and run it again. Compare extra result 15 with needed result 10. Does it break the cap of 10?"
+  needed-only-guide-1-ask:
+    ja: "方式をここで0から1に変えて実行しよう。上限はどちらも10だよ。"
+    en: "Change mode here, from 0 to 1, and run it. The cap is 10 for both."
+  needed-only-guide-1-result:
+    ja: "多機能のほうは15。上限の後で5を足したから、10までという約束を破ってしまった！"
+    en: "The one with the extras gives 15. It added 5 after the cap, so it broke the promise of 10 at most!"
+    figure:
+      alt: {ja: "「方式を1にする」が赤い枠。必要な結果は10、多機能結果は15。", en: "\"set mode to 1\" is in a red frame. Needed result is 10 and extra result is 15."}
+      caption: {ja: "使わない機能が約束を破る", en: "An unused feature breaks the promise"}
+  needed-only-more-1:
+    ja: "まだ決まっていない方式を追加したせいで、上限の約束を守れなくなったね。"
+    en: "We added a mode before it was decided, and now it can't keep the promise about the cap."
+  needed-only-more-2:
+    ja: "本当にボーナス要求が来た場合、上限の前か後かを決めてから契約と境界テストを更新する。今は方式を0へ戻す。"
+    en: "If someone really asks for a bonus, first decide whether it comes before or after the cap, then update the contract and the tests at the edges. For now, set mode back to 0."
+    figure:
+      alt: {ja: "積12、上限10に5点のボーナスを足す例。上限の前に足すと10、後に足すと15になり上限を超える。要求が決まってから順番を決める。", en: "Adding a 5-point bonus to a product of 12 with a cap of 10. Added before the cap it's 10. Added after the cap it's 15, over the cap. Decide the order when the request is clear."}
+      caption: {ja: "ボーナスは、上限の前か後か", en: "Does the bonus come before or after the cap?"}
+figures:
+  figures/needed-only.svg:
+    - ja: "ボーナスは、上限の前か後か"
+      en: "Does the bonus come before or after the cap?"
+    - ja: "上限で 10"
+      en: "cap: 10"
+    - ja: "上限の前に足す"
+      en: "Before the cap"
+    - ja: "上限の後に足す"
+      en: "After the cap"
+    - ja: "上限を超える"
+      en: "Over the cap"
+    - ja: "積 12"
+      en: "product 12"
+    - ja: "約束を守る"
+      en: "Promise kept"
+    - ja: "要求が決まる前に足すと、どちらが正しいか判断できない"
+      en: "Before the request is clear, you can't tell which is right"
+    - ja: "＋5 = 15"
+      en: "+5 = 15"
+    - ja: "＋5 = 17"
+      en: "+5 = 17"

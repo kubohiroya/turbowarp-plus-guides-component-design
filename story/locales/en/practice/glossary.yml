@@ -1,0 +1,47 @@
+# 用語索引。
+terms:
+  simplicity:
+    name: {ja: "KISS原則", en: "KISS principle"}
+    definition: {ja: "今必要な要求を満たし、理解・変更しやすい構成を選ぶ原則。短さそのものが目的ではない。", en: "Choose the design that meets today's needs and is easy to understand and change. Being short isn't the goal."}
+  responsibility:
+    name: {ja: "責務", en: "responsibility"}
+    definition: {ja: "部品が担当する仕事と、担当しない仕事の境界。", en: "The line between the job a component does and the jobs it doesn't do."}
+  contract:
+    name: {ja: "契約", en: "contract"}
+    definition: {ja: "利用側と部品の間で共有する、入力条件、結果、変更する状態、使い方の約束。", en: "The promise that a component and its caller share: the conditions for the inputs, the result, the state that changes and how to use it."}
+  local-state:
+    name: {ja: "カプセル化", en: "encapsulation"}
+    definition: {ja: "部品内部の状態を利用側から直接操作させず、定めた入口と結果を使う設計。", en: "A design where callers don't touch the state inside a component, but use its set entrance and its result."}
+  small-test:
+    name: {ja: "契約テスト", en: "contract test"}
+    definition: {ja: "利用側の演出を切り離し、部品が決めた入力・出力の約束を満たすかを確かめるテスト。", en: "A test that leaves out the caller's effects and checks that a component keeps its promise about inputs and outputs."}
+  parameter:
+    name: {ja: "パラメータ化", en: "parameterization"}
+    definition: {ja: "同じ責務の処理で用途によって変わる値を、引数として利用側から指定できるようにすること。", en: "Letting the caller set, as an input, a value that changes with the use while the job stays the same."}
+  different-jobs:
+    name: {ja: "DRY原則", en: "DRY principle"}
+    definition: {ja: "同じ知識・規則を複数箇所に重ねない考え方。見た目が似ていても別の規則なら無理に統合しない。", en: "Don't keep the same knowledge or rule in several places. If the rules are different, don't force them together just because they look alike."}
+  needed-only:
+    name: {ja: "YAGNI原則", en: "YAGNI principle"}
+    definition: {ja: "まだ要求されていない機能を先回りして追加しない考え方。必要になった時点で設計・検証する。", en: "Don't add features in advance that nobody has asked for yet. Design and test them when they are needed."}
+  dependency:
+    name: {ja: "依存関係", en: "dependency"}
+    definition: {ja: "ある部品の動作に必要な値、他の部品、メッセージ、環境などとの関係。", en: "Something a component needs in order to work: values, other components, messages, the environment and so on."}
+  replaceable:
+    name: {ja: "交換可能性", en: "replaceability"}
+    definition: {ja: "同じ入力条件・結果・副作用の契約を満たす実装を、利用側を壊さず交換できる性質。", en: "Being able to swap in another version that keeps the same contract (inputs, results and side effects) without breaking the caller."}
+  invalid-input:
+    name: {ja: "境界条件", en: "boundary condition"}
+    definition: {ja: "入力の許容範囲の端、その内側・外側など、挙動が切り替わる条件。", en: "A condition where the behavior switches, such as the ends of the allowed range and the values just inside and outside."}
+  two-clients:
+    name: {ja: "回帰テスト", en: "regression test"}
+    definition: {ja: "変更の後に、今まで正しく動いていた契約・利用側の動作が保たれるかを確認するテスト。", en: "A test after a change that checks that the contracts and callers that worked before still work."}
+  instructions:
+    name: {ja: "使用例", en: "usage example"}
+    definition: {ja: "具体的な入力、期待結果、呼出し順、前提などを示し、他の人が部品を試すための短い例。", en: "A short example that lets someone try a component: real inputs, the expected result, the order of calls and what must be true first."}
+  transfer:
+    name: {ja: "部品の移植", en: "moving a component"}
+    definition: {ja: "契約と必要な素材を保って、部品を別の作品に組み込み、利用側で動作を確認すること。", en: "Putting a component into another project, with its contract and the material it needs, and checking that it works for the caller."}
+  capstone:
+    name: {ja: "再利用可能な部品", en: "reusable component"}
+    definition: {ja: "同じ契約で複数の利用側に組み込め、必要な依存・使用例・テストとともに渡せる部品。", en: "A component that fits several callers with the same contract, and that you can pass on with its dependencies, examples and tests."}

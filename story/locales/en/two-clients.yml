@@ -1,0 +1,88 @@
+strings:
+- ja: "二つの利用側で変更を確かめる"
+  en: "Check a change with two callers"
+- ja: "同じ部品を使う星・クイズの要求をテストし、部品変更が両方に波及することを確かめる。"
+  en: "Test what the star game and the quiz need from the same component, and see that a change to the component reaches both."
+- ja: "回帰テスト"
+  en: "regression test"
+- ja: "変更の後に、今まで正しく動いていた契約・利用側の動作が保たれるかを確認するテスト。"
+  en: "A test after a change that checks that the contracts and callers that worked before still work."
+- ja: "まず4件成功。上限分岐で「結果を上限にする」を外し、失敗を検出して戻す。"
+  en: "First get 4 passes. Take out \"set result to cap\" in the branch for the cap, find the failure and set it back."
+- ja: "上限の実装を意図的に壊すと、どの利用例のテストが失敗する？"
+  en: "If I break the cap on purpose, which caller's test fails?"
+- ja: "4件の基準結果、変更で失敗1、復元で成功4を記録し、一方だけを試す危険を説明する。"
+  en: "Write down the first result of the 4 tests, 1 fail after the change and 4 passes after setting it back, and explain why testing only one caller is risky."
+- ja: "星の回帰テストが失敗、クイズは成功。この変更は？"
+  en: "The star regression test fails and the quiz test passes. What about this change?"
+- ja: "両方成功とする"
+  en: "Count both as passed"
+- ja: "星の契約違反を調べて修正・再テスト"
+  en: "Find out how it breaks the star contract, fix it and test again"
+- ja: "二つの利用側の既存契約を両方守る必要がある。"
+  en: "You have to keep the contracts of both callers."
+- ja: "クイズが成功なら採用"
+  en: "Accept it if the quiz passes"
+- ja: "まず4件成功。上限分岐で「結果を上限にする」を外し、失敗を検出して戻す。 同じ部品で上限ちょうどのテストも追加し、全部を実行する。実際の星・クイズ作品での検証は第14単元でも行う。"
+  en: "First get 4 passes. Take out \"set result to cap\" in the branch for the cap, find the failure and set it back. Add a test exactly at the cap with the same component, and run them all. In unit 14 you also test it in the real star and quiz projects."
+- ja: "星結果"
+  en: "star result"
+- ja: "問結果"
+  en: "quiz result"
+lines:
+  two-clients-motivation-1:
+    ja: "星の実習では4個×3点で上限10、クイズは2問×3点で6点。部品の変更を一方でしか試さないと？"
+    en: "The star game is 4 × 3 points with a cap of 10. The quiz is 2 questions × 3 points, 6 points. What if I test a change to the component with only one of them?"
+  two-clients-motivation-2:
+    ja: "もう一方の要求が壊れるかもしれない。星とクイズの期待値、ゼロ、不正入力を一度に回帰テストする。"
+    en: "You might break what the other one needs. Run a regression test of the expected values for the stars and the quiz, zero and a wrong input, all at once."
+  two-clients-feature-1:
+    ja: "片方で問題がなくても変更の影響は違うんだ。"
+    en: "So even if one has no problem, the change can affect the other in a different way."
+  two-clients-feature-2:
+    ja: "上限を適用する箇所を壊すと星ケースは失敗してもクイズは成功し得る。部品と利用側の双方でテストする。"
+    en: "If you break the part that applies the cap, the star test can fail while the quiz still passes. Test both the component and its callers."
+  two-clients-practice-1:
+    ja: "上限の実装を意図的に壊すと、どの利用例のテストが失敗する？"
+    en: "If I break the cap on purpose, which caller's test fails?"
+  two-clients-practice-2:
+    ja: "上の「変数」を押して成功4・失敗0を確認。得点部品の定義で積が上限を超えたときの「結果を上限にする」を、結果をそのままにするよう変更。星結果12・問結果6と失敗1を確認して復元。"
+    en: "Click \"Variables\" at the top and check pass 4, fail 0. In the definition of the score component, when the product is over the cap, change \"set result to cap\" so that the result stays as it is. Check star result 12, quiz result 6 and fail 1, then set it back."
+  two-clients-guide-1-ask:
+    ja: "壊すのはここ。上限で止める「もし」の中の「結果を上限にする」を外して実行しよう。"
+    en: "Break it here. Inside the \"if\" that stops at the cap, take out \"set result to cap\" and run it."
+  two-clients-guide-1-result:
+    ja: "星結果は12になって、失敗が1件。問結果は6のままだ。クイズだけ試していたら、壊れたことに気づけなかったね。"
+    en: "Star result is 12, and there is 1 fail. Quiz result is still 6. If I had tested only the quiz, I wouldn't have noticed that it broke."
+    figure:
+      alt: {ja: "「もし 結果＞上限 なら」の中が空になっている。星結果は12、問結果は6、成功は3、失敗は1。", en: "The inside of \"if result > cap then\" is empty. Star result is 12, quiz result is 6, pass is 3 and fail is 1."}
+      caption: {ja: "上限の処理を外した場合", en: "When the cap is taken out"}
+  two-clients-more-1:
+    ja: "星は壊れたけどクイズは変わらなかった。4件のテストで壊れた箇所を早く見つけられた。"
+    en: "The stars broke, but the quiz didn't change. With 4 tests we quickly found what was broken."
+    figure:
+      alt: {ja: "部品の上限の処理を壊した例。星集めは期待10に対して12になり失敗するが、クイズは積6が上限に届かないので成功する。", en: "The cap in the component is broken. The star game gets 12 instead of the expected 10 and fails. The quiz passes, because its product, 6, doesn't reach the cap."}
+      caption: {ja: "片方だけ試すと、壊れたことを見逃す", en: "Test only one, and you miss what broke"}
+  two-clients-more-2:
+    ja: "同じ部品で上限ちょうどのテストも追加し、全部を実行する。実際の星・クイズ作品での検証は第14単元でも行う。"
+    en: "Add a test exactly at the cap with the same component, and run them all. In unit 14 you also test it in the real star and quiz projects."
+figures:
+  figures/two-clients.svg:
+    - ja: "クイズ 2×3、上限10"
+      en: "Quiz 2×3, cap 10"
+    - ja: "上限の処理を壊す"
+      en: "Cap is broken"
+    - ja: "使う側をすべて試して、初めて影響が分かる"
+      en: "Test every caller, and only then you see the effect"
+    - ja: "失敗：上限を超えた"
+      en: "Fail: over the cap"
+    - ja: "成功：上限に届かない"
+      en: "Pass: below the cap"
+    - ja: "星集め 4×3、上限10"
+      en: "Stars 4×3, cap 10"
+    - ja: "期待 10 ／ 実際 12"
+      en: "expected 10 / actual 12"
+    - ja: "期待 6 ／ 実際 6"
+      en: "expected 6 / actual 6"
+    - ja: "片方だけ試すと、壊れたことを見逃す"
+      en: "Test only one, and you miss what broke"

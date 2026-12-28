@@ -1,0 +1,6 @@
+# 講座の題名と概要、手書きのページの名前。英語のページは pages/ に置きます。
+title: {ja: "プラとモコの再利用のための部品づくり講座", en: "Pura and Moko's Course on Making Reusable Components"}
+summary: {ja: "星集めとクイズを題材に、シンプルな設計、部品の契約・テスト・移植を学び、二つの作品で使える部品を作る。", en: "With a star game and a quiz, learn simple design, contracts, tests and moving a component, and make one that works in two projects."}
+strings:
+- ja: "部品の配布・使い方と総合実習"
+  en: "Component downloads, how to use them and the final project"

@@ -1,0 +1,103 @@
+strings:
+- ja: "同じ約束なら交換できる"
+  en: "The same promise means you can swap them"
+- ja: "上限計算の二実装を複数入力で比較し、見かけの一致だけでは契約を保証できないと知る。"
+  en: "Compare two versions of the cap with several inputs, and learn that one match doesn't prove the contract."
+- ja: "交換可能性"
+  en: "replaceability"
+- ja: "同じ入力条件・結果・副作用の契約を満たす実装を、利用側を壊さず交換できる性質。"
+  en: "Being able to swap in another version that keeps the same contract (inputs, results and side effects) without breaking the caller."
+- ja: "個数を2、4、0に変え、上限を積と等しくしたケースも試す。"
+  en: "Change count to 2, 4 and 0, and also try a case where the cap equals the product."
+- ja: "積が上限より小さい、等しい、大きい場合で実装A・Bは一致？"
+  en: "Do versions A and B match when the product is below, equal to and above the cap?"
+- ja: "未満・等しい・超える・ゼロで両実装を比較し、不一致を検出する変更と復元を記録する。"
+  en: "Compare the two versions below, at and above the cap and at zero. Write down a change that makes them differ, and how you set it back."
+- ja: "別の実装に交換できる判断基準は？"
+  en: "How do you decide that you can swap in another version?"
+- ja: "見た目が同じ"
+  en: "It looks the same"
+- ja: "名前だけ同じ"
+  en: "Only the name is the same"
+- ja: "入力・結果・副作用の契約が同じでテストも通る"
+  en: "The contract (inputs, results and side effects) is the same, and it passes the tests"
+- ja: "名前や一例だけで判断せず、契約と境界を検証する。"
+  en: "Don't decide by the name or one case. Check the contract and the edges."
+- ja: "個数を2、4、0に変え、上限を積と等しくしたケースも試す。 代替部品Bの小さい場合の結果に+1を入れて一例を再実行し、比較で差が見つかることを確かめて戻そう。"
+  en: "Change count to 2, 4 and 0, and also try a case where the cap equals the product. In other component B, add 1 to the result for the smaller case, and run one case again. Check that the comparison finds the difference, then set it back."
+- ja: "A結果"
+  en: "A result"
+- ja: "B結果"
+  en: "B result"
+- ja: "一致"
+  en: "match"
+- ja: "代替部品 %s %s %s"
+  en: "other component %s %s %s"
+lines:
+  replaceable-motivation-1:
+    ja: "積を計算して上限で止める部品Aと、先に上限を結果にして積が小さければ置き換える部品B。どちらを使う？"
+    en: "Component A works out the product and stops it at the cap. Component B starts from the cap, and replaces it if the product is smaller. Which one do I use?"
+  replaceable-motivation-2:
+    ja: "同じ契約なら利用側は内部の違いを知らなくてよい。今回は状態OKもそろえて、同じ条件で比べよう。"
+    en: "With the same contract, the caller doesn't need to know what differs inside. Here both set status to OK too, so we compare them under the same conditions."
+  replaceable-feature-1:
+    ja: "4個で一致したから、もう全く同じと考えていい？"
+    en: "They matched with 4 items. Can I say they're exactly the same now?"
+  replaceable-feature-2:
+    ja: "一例だけでは足りない。積が上限未満・同じ・超過する場合、ゼロも試す。第11単元で不正入力の約束も足す。同じ契約の実装を置き換えられる性質が交換可能性だよ。"
+    en: "One case isn't enough. Try a product below, at and above the cap, and zero. In unit 11 we add a promise for wrong inputs. Being able to swap in another version with the same contract is called replaceability."
+    figure:
+      alt: {ja: "利用側から見た約束は同じで、中身がAとBの二通りある。Aは積を求めてから上限で止め、Bは先に上限を置いて積が小さければ直す。", en: "The promise is the same for the caller, but there are two versions inside, A and B. A works out the product and then stops it at the cap. B starts from the cap and corrects it if the product is smaller."}
+      caption: {ja: "中が違っても、約束が同じなら交換できる", en: "Different inside, but the same promise, so you can swap them"}
+  replaceable-practice-1:
+    ja: "積が上限より小さい、等しい、大きい場合で実装A・Bは一致？"
+    en: "Do versions A and B match when the product is below, equal to and above the cap?"
+  replaceable-practice-2:
+    ja: "個数4、単価3、上限10で実行し、上の「変数」を押すとA・Bとも10。個数2なら6、0なら0。二つの呼出しの上限10を12、個数4へ変えて12で一致するか確認。"
+    en: "Run it with count 4, rate 3 and cap 10, and click \"Variables\" at the top: A and B are both 10. With count 2 it's 6, and with 0 it's 0. Then change the cap from 10 to 12 in both calls, with count 4, and check that they match at 12."
+  replaceable-guide-1-ask:
+    ja: "上限より小さい場合も比べよう。個数を4から2に変えてね。"
+    en: "Let's compare a case below the cap, too. Change count from 4 to 2."
+  replaceable-guide-1-result:
+    ja: "A、Bとも6で、一致はOK。中の作り方が違っても、同じ答えになった。"
+    en: "A and B are both 6, and match is OK. They're made differently inside, but the answer is the same."
+    figure:
+      alt: {ja: "「個数を2にする」が赤い枠。A結果もB結果も6、一致はOK。", en: "\"set count to 2\" is in a red frame. A result and B result are both 6, and match is OK."}
+      caption: {ja: "積が上限より小さいとき", en: "When the product is below the cap"}
+  replaceable-guide-2-ask:
+    ja: "個数を4に戻して、上限を12に変えるよ。まず、Bの呼び出しのここだけ変えて実行してみて。"
+    en: "Set count back to 4. We'll change the cap to 12. First change it only here, in the call for B, and run it."
+  replaceable-guide-2-result:
+    ja: "A結果は10、B結果は12でNG。でも部品が悪いわけじゃない。渡した条件が違うから、比べたことにならないんだ。Aの上限も12にしよう。"
+    en: "A result is 10, B result is 12 and match is NG. But the component isn't bad. We passed different conditions, so it isn't a fair comparison. Let's make A's cap 12 too."
+    figure:
+      alt: {ja: "「得点を計算する 個数 3 10」と「代替部品 個数 3 12」が赤い枠。A結果は10、B結果は12、一致はNG。", en: "\"calculate score count 3 10\" and \"other component count 3 12\" are in red frames. A result is 10, B result is 12 and match is NG."}
+      caption: {ja: "片方の上限だけ変えた場合", en: "When only one cap is changed"}
+  replaceable-more-1:
+    ja: "四つの例では一致した。内部の作り方が違っても契約を保てるんだね。"
+    en: "They matched in four cases. They can keep the same contract even if they're made differently inside."
+  replaceable-more-2:
+    ja: "代替部品Bの小さい場合の結果に+1を入れて一例を再実行し、比較で差が見つかることを確かめて戻そう。"
+    en: "In other component B, add 1 to the result for the smaller case, and run one case again. Check that the comparison finds the difference, then set it back."
+figures:
+  figures/replaceable.svg:
+    - ja: "A：積を求めて、"
+      en: "A: get the product,"
+    - ja: "B：先に上限を置き、"
+      en: "B: start from the cap,"
+    - ja: "上限を超えたら直す"
+      en: "fix it if over the cap"
+    - ja: "上限未満・ちょうど・超過・ゼロの例で、両方を比べる"
+      en: "Compare both below, at and over the cap, and at zero"
+    - ja: "中が違っても、約束が同じなら交換できる"
+      en: "Different inside, same promise: you can swap them"
+    - ja: "利用側"
+      en: "Caller"
+    - ja: "状態"
+      en: "status"
+    - ja: "積が小さければ直す"
+      en: "fix it if smaller"
+    - ja: "約束：積を上限までにする"
+      en: "Promise: product, up to cap"
+    - ja: "結果"
+      en: "result"

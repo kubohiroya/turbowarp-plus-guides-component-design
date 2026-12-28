@@ -1,0 +1,99 @@
+strings:
+- ja: "ちょうどよいシンプルさ"
+  en: "Just simple enough"
+- ja: "同じ結果を返す二つの設計を、説明しやすさと変更箇所で比較する。"
+  en: "Compare two designs that give the same result: how easy they are to explain, and how many places you change."
+- ja: "KISS原則"
+  en: "KISS principle"
+- ja: "今必要な要求を満たし、理解・変更しやすい構成を選ぶ原則。短さそのものが目的ではない。"
+  en: "Choose the design that meets today's needs and is easy to understand and change. Being short isn't the goal."
+- ja: "個数を3、0、6に変更して再実行し、簡単・複雑の結果と分岐を比べる。"
+  en: "Change count to 3, 0 and 6, running it again each time. Compare the results and the branches of simple and complex."
+- ja: "星が3個なら、二つの計算は何点になる？"
+  en: "With 3 stars, how many points do the two calculations give?"
+- ja: "3入力の結果と、単価変更に必要な箇所を示し、必要な条件を消さない理由を説明できる。"
+  en: "Show the results for the 3 inputs and the places to change for a new rate, and explain why you keep the conditions you need."
+- ja: "2つの実装を比べるとき、何を優先する？"
+  en: "When you compare two versions, what comes first?"
+- ja: "同じ要求を満たし理解しやすい構成"
+  en: "A design that meets the same needs and is easy to understand"
+- ja: "同じ要求を満たした上で理解と変更のしやすさを比べる。必要な検証は削らない。"
+  en: "First meet the same needs, then compare how easy they are to understand and change. Don't take out checks that you need."
+- ja: "とにかくブロック数が最少"
+  en: "Simply the fewest blocks"
+- ja: "可能な条件をすべて先に追加"
+  en: "Adding every possible condition in advance"
+- ja: "個数を3、0、6に変更して再実行し、簡単・複雑の結果と分岐を比べる。 単価を2から3へ変更するなら、どこを変える？ 両方で結果をそろえ、変更箇所と理由を記録しよう。"
+  en: "Change count to 3, 0 and 6, running it again each time. Compare the results and the branches of simple and complex. To change the rate from 2 to 3, where do you change it? Make the results match in both, and write down the places you changed and why."
+- ja: "簡単"
+  en: "simple"
+- ja: "複雑"
+  en: "complex"
+lines:
+  simplicity-motivation-1:
+    ja: "星1個につき2点。個数が多いときも少ないときも同じルールなのに、条件をたくさん並べた方が立派な部品かな？"
+    en: "Each star is worth 2 points. The rule is the same for many stars or a few. Does a long row of conditions make a better component?"
+  simplicity-motivation-2:
+    ja: "まず必要なルールを書こう。「個数×2」。違う場合だけ条件を分ければいい。"
+    en: "First write the rule you need: count × 2. Add a branch only when the rule is different."
+  simplicity-feature-1:
+    ja: "簡単な計算と複雑な計算を比べるんだね。短い方なら何でも良いの？"
+    en: "So we compare a simple calculation and a complex one. Is the shorter one always fine?"
+  simplicity-feature-2:
+    ja: "いいえ。KISS原則は、必要な条件を消すことではないよ。同じ要求なら、分岐がなくて意味の明確な方が変更しやすい。"
+    en: ["No. The ", {"span": {"text": "KISS principle", "style": "keyword"}}, " doesn't mean taking out conditions that you need. For the same needs, the one with no branches and a clear meaning is easier to change."]
+    figure:
+      alt: {ja: "簡単な方は個数×2だけ。複雑な方は個数が5より大きいか、0かで分かれるが、どちらの式も個数×2で答えは同じ。式を直す場所は1か所と2か所で違う。", en: "The simple one is just count × 2. The complex one branches on whether count is above 5, or is 0, but every formula gives count × 2, so the answers are the same. The formula is in 1 place in one and in 2 places in the other."}
+      caption: {ja: "同じ答えなら、読みやすい方を選ぶ", en: "For the same answer, choose the one that's easier to read"}
+  simplicity-practice-1:
+    ja: "星が3個なら、二つの計算は何点になる？"
+    en: "With 3 stars, how many points do the two calculations give?"
+  simplicity-practice-2:
+    ja: "「実習スタートを送る」を押す。個数を3→0→6に変え、毎回再実行。上の「変数」を押して「簡単」と「複雑」が同じ値か比べよう。条件ブロックの数も数えよう。"
+    en: "Click \"broadcast Start practice\". Change count from 3 to 0 to 6, and run it again each time. Click \"Variables\" at the top and see whether simple and complex are the same. Count the condition blocks, too."
+  simplicity-guide-1-ask:
+    ja: "1個3点に変えたい。「簡単」の式の2を3にしたら、「複雑」のほうも、最初に見つけたこの2を3に変えよう。"
+    en: "Now we want 3 points for each star. Once you've changed the 2 to 3 in simple, change the first 2 you find in complex, right here, to 3 as well."
+  simplicity-guide-1-result:
+    ja: "あれ、簡単は9、複雑は6。3個のときに通るのは、もう一つの式だった。同じ式が二つあると、直し忘れるんだね。"
+    en: "Huh, simple is 9 and complex is 6. With 3 stars, it was the other formula that ran. When the same formula is there twice, it's easy to miss one."
+    figure:
+      alt: {ja: "「簡単」の式と、「複雑」の一つ目の式が×3に変わっている。二つ目の「複雑」の式は×2のまま。簡単は9、複雑は6。", en: "The formula of simple and the first formula of complex now have × 3. The second formula of complex still has × 2. Simple is 9 and complex is 6."}
+      caption: {ja: "「複雑」を一か所だけ直した場合", en: "When only one place in complex is changed"}
+  simplicity-guide-2-ask:
+    ja: "そのまま、個数を3から6に変えて実行してみて。直し忘れは見つかるかな？"
+    en: "Leave it like that, change count from 3 to 6 and run it. Can you find the place we missed?"
+  simplicity-guide-2-result:
+    ja: "両方18でそろってしまった！ 6個だけ試していたら、間違いに気づけないね。だから3、0、6と条件ごとに試すんだ。"
+    en: "Both are 18, so they match! If we had tried only 6, we would never notice the mistake. That's why we try 3, 0 and 6, one for each condition."
+    figure:
+      alt: {ja: "「個数を6にする」が赤い枠。簡単も複雑も18。", en: "\"set count to 6\" is in a red frame. Simple and complex are both 18."}
+      caption: {ja: "6個だけを試したとき", en: "When you try only 6"}
+  simplicity-more-1:
+    ja: "3個なら両方6、0個なら0、6個なら12。複雑な方は同じ式が複数あるから、1個3点への変更は忘れやすいね。"
+    en: "With 3 both are 6, with 0 both are 0, and with 6 both are 12. The complex one has the same formula in several places, so it's easy to miss one when you change to 3 points."
+  simplicity-more-2:
+    ja: "単価を2から3へ変更するなら、どこを変える？ 両方で結果をそろえ、変更箇所と理由を記録しよう。"
+    en: "To change the rate from 2 to 3, where do you change it? Make the results match in both, and write down the places you changed and why."
+figures:
+  figures/simplicity.svg:
+    - ja: "いいえ"
+      en: "no"
+    - ja: "はい"
+      en: "yes"
+    - ja: "個数 × 2"
+      en: "count × 2"
+    - ja: "個数 ＝ 0 ?"
+      en: "count = 0 ?"
+    - ja: "個数 ＞ 5 ?"
+      en: "count > 5 ?"
+    - ja: "同じ答えなら、読みやすい方を選ぶ"
+      en: "For the same answer, choose the easier to read"
+    - ja: "直す場所は 1か所"
+      en: "1 place to change"
+    - ja: "簡単"
+      en: "simple"
+    - ja: "複雑"
+      en: "complex"
+    - ja: "複雑な方は、同じ式を 2か所とも直す必要がある"
+      en: "In the complex one, you must change the formula in 2 places"
