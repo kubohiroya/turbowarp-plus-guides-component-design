@@ -1,0 +1,96 @@
+strings:
+- ja: "使い方と制約を残す"
+  en: "Write down how to use it, and its limits"
+- ja: "別の人が作者に質問せず利用できる契約・使用例・出典と制約を用意する。"
+  en: "Prepare a contract, examples, sources and limits, so that someone else can use it without asking you."
+- ja: "使用例"
+  en: "usage example"
+- ja: "具体的な入力、期待結果、呼出し順、前提などを示し、他の人が部品を試すための短い例。"
+  en: "A short example that lets someone try a component: real inputs, the expected result, the order of calls and what must be true first."
+- ja: "5,2,8で実行し、個数を−1へ変更。応答を確認し、使用例を二件記述する。"
+  en: "Run it with 5, 2, 8, then change count to −1. Check the reply, and write two usage examples."
+- ja: "5個×2点、上限8の例で、正常時の表示とNG時の表示は何？"
+  en: "For 5 × 2 points with a cap of 8, what is shown when it's fine and when it's NG?"
+- ja: "別の人が二つの例を再現可能な説明と、制約・依存・出典・版を含む契約を書く。"
+  en: "Write a description that lets someone else repeat both examples, and a contract with limits, dependencies, sources and a version."
+- ja: "配布用部品の説明で不足しているのは？ 名前・入力・正常例は書いた。"
+  en: "You wrote the name, the inputs and a normal example of a component you want to share. What is missing?"
+- ja: "配布者の趣味"
+  en: "What you like to do in your free time"
+- ja: "装飾のアニメーション"
+  en: "A fancy animation"
+- ja: "エラー時の結果、依存、版・出典"
+  en: "The result for an error, the dependencies, the version and the source"
+- ja: "正常例だけでなく制約と移植に必要な情報が必要。"
+  en: "Besides a normal example, people need the limits and what it takes to move it."
+- ja: "5,2,8で実行し、個数を−1へ変更。応答を確認し、使用例を二件記述する。 自分の部品向けに、名前・目的・入力・結果・状態・依存・版・出典を1枚にまとめ、別の人に初見で試してもらう。"
+  en: "Run it with 5, 2, 8, then change count to −1. Check the reply, and write two usage examples. For your own component, put the name, purpose, inputs, result, status, dependencies, version and source on one page, and ask someone who has never seen it to try it."
+- ja: "応答"
+  en: "reply"
+- ja: "得点: "
+  en: "Points: "
+- ja: "入力を確認"
+  en: "Check the input"
+lines:
+  instructions-motivation-1:
+    ja: "新しい部品を友だちに渡すのに、名前とコードだけで大丈夫かな？"
+    en: "I want to give my new component to a friend. Are the name and the code enough?"
+  instructions-motivation-2:
+    ja: "入力の範囲、結果・状態、呼び出す場所、例と依存、版と出典を書こう。変更できることとできないことも明示する。"
+    en: "Write the range of the inputs, the result and the status, where to call it, examples, dependencies, the version and the source. Say clearly what can be changed and what can't."
+  instructions-feature-1:
+    ja: "説明書を読むだけで合っているか確かめられる？"
+    en: "Can I tell if it's right just by reading the description?"
+  instructions-feature-2:
+    ja: "読んだ人が例を実行して契約と照合できることが大切。部品の使い方と既存素材のライセンスは別に確認する。相手が再現できる具体的な入力と結果を使用例にする。"
+    en: "What matters is that the reader can run the examples and compare them with the contract. Check the license of any material you used separately from how to use the component. Give real inputs and results that they can repeat as usage examples."
+    figure:
+      alt: {ja: "部品の説明書の項目。入力、結果と状態、使用例5、2、8なら8でOK、誤った例−1なら0でNG、依存と呼び出し場所、版と出典。", en: "The items in a component's description: inputs, result and status, a usage example where 5, 2, 8 gives 8 and OK, a wrong example where −1 gives 0 and NG, dependencies and where to call it, version and source."}
+      caption: {ja: "説明書に書くこと", en: "What to write in the description"}
+  instructions-practice-1:
+    ja: "5個×2点、上限8の例で、正常時の表示とNG時の表示は何？"
+    en: "For 5 × 2 points with a cap of 8, what is shown when it's fine and when it's NG?"
+  instructions-practice-2:
+    ja: "上の「変数」を押すと、最初の応答は「得点: 8」。個数を−1にすると「入力を確認」になる。部品の説明書ページを読み、二つの例を入力・結果・状態で記録。"
+    en: "Click \"Variables\" at the top: the first reply is \"Points: 8\". Make count −1 and it becomes \"Check the input\". Read the component's description page, and write down the inputs, result and status of both examples."
+  instructions-guide-1-ask:
+    ja: "間違った入力の例も、説明書に書けるよう確かめよう。個数を5から-1に変えてね。"
+    en: "Let's check an example with a wrong input, so that you can write it in the description. Change count from 5 to -1."
+  instructions-guide-1-result:
+    ja: "応答は「入力を確認」になった。使う人は、これを見て入力を直せるね。この入力と結果も、使用例に書いておこう。"
+    en: "The reply is now \"Check the input\". People who use it can see that and correct the input. I'll write this input and result as a usage example, too."
+    figure:
+      alt: {ja: "「個数を−1にする」が赤い枠。応答は「入力を確認」、結果は0。", en: "\"set count to −1\" is in a red frame. The reply is \"Check the input\" and the result is 0."}
+      caption: {ja: "入力が範囲外のとき", en: "When the input is out of range"}
+  instructions-more-1:
+    ja: "説明があれば、エラー時の扱いも分かる。仕様と実装が食い違えば説明か実装を見直そう。"
+    en: "With a description, you also know what happens with an error. If the description and the component don't agree, check both again."
+  instructions-more-2:
+    ja: "自分の部品向けに、名前・目的・入力・結果・状態・依存・版・出典を1枚にまとめ、別の人に初見で試してもらう。"
+    en: "For your own component, put the name, purpose, inputs, result, status, dependencies, version and source on one page, and ask someone who has never seen it to try it."
+figures:
+  figures/instructions.svg:
+    - ja: "v1、作者、利用条件"
+      en: "v1, author, terms of use"
+    - ja: "使用例"
+      en: "Example"
+    - ja: "依存・場所"
+      en: "Depends on"
+    - ja: "個数・単価・上限（0〜100の整数）"
+      en: "count, rate, cap (whole, 0 to 100)"
+    - ja: "入力"
+      en: "Inputs"
+    - ja: "得点と、OK または NG"
+      en: "The score, and OK or NG"
+    - ja: "版・出典"
+      en: "Version, source"
+    - ja: "結果・状態"
+      en: "Result, status"
+    - ja: "誤った例"
+      en: "Wrong example"
+    - ja: "説明書に書くこと"
+      en: "What to write in the description"
+    - ja: "読んだ人が使用例を実行して、同じ結果になるか確かめる"
+      en: "The reader runs the examples and checks for the same result"
+    - ja: "部品スプライトの中で呼び出す"
+      en: "Call it inside the component sprite"

@@ -1,0 +1,91 @@
+strings:
+- ja: "部品だけを小さく試す"
+  en: "Test just the component, in small steps"
+- ja: "通常・ゼロ・上限の独立テストを行い、期待値の誤りと実装の誤りを区別する。"
+  en: "Run separate tests for a normal case, zero and the cap, and tell a wrong expected value from a wrong component."
+- ja: "契約テスト"
+  en: "contract test"
+- ja: "利用側の演出を切り離し、部品が決めた入力・出力の約束を満たすかを確かめるテスト。"
+  en: "A test that leaves out the caller's effects and checks that a component keeps its promise about inputs and outputs."
+- ja: "3件を実行し、最初の期待値6を7に変えて失敗を起こし、戻して再実行する。"
+  en: "Run the 3 tests. Change the first expected value from 6 to 7 to make one fail, then set it back and run it again."
+- ja: "3つのテスト中1つの期待値だけ間違えると成功・失敗は何件？"
+  en: "If just one of the 3 expected values is wrong, how many pass and how many fail?"
+- ja: "3件の初期結果、期待値を誤らせた結果、復元、追加した境界1件の根拠を示す。"
+  en: "Show the first result of the 3 tests, the result with the wrong expected value, the result after setting it back, and the reason for the extra test at the edge."
+- ja: "期待値は何から決める？"
+  en: "What do you use to decide an expected value?"
+- ja: "契約と具体的な計算"
+  en: "The contract and working it out yourself"
+- ja: "独立した期待値でないと実装と一緒に同じ誤りを含む恐れがある。"
+  en: "If the expected value isn't worked out separately, it may have the same mistake as the component."
+- ja: "実装を一度動かした出力"
+  en: "The output from running the component once"
+- ja: "成功件数を増やしやすい数値"
+  en: "A number that gives more passes"
+- ja: "3件を実行し、最初の期待値6を7に変えて失敗を起こし、戻して再実行する。 追加の境界例（上限と積が等しい）を一件書き足そう。入力 (5,2,10)、期待10。追加した根拠も記録する。"
+  en: "Run the 3 tests. Change the first expected value from 6 to 7 to make one fail, then set it back and run it again. Add one more test at the edge, where the product equals the cap: inputs (5,2,10), expected 10. Write down why you added it."
+lines:
+  small-test-motivation-1:
+    ja: "星集めのゲームを毎回全部遊ばないと、部品が正しいか分からない？"
+    en: "Do I have to play the whole star game every time to know if the component is right?"
+  small-test-motivation-2:
+    ja: "部品だけに入力を渡して、期待値と結果を比べればよい。通常、ゼロ、上限を超える例の3つを用意したよ。"
+    en: "You can pass inputs to just the component and compare the result with an expected value. Here are 3 tests: a normal case, zero, and one that goes over the cap."
+  small-test-feature-1:
+    ja: "テストの期待値は、部品を動かした結果から写せばいい？"
+    en: "Can I copy the expected values from what the component gives?"
+  small-test-feature-2:
+    ja: "契約から独立に計算しよう。誤った実装の結果を期待値にすると、間違いを見逃すよ。こうした部品の約束を検査するのが契約テスト。"
+    en: "Work them out separately, from the contract. If you use the result of a wrong component as the expected value, you miss the mistake. Testing a component's promise like this is a contract test."
+    figure:
+      alt: {ja: "入力3、2、10に対し、約束から計算した期待値6と、部品を動かした実際の値6を別々に求めて比べる。部品の結果を期待値に写さない。", en: "For the inputs 3, 2, 10, the expected value 6 worked out from the promise and the actual value 6 from running the component are found separately and then compared. The component's result is not copied as the expected value."}
+      caption: {ja: "期待値は、約束の方から計算する", en: "Work out the expected value from the promise"}
+  small-test-practice-1:
+    ja: "3つのテスト中1つの期待値だけ間違えると成功・失敗は何件？"
+    en: "If just one of the 3 expected values is wrong, how many pass and how many fail?"
+  small-test-practice-2:
+    ja: "上の「変数」を押して成功3・失敗0を確認。最初の比較ブロック内の期待値6を7へ。成功2・失敗1を確かめ、6に戻して成功3を確認。"
+    en: "Click \"Variables\" at the top and check pass 3, fail 0. In the first comparison block, change the expected value 6 to 7. Check pass 2, fail 1, then set it back to 6 and check pass 3."
+  small-test-guide-1-ask:
+    ja: "期待値をわざと間違えよう。最初の比較の6を7に変えて実行してね。"
+    en: "Let's make an expected value wrong on purpose. Change the 6 in the first comparison to 7 and run it."
+  small-test-guide-1-result:
+    ja: "成功2、失敗1。部品は正しいのに失敗と出た。今回は期待値のほうが間違いだね。"
+    en: "Pass 2, fail 1. The component is right, but it says fail. This time the expected value is the mistake."
+    figure:
+      alt: {ja: "「結果＝7」が赤い枠。成功は2、失敗は1、結果は10。", en: "\"result = 7\" is in a red frame. Pass is 2, fail is 1 and result is 10."}
+      caption: {ja: "期待値を間違えたとき", en: "When the expected value is wrong"}
+  small-test-guide-2-ask:
+    ja: "6に戻したら、今度は定義の中の、上限で止めるこの「もし」を丸ごと外してみよう。"
+    en: "Set it back to 6. Now take out this whole \"if\" in the definition, the one that stops at the cap."
+  small-test-guide-2-result:
+    ja: "また成功2、失敗1。数は同じなのに、今度は部品が間違っている。どの例が失敗したかまで見ないと、直す所は分からないね。"
+    en: "Pass 2, fail 1 again. The numbers are the same, but this time the component is wrong. You have to see which test failed to know what to fix."
+    figure:
+      alt: {ja: "定義には「結果を個数×単価にする」と「状態をOKにする」だけが残っている。成功は2、失敗は1、結果は12。", en: "Only \"set result to count × rate\" and \"set status to OK\" are left in the definition. Pass is 2, fail is 1 and result is 12."}
+      caption: {ja: "部品を間違えたとき", en: "When the component is wrong"}
+  small-test-more-1:
+    ja: "失敗は「結果と期待が違う」という知らせで、いつも実装が悪いとは限らないね。"
+    en: "A fail tells you that the result and the expected value differ. It doesn't always mean that the component is bad."
+  small-test-more-2:
+    ja: "追加の境界例（上限と積が等しい）を一件書き足そう。入力 (5,2,10)、期待10。追加した根拠も記録する。"
+    en: "Add one more test at the edge, where the product equals the cap: inputs (5,2,10), expected 10. Write down why you added it."
+figures:
+  figures/small-test.svg:
+    - ja: "3×2、上限は10"
+      en: "3×2, cap 10"
+    - ja: "入力 (3, 2, 10)"
+      en: "Inputs (3, 2, 10)"
+    - ja: "同じなら成功"
+      en: "Same: pass"
+    - ja: "実際 6"
+      en: "actual 6"
+    - ja: "期待 6"
+      en: "expect 6"
+    - ja: "期待値は、約束の方から計算する"
+      en: "Work out the expected value from the promise"
+    - ja: "約束を読んで計算"
+      en: "Work out by contract"
+    - ja: "部品を動かす"
+      en: "Run the component"

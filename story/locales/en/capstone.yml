@@ -1,0 +1,105 @@
+strings:
+- ja: "二つの作品で使える部品を完成させる"
+  en: "Finish a component that works in two projects"
+- ja: "二作品の要望を比べ、最小の部品、移植、テスト、説明を揃え、他者の利用で評価する。"
+  en: "Compare what two projects need, prepare the smallest component, the move, tests and a description, and judge it by someone else using it."
+- ja: "再利用可能な部品"
+  en: "reusable component"
+- ja: "同じ契約で複数の利用側に組み込め、必要な依存・使用例・テストとともに渡せる部品。"
+  en: "A component that fits several callers with the same contract, and that you can pass on with its dependencies, examples and tests."
+- ja: "基準4件を実行し、自分の二用途で入力を変え、同じ契約の部品を二作品に移植する。"
+  en: "Run the 4 basic tests, change the inputs for two uses of your own, and move the component with the same contract into two projects."
+- ja: "同じ部品を星集めとクイズで使えると言うために何を示す？"
+  en: "What do I show to say that the same component works in the star game and the quiz?"
+- ja: "同じ部品の二つの作品、契約・版・出典、正常/境界/NG・回帰結果、初見利用者の確認と改善点を提示する。"
+  en: "Show two projects with the same component, the contract, version and source, the results for normal, edge, NG and regression tests, what a first-time user found and what you improved."
+- ja: "再利用できることのもっとも強い証拠は？"
+  en: "What is the strongest proof that something can be reused?"
+- ja: "コードが長い"
+  en: "The code is long"
+- ja: "同じ契約の部品が二作品で動き、テストと初見利用の結果がある"
+  en: "A component with the same contract works in two projects, and there are results from tests and from a first-time user"
+- ja: "実際の複数の利用側と契約・テスト・他者利用が設計の証拠。"
+  en: "Real callers, the contract, the tests and use by others are the proof of the design."
+- ja: "作者だけが動かせる"
+  en: "Only the author can make it work"
+- ja: "基準4件を実行し、自分の二用途で入力を変え、同じ契約の部品を二作品に移植する。 自作sprite3、利用例2作品、契約メモ、テスト表を渡し、別の学習者に説明なしで1例を実行してもらう。失敗した点だけ改善して版を付け直す。"
+  en: "Run the 4 basic tests, change the inputs for two uses of your own, and move the component with the same contract into two projects. Give another learner your sprite3, two example projects, notes on the contract and a table of tests, and ask them to run one example without your help. Improve only what went wrong, and give it a new version."
+- ja: "星個数"
+  en: "stars"
+- ja: "問正解"
+  en: "right answers"
+- ja: "星結果"
+  en: "star result"
+- ja: "問結果"
+  en: "quiz result"
+lines:
+  capstone-motivation-1:
+    ja: "星集めとクイズを完成させた！ 両方で得点が出れば、再利用できる部品と言っていい？"
+    en: "I finished the star game and the quiz! If both show a score, can I say that the component is reusable?"
+  capstone-motivation-2:
+    ja: "同じ部品の契約を使っているか、変更が不要な側を壊さないか、別の学習者が取り込めるかを確かめよう。"
+    en: "Check that both use the contract of the same component, that a change doesn't break the one that needs no change, and that another learner can load it."
+  capstone-feature-1:
+    ja: "まず新しい用途のための引数を何個も足す？"
+    en: "Do I first add lots of inputs for new uses?"
+  capstone-feature-2:
+    ja: "二つの具体的な用途から必要な違いを決める。契約を変更するなら使う側に知らせ、正常・境界・不正入力・両作品の回帰を確かめる。それが再利用可能な部品の証拠になる。"
+    en: "Decide the differences you need from two real uses. If you change the contract, tell the people who use it, and check normal cases, edges, wrong inputs and regression in both projects. That's the proof of a reusable component."
+    figure:
+      alt: {ja: "同じ部品v1を星集めとクイズの二つの作品で使い、正常、境界、不正入力、回帰の各テストを両方で行う。最後に別の人が取り込んで確かめる。", en: "The same component, v1, is used in two projects, the star game and the quiz. Normal, edge, wrong-input and regression tests are run in both. At the end, another person loads it and checks it."}
+      caption: {ja: "再利用できると言うための証拠", en: "Proof that you can reuse it"}
+  capstone-practice-1:
+    ja: "同じ部品を星集めとクイズで使えると言うために何を示す？"
+    en: "What do I show to say that the same component works in the star game and the quiz?"
+  capstone-practice-2:
+    ja: "実習の星個数・問正解を変更し、二つの結果を予想しよう。実行後に上の「変数」を押して確かめよう。配布ページの二作品を複製し、別の題材・単価・上限に変更。定義は同じものを使い、両方の利用結果と追加テストを記録する。"
+    en: "Change stars and right answers in the practice, and predict the two results. Run it, then click \"Variables\" at the top to check. Copy the two projects from the download page, and change the topic, the rate and the cap. Use the same definition, and write down the results of both and your extra tests."
+  capstone-guide-1-ask:
+    ja: "クイズを1問2点にしたい。変えるのは定義かな、呼び出しかな？ ここの3を2に変えて実行しよう。"
+    en: "You want 2 points for each quiz question. Do you change the definition or the call? Change this 3 to 2 and run it."
+  capstone-guide-1-result:
+    ja: "問結果は4、星結果は10のまま。4件のテストも全部成功。使う側だけ変えて、部品は触らずに済んだね。"
+    en: "Quiz result is 4, and star result is still 10. All 4 tests pass. I changed only the caller, and never touched the component."
+    figure:
+      alt: {ja: "「得点を計算する 問正解 2 10」が赤い枠。星結果は10、問結果は4、成功は4、失敗は0。", en: "\"calculate score right answers 2 10\" is in a red frame. Star result is 10, quiz result is 4, pass is 4 and fail is 0."}
+      caption: {ja: "使う側の引数だけを変えた後", en: "After changing only the caller's input"}
+  capstone-guide-2-ask:
+    ja: "では、問正解を2から7に増やすと？ 3点に戻してから、予想して試そう。"
+    en: "What if right answers goes from 2 to 7? Set it back to 3 points, predict, and try it."
+  capstone-guide-2-result:
+    ja: "21ではなく10。上限も同じ部品が守ってくれた。クイズ側に上限を書き直さなくていいんだ。"
+    en: "It's 10, not 21. The same component keeps to the cap, too. I don't have to write the cap again on the quiz side."
+    figure:
+      alt: {ja: "「問正解を7にする」が赤い枠。星結果は10、問結果は10、成功は4、失敗は0。", en: "\"set right answers to 7\" is in a red frame. Star result is 10, quiz result is 10, pass is 4 and fail is 0."}
+      caption: {ja: "上限を超える入力", en: "An input that goes over the cap"}
+  capstone-more-1:
+    ja: "部品の完成は、見た目ではなく他の作品に取り込んで、期待どおり動くことで確かめられる。"
+    en: "You can tell that a component is finished not by its looks, but by loading it into another project and seeing it work as expected."
+  capstone-more-2:
+    ja: "自作sprite3、利用例2作品、契約メモ、テスト表を渡し、別の学習者に説明なしで1例を実行してもらう。失敗した点だけ改善して版を付け直す。"
+    en: "Give another learner your sprite3, two example projects, notes on the contract and a table of tests, and ask them to run one example without your help. Improve only what went wrong, and give it a new version."
+figures:
+  figures/capstone.svg:
+    - ja: "クイズの作品"
+      en: "Quiz project"
+    - ja: "不正入力"
+      en: "Wrong input"
+    - ja: "両方で確かめる"
+      en: "Check in both"
+    - ja: "再利用できると言うための証拠"
+      en: "Proof that you can reuse it"
+    - ja: "同じ部品 v1"
+      en: "Component v1"
+    - ja: "回帰"
+      en: "Regression"
+    - ja: "境界"
+      en: "Edges"
+    - ja: "星集めの作品"
+      en: "Star project"
+    - ja: "最後に、別の人が説明書だけで取り込み、"
+      en: "At the end, someone else loads it with only the"
+    - ja: "期待どおりに動くかを確かめる"
+      en: "description, and checks that it works as expected"
+    - ja: "正常"
+      en: "Normal"

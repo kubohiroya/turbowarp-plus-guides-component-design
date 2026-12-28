@@ -1,0 +1,121 @@
+strings:
+- ja: "同じ形でも違う仕事"
+  en: "The same shape, but different jobs"
+- ja: "同一式と同一責務を区別し、異なる変更理由を持つ処理を分離する。"
+  en: "Tell apart the same formula and the same job, and separate things that change for different reasons."
+- ja: "DRY原則"
+  en: "DRY principle"
+- ja: "同じ知識・規則を複数箇所に重ねない考え方。見た目が似ていても別の規則なら無理に統合しない。"
+  en: "Don't keep the same knowledge or rule in several places. If the rules are different, don't force them together just because they look alike."
+- ja: "問倍率を2から3へ変え、星別・問別と星共通・問共通の結果を比べる。"
+  en: "Change quiz multiplier from 2 to 3, and compare star own and quiz own with star shared and quiz shared."
+- ja: "クイズだけボーナス倍率を3にしたら、星ボーナスは変えるべき？"
+  en: "If only the quiz gets a bonus multiplier of 3, should the star bonus change?"
+- ja: "差が生じる具体例を実行し、同じ知識の重複と別規則の偶然の一致を説明する。"
+  en: "Run an example where they differ, and explain repeated knowledge and different rules that happen to match."
+- ja: "今は式が同じだが別々に変更される二規則は？"
+  en: "Two rules have the same formula now, but they change separately. What do you do?"
+- ja: "変更理由を調べ、規則を分離する"
+  en: "Find out why they change, and keep the rules apart"
+- ja: "同じ見た目は同じ責務を保証しない。"
+  en: "Looking the same doesn't mean having the same job."
+- ja: "一つの設定値に統合する"
+  en: "Put them together in one setting"
+- ja: "将来の全規則を一つの条件に入れる"
+  en: "Put every future rule into one condition"
+- ja: "問倍率を2から3へ変え、星別・問別と星共通・問共通の結果を比べる。 共通版の星呼出しでは独立した倍率2を渡す。どの知識なら共有し、どの規則なら分離するかを図にしよう。"
+  en: "Change quiz multiplier from 2 to 3, and compare star own and quiz own with star shared and quiz shared. In the shared version, pass the star call its own multiplier, 2. Draw which knowledge you share and which rules you keep apart."
+- ja: "星別"
+  en: "star own"
+- ja: "問別"
+  en: "quiz own"
+- ja: "星共通"
+  en: "star shared"
+- ja: "問共通"
+  en: "quiz shared"
+- ja: "問倍率"
+  en: "quiz multiplier"
+- ja: "星ボーナス %s"
+  en: "star bonus %s"
+- ja: "クイズボーナス %s %s"
+  en: "quiz bonus %s %s"
+- ja: "共通ボーナス %s %s"
+  en: "shared bonus %s %s"
+- ja: "倍率"
+  en: "multiplier"
+- ja: "共通結果"
+  en: "shared result"
+- ja: "[\"個数\"]"
+  en: "[\"count\"]"
+- ja: "[\"個数\", \"倍率\"]"
+  en: "[\"count\", \"multiplier\"]"
+lines:
+  different-jobs-motivation-1:
+    ja: "星のボーナスもクイズのボーナスも今は個数×2。同じ形だから一つにしよう！"
+    en: "The star bonus and the quiz bonus are both count × 2 right now. They look the same, so let's make them one!"
+  different-jobs-motivation-2:
+    ja: "二つは本当に同じ規則かな？ 星のルールは星ゲーム、クイズのルールはクイズの担当者が別々に決める。"
+    en: "Are they really the same rule? The star game decides the star rule, and the person in charge of the quiz decides the quiz rule, separately."
+  different-jobs-feature-1:
+    ja: "DRY原則は重複をなくすことだよね。"
+    en: "Doesn't the DRY principle say to remove repeats?"
+  different-jobs-feature-2:
+    ja: "重複する「知識」を一箇所にする原則だよ。別の理由で変わるものまで同じ設定に結びつけると、変更が波及する。共通の算術だけを切り出す方法もある。"
+    en: "It's about keeping repeated \"knowledge\" in one place. If you tie things that change for different reasons to one setting, a change spreads. You can also share only the arithmetic."
+  different-jobs-practice-1:
+    ja: "クイズだけボーナス倍率を3にしたら、星ボーナスは変えるべき？"
+    en: "If only the quiz gets a bonus multiplier of 3, should the star bonus change?"
+  different-jobs-practice-2:
+    ja: "上の「変数」を押して、星別・問別・星共通・問共通がすべて6なら「問倍率を2にする」を3へ変更。星別6・問別9に対して、誤って一つの倍率を共有した星共通も9になるか見る。"
+    en: "Click \"Variables\" at the top. If star own, quiz own, star shared and quiz shared are all 6, change \"set quiz multiplier to 2\" to 3. Star own stays 6 and quiz own is 9. See if star shared, which shares one multiplier by mistake, becomes 9 too."
+  different-jobs-guide-1-ask:
+    ja: "クイズだけ3倍にするつもりで、ここの2を3に変えよう。"
+    en: "We want 3 times for the quiz only. Change this 2 to 3."
+  different-jobs-guide-1-result:
+    ja: "星別は6のままなのに、星共通は9。頼まれていない星のボーナスまで上がっちゃった！"
+    en: "Star own is still 6, but star shared is 9. The star bonus went up too, and nobody asked for that!"
+    figure:
+      alt: {ja: "「問倍率を3にする」が赤い枠。星別は6、問別は9、星共通は9、問共通は9。", en: "\"set quiz multiplier to 3\" is in a red frame. Star own is 6, quiz own is 9, star shared is 9 and quiz shared is 9."}
+      caption: {ja: "クイズの倍率を変えたとき", en: "When the quiz multiplier is changed"}
+  different-jobs-guide-2-ask:
+    ja: "原因は、星の計算にもクイズの倍率を渡しているこの場所。変数を外して、2を入れよう。"
+    en: "The cause is here, where the star calculation gets the quiz multiplier too. Take out the variable and put in 2."
+  different-jobs-guide-2-result:
+    ja: "星共通は6、問共通は9。計算の部品は一つでも、渡す決まりは別々にすればいいんだね。"
+    en: "Star shared is 6 and quiz shared is 9. There can be one component for the calculation, as long as each rule is passed separately."
+    figure:
+      alt: {ja: "一つ目の「共通ボーナス 3 2」と、二つ目の「共通ボーナス 3 問倍率」が赤い枠。星共通は6、問共通は9。", en: "The first \"shared bonus 3 2\" and the second \"shared bonus 3 quiz multiplier\" are in red frames. Star shared is 6 and quiz shared is 9."}
+      caption: {ja: "星には独立した倍率を渡す", en: "Pass the stars their own multiplier"}
+  different-jobs-more-1:
+    ja: "似た式を同じ意味だと決めつけると、星に頼まれていない変更まで入るね。"
+    en: "If I decide that similar formulas mean the same thing, the stars get changes that nobody asked for."
+    figure:
+      alt: {ja: "クイズの倍率を2から3に変えた例。倍率を共有すると星も6から9に変わる。別々に持てば、星は6のままクイズだけ9になる。", en: "The quiz multiplier changes from 2 to 3. If the multiplier is shared, the stars change from 6 to 9 as well. If each has its own, the stars stay at 6 and only the quiz becomes 9."}
+      caption: {ja: "倍率を共有すると、変更も伝わる", en: "When the multiplier is shared, so is the change"}
+  different-jobs-more-2:
+    ja: "共通版の星呼出しでは独立した倍率2を渡す。どの知識なら共有し、どの規則なら分離するかを図にしよう。"
+    en: "In the shared version, pass the star call its own multiplier, 2. Draw which knowledge you share and which rules you keep apart."
+figures:
+  figures/different-jobs.svg:
+    - ja: "6 のまま"
+      en: "stays 6"
+    - ja: "クイズ 2 → 3"
+      en: "Quiz 2 → 3"
+    - ja: "クイズ 3問"
+      en: "Quiz: 3"
+    - ja: "倍率 2 → 3"
+      en: "Shared 2 → 3"
+    - ja: "倍率を共有"
+      en: "Shared multiplier"
+    - ja: "倍率を共有すると、変更も伝わる"
+      en: "When the multiplier is shared, so is the change"
+    - ja: "倍率を別々に持つ"
+      en: "Separate multipliers"
+    - ja: "式の形が同じでも、変える理由が違えば分ける"
+      en: "Same formula, but different reasons to change: keep them apart"
+    - ja: "星 3個"
+      en: "Stars: 3"
+    - ja: "星の倍率 2"
+      en: "Stars 2"
+    - ja: "頼まれていない星まで変わる"
+      en: "The stars change too, unasked"

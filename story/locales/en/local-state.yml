@@ -1,0 +1,99 @@
+strings:
+- ja: "値を渡し、内部の状態を守る"
+  en: "Pass values, and protect the state inside"
+- ja: "同じ部品を連続して呼び、出力を利用側で保存して内部状態と区別する。"
+  en: "Call the same component twice in a row. Save the output on the caller's side, and tell it apart from the state inside."
+- ja: "カプセル化"
+  en: "encapsulation"
+- ja: "部品内部の状態を利用側から直接操作させず、定めた入口と結果を使う設計。"
+  en: "A design where callers don't touch the state inside a component, but use its set entrance and its result."
+- ja: "A・Bを連続呼出しし、Aの単価を2から3へ変えてA結果・B結果を見る。"
+  en: "Call A and B one after the other. Change A's rate from 2 to 3, and look at A result and B result."
+- ja: "Aの計算の後にBを呼ぶと、「結果」とA結果はどうなる？"
+  en: "If I call B after calculating A, what happens to result and to A result?"
+- ja: "連続呼出しでA結果とB結果を保持し、共有変数、ローカル変数、同一スプライト内の呼出しを区別する。"
+  en: "Keep both A result and B result after two calls in a row, and tell apart shared variables, local variables and calls inside the same sprite."
+- ja: "Aの値を後で使うには、Bを呼ぶ前に何をする？"
+  en: "You want to use A's value later. What do you do before you call B?"
+- ja: "結果を全スプライト用に変える"
+  en: "Change result to be for all sprites"
+- ja: "何もしない"
+  en: "Nothing"
+- ja: "結果を利用側の変数に保存する"
+  en: "Save the result in a variable of the caller"
+- ja: "出力変数は次の呼出しで上書きされる。必要な値を直後に保存する。"
+  en: "The next call writes over the output variable. Save the value you need right away."
+- ja: "A・Bを連続呼出しし、Aの単価を2から3へ変えてA結果・B結果を見る。 Bを追加したのにAの結果が変わらない理由を、引数・内部変数・利用側の保存変数に分けて説明しよう。"
+  en: "Call A and B one after the other. Change A's rate from 2 to 3, and look at A result and B result. Adding B doesn't change A's result. Explain why, using the inputs, the variables inside and the variables where the caller saves."
+- ja: "A結果"
+  en: "A result"
+- ja: "B結果"
+  en: "B result"
+lines:
+  local-state-motivation-1:
+    ja: "ひとつの得点部品を二度呼ぶと、最初の結果が消えちゃう？"
+    en: "If I call one score component twice, is the first result gone?"
+  local-state-motivation-2:
+    ja: "マイブロックの出力は同じローカル変数に上書きされる。利用側は必要な値をすぐ別の変数に保存する。"
+    en: "The custom block writes over the same local variable each time. The caller saves the value it needs in another variable right away."
+  local-state-feature-1:
+    ja: "中の「結果」は外のスプライトから直接読めるの？"
+    en: "Can another sprite read the \"result\" inside directly?"
+  local-state-feature-2:
+    ja: "「このスプライトのみ」の変数だから他のスプライトの共有変数ではない。ここでは呼び出すコードも部品のスプライト内に置く。並行して呼ぶ契約ではないよ。このように部品の決めた入口を使う設計をカプセル化という。"
+    en: "It's a variable \"for this sprite only\", so it isn't shared with other sprites. Here the calling code is in the component's sprite, too. The contract doesn't cover calls at the same time. Using a component only through its set entrance like this is called encapsulation."
+  local-state-practice-1:
+    ja: "Aの計算の後にBを呼ぶと、「結果」とA結果はどうなる？"
+    en: "If I call B after calculating A, what happens to result and to A result?"
+  local-state-practice-2:
+    ja: "実習を開始して上の「変数」を押すと、A結果6、B結果8、結果8。Aの呼出し「3,2,10」の単価を3へ変えて再実行。A結果9、B結果8になるか確認する。"
+    en: "Start the practice and click \"Variables\" at the top: A result is 6, B result is 8 and result is 8. In A's call \"3, 2, 10\", change the rate to 3 and run it again. Check that A result is 9 and B result is 8."
+  local-state-guide-1-ask:
+    ja: "Aの呼び出しはこれ。単価の2を3に変えて実行しよう。"
+    en: "This is the call for A. Change the 2, the rate, to 3 and run it."
+  local-state-guide-1-result:
+    ja: "A結果は9、B結果は8。「結果」はBで上書きされて8だけど、Aはその前に保存してあったから残ったよ。"
+    en: "A result is 9 and B result is 8. B wrote 8 over \"result\", but A was saved before that, so it's still there."
+    figure:
+      alt: {ja: "「得点を計算する 3 3 10」と、すぐ下の「A結果を結果にする」が赤い枠。A結果は9、B結果は8、結果は8。", en: "\"calculate score 3 3 10\" and \"set A result to result\" just below it are in red frames. A result is 9, B result is 8 and result is 8."}
+      caption: {ja: "Aの単価を変えた後", en: "After changing A's rate"}
+  local-state-guide-2-ask:
+    ja: "Aを戻して、次はBの個数を2から5に変えてみて。Aの結果も変わるかな？"
+    en: "Set A back, and change B's count from 2 to 5. Does A's result change too?"
+  local-state-guide-2-result:
+    ja: "Bは5×4が上限で止まって10、Aは6のまま。別々に保存したから、影響しないんだ。"
+    en: "For B, 5 × 4 stopped at the cap, 10, and A is still 6. They're saved separately, so one doesn't affect the other."
+    figure:
+      alt: {ja: "「得点を計算する 5 4 10」が赤い枠。A結果は6、B結果は10、結果は10。", en: "\"calculate score 5 4 10\" is in a red frame. A result is 6, B result is 10 and result is 10."}
+      caption: {ja: "Bの個数を変えた後", en: "After changing B's count"}
+  local-state-more-1:
+    ja: "Bの呼出し後の結果は8。でもA結果は9のままだ。結果を保存する役目は利用側なんだ。"
+    en: "After the call for B, result is 8. But A result is still 9. Saving the result is the caller's job."
+    figure:
+      alt: {ja: "Aを呼ぶと部品の結果は9になり、利用側がA結果に保存する。続けてBを呼ぶと結果は8に上書きされるが、A結果は9のまま残り、B結果に8を保存する。", en: "Calling A makes the component's result 9, and the caller saves it in A result. Then calling B writes 8 over the result, but A result is still 9, and 8 is saved in B result."}
+      caption: {ja: "次に呼ぶ前に、結果を保存する", en: "Save the result before the next call"}
+  local-state-more-2:
+    ja: "Bを追加したのにAの結果が変わらない理由を、引数・内部変数・利用側の保存変数に分けて説明しよう。"
+    en: "Adding B doesn't change A's result. Explain why, using the inputs, the variables inside and the variables where the caller saves."
+figures:
+  figures/local-state.svg:
+    - ja: "Aを呼ぶ (3, 3, 10)"
+      en: "Call A (3, 3, 10)"
+    - ja: "A結果 9"
+      en: "A result 9"
+    - ja: "Bを呼ぶ (2, 4, 10)"
+      en: "Call B (2, 4, 10)"
+    - ja: "B結果 8"
+      en: "B result 8"
+    - ja: "「結果」は一つしかない。Aの値は保存した側に残る"
+      en: "There is only one result. A's value stays where it was saved"
+    - ja: "上書き"
+      en: "replace"
+    - ja: "保存"
+      en: "save"
+    - ja: "利用側の変数"
+      en: "Caller's variables"
+    - ja: "次に呼ぶ前に、結果を保存する"
+      en: "Save the result before the next call"
+    - ja: "部品の「結果」"
+      en: "Component's result"

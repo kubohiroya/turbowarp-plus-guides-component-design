@@ -3,7 +3,7 @@
 [単元の目次](https://kubohiroya.github.io/turbowarp-plus-guides-component-design/talk-lessons/) ·
 [学習パス](https://kubohiroya.github.io/turbowarp-plus-guides-component-design/learning-path.html) ·
 [部品の配布・総合実習](https://kubohiroya.github.io/turbowarp-plus-guides-component-design/component-lab.html) ·
-[English companion](https://kubohiroya.github.io/turbowarp-plus-guides-component-design/english.html) ·
+[英語版](https://kubohiroya.github.io/turbowarp-plus-guides-component-design/en/) ·
 [全講座一覧](https://kubohiroya.github.io/turbowarp-plus-packages/courses.html)
 
 部品を「使う」だけでなく、他の作品を作る人が使える部品を設計・テスト・配布する。
@@ -75,14 +75,13 @@
 
 ## 編集・検証・公開
 
-Node 24、Python 3.12。guides-template（版は package.json を参照） と kamishibai-app 4.0.125、
+Node 24、Python 3.12。guides-template（版は package.json を参照） と kamishibai-app 4.0.136、
 ベース作品のハッシュを固定。公開時に生成するのでランタイムやSB3をGitに重複保存しない。
-講座の日本語会話・確認問題に加え、全15単元の英語実習案内と英語UIのEditorリンクを用意。
-英語の独立した全会話翻訳版ではない。
 
 ```sh
 npm ci --ignore-scripts
 npm run build
+npm run check:locales
 npm test
 ```
 
@@ -92,11 +91,26 @@ npm test
 - `story/activities.json`：確認問題15、実習/説明課題15
 - `story/glossary.json`：統合用語索引と直接リンク
 - `scripts/practice.py`：SB3と配布用sprite3を生成する開発用コード（学習者にPythonを要求しない）
-- `story/component-lab.html`・`english.html`：配布仕様・使用例・英語実習案内
+- `story/component-lab.html`：配布仕様・使用例
+- `story/english.html`：以前の英語実習案内のURL。英語版へ移動する
+- `story/locales/en/`：英語版の訳（下記）
 - `scripts/test.py`：ブロック接続、限定オペコードの解釈、変更例、契約、定義の同一性、
   キーイベントの結果、生成物と用語アンカーを検査。実Editor実機確認とは区別する。
 
 関連: [packages #364](https://github.com/kubohiroya/turbowarp-plus-packages/issues/364)
+
+## 英語版
+
+[英語版を開く](https://kubohiroya.github.io/turbowarp-plus-guides-component-design/en/)
+
+英語版は、日本語の正本に `story/locales/en/` の訳を当てて作ります。`docs/en/` を直接編集しません。
+
+- `<単元ID>.yml`: 会話、実習の作品、目標、課題、図解の中の文の訳。`common.yml` は全単元で共通の訳、`course.yml` は講座名と追加ページの名前。
+- `practice/glossary.yml`: 用語索引。`practice/clients.yml`: 配布する部品と作品（`docs/en/clients/`）の名前と背景の文。`practice/figures.yml`: 操作結果の図の見出し。
+- `pages/component-lab.html`: 手書きの配布ページ。
+- `figures/guide/`: 英語の操作結果の図。`npm run figures:guide -- 単元ID --locale=en` が英語のエディターから作ります。コミットします。図解 `story/lessons/figures/<単元ID>.svg` の英語版は、ビルドが日本語の図の文を置き換えて作るので、置きません。
+
+どの訳にも原文 `ja` と訳文 `en` を書きます。日本語の原文を変えたのに訳を直していないと、ビルドが止まります。`npm run check:locales` は、日本語版とのブロック構造の一致、残った日本語、リンクを検査します。用語索引と配布作品は `scripts/locales.mjs` が仕上げ、`scripts/test-locales.mjs` が検査します。
 
 ## 操作の案内と結果の図
 

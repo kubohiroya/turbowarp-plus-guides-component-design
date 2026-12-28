@@ -1,0 +1,109 @@
+strings:
+- ja: "依存を見えるようにする"
+  en: "Make dependencies easy to see"
+- ja: "暗黙の変数参照と明示した引数を比較し、移植前に必要なものを明記する。"
+  en: "Compare a variable that is read out of sight with a clear input, and write down what is needed before you move a component."
+- ja: "依存関係"
+  en: "dependency"
+- ja: "ある部品の動作に必要な値、他の部品、メッセージ、環境などとの関係。"
+  en: "Something a component needs in order to work: values, other components, messages, the environment and so on."
+- ja: "隠れ単価2→5の前後の暗黙版・明示版を比較し、5を7へ変更する。"
+  en: "Compare the hidden and explicit versions before and after hidden rate goes from 2 to 5. Then change the 5 to 7."
+- ja: "呼出しが同じでも隠れ単価が変わると、暗黙版の結果は？"
+  en: "The call is the same, but hidden rate changes. What does the hidden version give?"
+- ja: "暗黙前後・明示前後を記録し、値・メッセージ・必要なスプライトの依存を明記できる。"
+  en: "Write down hidden and explicit, before and after, and list the values, messages and sprites that it depends on."
+- ja: "部品が必要とする値を移植先に知らせる最善の方法は？"
+  en: "What is the best way to tell others which values a component needs?"
+- ja: "変数名を推測してもらう"
+  en: "Let them guess the variable names"
+- ja: "必要な値を引数や依存一覧に明記"
+  en: "Show the values as inputs or in a list of dependencies"
+- ja: "必要なものを利用側が確認できるようにする。"
+  en: "Let the caller see what it needs."
+- ja: "すべての変数を共有する"
+  en: "Share all of the variables"
+- ja: "隠れ単価2→5の前後の暗黙版・明示版を比較し、5を7へ変更する。 最後の明示版の引数を7へ変更して、結果の変化が入力から説明できるか確認。必要な変数と前提を部品仕様に書こう。"
+  en: "Compare the hidden and explicit versions before and after hidden rate goes from 2 to 5. Then change the 5 to 7. Change the input of the last explicit call to 7, and check that the inputs explain the new result. Write the variables it needs and what must be true first in the component's description."
+- ja: "隠れ単価"
+  en: "hidden rate"
+- ja: "暗黙前"
+  en: "hidden before"
+- ja: "暗黙後"
+  en: "hidden after"
+- ja: "明示前"
+  en: "explicit before"
+- ja: "明示後"
+  en: "explicit after"
+- ja: "暗黙得点 %s"
+  en: "hidden score %s"
+- ja: "暗黙結果"
+  en: "hidden result"
+- ja: "[\"個数\"]"
+  en: "[\"count\"]"
+lines:
+  dependency-motivation-1:
+    ja: "別の作品に部品を渡したら、同じ「暗黙得点 3」のはずなのに違う点が出たよ。"
+    en: "I passed a component to another project, and the same \"hidden score 3\" gave a different score."
+  dependency-motivation-2:
+    ja: "その部品は入力にない「隠れ単価」を読んでいる。移植先に同じ変数の意味・初期値があるとは限らない。"
+    en: "That component reads \"hidden rate\", which isn't one of its inputs. The other project may not have a variable with the same meaning and starting value."
+  dependency-feature-1:
+    ja: "ローカル変数でも依存になるんだね。"
+    en: "So a local variable can be a dependency too."
+  dependency-feature-2:
+    ja: "そう。今回は目に見えるよう同一スプライト内で別の処理が変更した状況を再現した。暗黙に読む値や必要なメッセージ、他スプライトを一覧にする。"
+    en: "Yes. To make it easy to see, here another script in the same sprite changes it. List the values that are read out of sight, the messages it needs and the other sprites."
+    figure:
+      alt: {ja: "個数3で呼ぶ部品の比較。隠れ単価を読む部品は、単価が2から5に変わると結果が6から15に変わる。単価2を引数で渡す部品は6のまま。", en: "Two components called with count 3. The one that reads hidden rate goes from 6 to 15 when the rate goes from 2 to 5. The one that gets rate 2 as an input stays at 6."}
+      caption: {ja: "同じ呼び出しで、結果が変わる理由", en: "Why the same call gives a different result"}
+  dependency-practice-1:
+    ja: "呼出しが同じでも隠れ単価が変わると、暗黙版の結果は？"
+    en: "The call is the same, but hidden rate changes. What does the hidden version give?"
+  dependency-practice-2:
+    ja: "初回は上の「変数」を押して、暗黙前6・暗黙後15、明示前後6を確認。二つ目の「隠れ単価を5にする」を7へ。暗黙後21・明示後6か確かめる。"
+    en: "First click \"Variables\" at the top and check hidden before 6, hidden after 15, and 6 for explicit before and after. Change the second \"set hidden rate to 5\" to 7. Check that hidden after is 21 and explicit after is 6."
+  dependency-guide-1-ask:
+    ja: "二つ目の「隠れ単価」の5を7に変えて実行しよう。呼び出しは変えないよ。"
+    en: "Change the 5 of the second \"hidden rate\" to 7 and run it. Don't change the calls."
+  dependency-guide-1-result:
+    ja: "暗黙後だけが21になった。「暗黙得点 3」を見ても、どうして変わったのか分からないね。"
+    en: "Only hidden after is 21 now. Looking at \"hidden score 3\", you can't tell why it changed."
+    figure:
+      alt: {ja: "「隠れ単価を7にする」と、その下の「暗黙得点 3」が赤い枠。暗黙前は6、暗黙後は21、明示前と明示後は6。", en: "\"set hidden rate to 7\" and \"hidden score 3\" below it are in red frames. Hidden before is 6, hidden after is 21, and explicit before and after are 6."}
+      caption: {ja: "隠れた値を変えたとき", en: "When the hidden value is changed"}
+  dependency-guide-2-ask:
+    ja: "5に戻して、今度は最後の明示版の呼び出しで、単価の2を7に変えよう。"
+    en: "Set it back to 5. Now, in the last call of the explicit version, change the rate from 2 to 7."
+  dependency-guide-2-result:
+    ja: "明示後が10になった。3×7は21だけど、上限の10で止まるからだ。理由が全部、呼び出しに書いてあるね。"
+    en: "Explicit after is 10. 3 × 7 is 21, but it stops at the cap of 10. The whole reason is written in the call."
+    figure:
+      alt: {ja: "最後の「得点を計算する 3 7 10」が赤い枠。暗黙後は15、明示前は6、明示後は10。", en: "The last \"calculate score 3 7 10\" is in a red frame. Hidden after is 15, explicit before is 6 and explicit after is 10."}
+      caption: {ja: "引数で渡す値を変えたとき", en: "When a value passed as an input is changed"}
+  dependency-more-1:
+    ja: "明示版は同じ引数なら同じ結果。暗黙版は呼出しから見えない値に左右される。"
+    en: "The explicit version gives the same result for the same inputs. The hidden version depends on a value that you can't see in the call."
+  dependency-more-2:
+    ja: "最後の明示版の引数を7へ変更して、結果の変化が入力から説明できるか確認。必要な変数と前提を部品仕様に書こう。"
+    en: "Change the input of the last explicit call to 7, and check that the inputs explain the new result. Write the variables it needs and what must be true first in the component's description."
+figures:
+  figures/dependency.svg:
+    - ja: "6 のまま"
+      en: "stays 6"
+    - ja: "個数 3"
+      en: "count 3"
+    - ja: "単価 2"
+      en: "rate 2"
+    - ja: "同じ呼び出しで、結果が変わる理由"
+      en: "Why the same call gives a different result"
+    - ja: "呼び出しに見えない値も、部品が頼っている依存"
+      en: "A value you can't see in the call is a dependency too"
+    - ja: "引数で渡す"
+      en: "Passed as input"
+    - ja: "暗黙に読む"
+      en: "Read out of sight"
+    - ja: "部品"
+      en: "Component"
+    - ja: "隠れ単価 2→5"
+      en: "hidden 2→5"

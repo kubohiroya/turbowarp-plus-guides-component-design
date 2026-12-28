@@ -1,19 +1,24 @@
 // SPDX-License-Identifier: MPL-2.0
-// 会話で見せる「操作した後」の図を作る：npm run figures:guide [-- 単元ID ...]
+// 会話で見せる「操作した後」の図を作る：npm run figures:guide [-- 単元ID ... --locale=en]
 //
 // story/guide.json の figure を、実際の Plus Editor で操作して描く。
 //   edit: 変更（set/remove/add） parts・highlight: 写すブロックと赤い枠  do: 操作。snap がステージの一場面。
 // ステージは実行後のVMの値（位置・吹き出し・変数・リスト）から描くので、結果を手で書かない。
+// --locale=en では、訳した作品と英語のエディターから story/locales/en/figures/guide/ に描く。
 // 先に npm i --no-save playwright が要る。PLUS_EDITOR_URL と CHROMIUM で使うものを変えられる。
 import fs from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {unzipSync,zipSync,strToU8} from 'fflate';
 import {readProject,select,edit} from './guide.mjs';
 import {render} from './block-svg.mjs';
+import {resultWords} from './locales.mjs';
+import {localizeProject} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
 const {chromium}=await import('playwright').catch(()=>createRequire(import.meta.url)('playwright'));
 const editor=process.env.PLUS_EDITOR_URL||'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
 const guide=JSON.parse(await fs.readFile('story/guide.json','utf8'));
-const only=new Set(process.argv.slice(2)),out='story/lessons/figures/guide';
+const args=process.argv.slice(2),locale=args.find(a=>a.startsWith('--locale='))?.slice(9);
+const only=new Set(args.filter(a=>!a.startsWith('--'))),out=(locale?'story/locales/'+locale:'story/lessons')+'/figures/guide';
+let t=s=>s;
 await fs.mkdir(out,{recursive:true});
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const wide=s=>[...String(s)].reduce((n,c)=>n+(/[^\x00-\x7f]/.test(c)?1:.6),0);
@@ -64,15 +69,16 @@ function stageSvg({sprites,monitors,label}){
 }
 const browser=await chromium.launch(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{});
 try{
- const page=await browser.newPage({viewport:{width:1700,height:1100},locale:'ja'});
+ const page=await browser.newPage({viewport:{width:1700,height:1100},locale:locale??'ja'});
  let bytes;
  await page.route('https://guide-figure.invalid/**',route=>route.fulfill({body:Buffer.from(bytes),headers:{'access-control-allow-origin':'*'}}));
  for(const [unit,steps] of Object.entries(guide)){
   if(only.size&&!only.has(unit))continue;
+  if(locale){const words=await resultWords(locale,unit);t=s=>words.text(s);t.words=words}
   const {project:path}=JSON.parse(await fs.readFile('story/lessons/'+unit+'.presentation.json','utf8'));
   for(const [i,{figure}] of steps.entries()){
    if(!figure)continue;
-   const name=unit+' '+(i+1),project=await readProject('docs/'+path);
+   const name=unit+' '+(i+1);let project=await readProject('docs/'+path);
    // 選ぶのは変更前の作品で行い、IDで追う。足したブロックは「add の下」として数える。
    const pick=want=>{const {sprite,id}=select(project,want);return {sprite:sprite.name,id}};
    const parts=(figure.parts??[]).map(p=>({...pick(p),count:p.count,script:p.script}));
@@ -80,8 +86,10 @@ try{
    const before=new Set(project.targets.flatMap(t=>Object.keys(t.blocks)));
    edit(project,figure.edit);
    for(const t of project.targets)for(const k of Object.keys(t.blocks))if(!before.has(k))marks.push({sprite:t.name,id:k});
+   // 選び終えてから訳す。ブロックのIDは変わらない。
+   if(locale){project=localizeProject(project,t.words);for(const p of [...parts,...marks])p.sprite=t(p.sprite)}
    const files=unzipSync(await fs.readFile('docs/'+path));files['project.json']=strToU8(JSON.stringify(project));bytes=zipSync(files);
-   const url=new URL(editor);url.searchParams.set('lang','ja');url.searchParams.set('project_url','https://guide-figure.invalid/project.sb3');
+   const url=new URL(editor);url.searchParams.set('lang',locale??'ja');url.searchParams.set('project_url','https://guide-figure.invalid/project.sb3');
    await page.goto(url.href,{waitUntil:'domcontentloaded'});
    const sprite=project.targets.find(t=>!t.isStage).name;
    await page.waitForFunction(n=>window.vm?.editingTarget&&vm.runtime.targets.some(t=>t.getName()===n)&&document.querySelector('.injectionDiv > svg.blocklySvg .blocklyBlockCanvas > .blocklyDraggable'),sprite,{timeout:180000});
@@ -112,7 +120,7 @@ try{
       const [stage,...rest]=vm.runtime.targets;
       return {label,sprites:rest.filter(t=>t.visible).map(t=>{const c=t.getCostumes()[t.currentCostume];return {name:t.getName(),x:t.x,y:t.y,size:t.size,direction:t.direction,style:t.rotationStyle,center:[c.rotationCenterX/(c.bitmapResolution||1),c.rotationCenterY/(c.bitmapResolution||1)],svg:c.asset.decodeText(),say:t.getCustomState('Scratch.looks')?.text}}),
        monitors:monitors.map(m=>{const owner=rest.find(t=>t.getName()===m.sprite)??stage;const v=owner.variables[m.id]??stage.variables[m.id];return {name:v.name,value:v.value}})};
-     },{label:a,monitors:project.monitors.filter(m=>m.visible&&['data_variable','data_listcontents'].includes(m.opcode)).map(m=>({id:m.id,sprite:m.spriteName}))}));
+     },{label:t(a),monitors:project.monitors.filter(m=>m.visible&&['data_variable','data_listcontents'].includes(m.opcode)).map(m=>({id:m.id,sprite:m.spriteName}))}));
     }else throw Error('Unknown '+op);
     if(op!=='snap'&&op!=='wait')await page.waitForTimeout(120);
    }
@@ -127,7 +135,7 @@ try{
    }
    for(const s of shots){const r=stageSvg(s);body+=`<g transform="translate(12,${round(y+4)})">${r.svg}</g>`;y+=r.height+12;w=Math.max(w,512)}
    w=Math.ceil(w);y=Math.ceil(y);
-   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${y}" viewBox="0 0 ${w} ${y}" role="img" aria-label="${esc(figure.alt)}"><title>${esc(figure.title)}</title><rect width="${w}" height="${y}" fill="#f9f9f9"/>${body}</svg>\n`;
+   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${y}" viewBox="0 0 ${w} ${y}" role="img" aria-label="${esc(t(figure.alt))}"><title>${esc(t(figure.title))}</title><rect width="${w}" height="${y}" fill="#f9f9f9"/>${body}</svg>\n`;
    if(/url\(|<style|<script|data:|<image/.test(svg))throw Error(name+': unsupported SVG content');
    await fs.writeFile(`${out}/${unit}-${i+1}.svg`,svg);
    console.log(name,w+'x'+y,JSON.stringify(shots.map(s=>[...s.monitors.map(m=>m.name+'='+m.value),...s.sprites.map(t=>[t.name,Math.round(t.x),Math.round(t.y),t.say].join(' '))])));

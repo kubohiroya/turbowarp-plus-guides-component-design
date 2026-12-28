@@ -3,14 +3,15 @@
   "private": true,
   "scripts": {
     "check:chapter-scroll": "pura-guides check:chapter-scroll --require-multiple",
-    "build": "python3 scripts/build.py && node scripts/guide.mjs && pura-guides prepare && pura-guides build && python3 scripts/glossary.py",
+    "build": "python3 scripts/build.py && node scripts/guide.mjs && pura-guides prepare && pura-guides build && python3 scripts/glossary.py && node scripts/locales.mjs",
+    "check:locales": "pura-guides check:locales",
     "figures:guide": "node scripts/render-guide-figures.mjs",
     "check:variable-panel": "pura-guides check:variable-panel --hint 上の「変数」 --expect-visible 15",
-    "test": "npm run check:variable-panel && python3 scripts/test.py"
+    "test": "npm run check:variable-panel && python3 scripts/test.py && node --test scripts/test-locales.mjs"
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.136",
-    "@kubohiroya/turbowarp-plus-guides-template": "0.10.0"
+    "@kubohiroya/turbowarp-plus-guides-template": "0.13.2"
   },
   "type": "module",
   "engines": {
