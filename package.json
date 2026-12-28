@@ -9,7 +9,7 @@
     "test": "npm run check:variable-panel && python3 scripts/test.py"
   },
   "dependencies": {
-    "@kubohiroya/turbowarp-kamishibai-app": "4.0.125",
+    "@kubohiroya/turbowarp-kamishibai-app": "4.0.136",
     "@kubohiroya/turbowarp-plus-guides-template": "0.10.0"
   },
   "type": "module",
