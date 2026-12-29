@@ -10,7 +10,7 @@
     "test": "npm run check:variable-panel && python3 scripts/test.py && node --test scripts/test-locales.mjs"
   },
   "dependencies": {
-    "@kubohiroya/turbowarp-kamishibai-app": "4.0.139",
+    "@kubohiroya/turbowarp-kamishibai-app": "4.0.140",
     "@kubohiroya/turbowarp-plus-guides-template": "0.13.2"
   },
   "type": "module",
