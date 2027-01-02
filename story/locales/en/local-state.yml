@@ -31,69 +31,69 @@ strings:
   en: "B result"
 lines:
   local-state-motivation-1:
-    ja: "ひとつの得点部品を二度呼ぶと、最初の結果が消えちゃう？"
-    en: "If I call one score component twice, is the first result gone?"
+    ja: "一つの得点部品を二回呼んだら、最初の結果って消えちゃう？ 同じお皿に次のおかずをのせる感じ？"
+    en: "If I call one score component twice, is the first result gone? Like putting the next dish on the same plate?"
   local-state-motivation-2:
-    ja: "マイブロックの出力は同じローカル変数に上書きされる。利用側は必要な値をすぐ別の変数に保存する。"
-    en: "The custom block writes over the same local variable each time. The caller saves the value it needs in another variable right away."
+    ja: "まさにそうです。マイブロックの出力は、同じローカル変数に上書きされます。ですから利用側は、必要な値をすぐ別の変数に保存してください。"
+    en: "That is just how it is. The custom block writes over the same local variable each time. So the caller should save the value it needs in another variable right away."
   local-state-feature-1:
-    ja: "中の「結果」は外のスプライトから直接読めるの？"
-    en: "Can another sprite read the \"result\" inside directly?"
+    ja: "じゃあさ、中の「結果」って、外のスプライトから直接のぞけるの？"
+    en: "So, can another sprite peek at the \"result\" inside directly?"
   local-state-feature-2:
-    ja: "「このスプライトのみ」の変数だから他のスプライトの共有変数ではない。ここでは呼び出すコードも部品のスプライト内に置く。並行して呼ぶ契約ではないよ。このように部品の決めた入口を使う設計をカプセル化という。"
-    en: "It's a variable \"for this sprite only\", so it isn't shared with other sprites. Here the calling code is in the component's sprite, too. The contract doesn't cover calls at the same time. Using a component only through its set entrance like this is called encapsulation."
+    ja: "「このスプライトのみ」の変数なので、他のスプライトとは共有しません。ここでは呼び出すコードも部品のスプライト内に置きます。並行して呼ぶ契約ではありません。このように、部品の決めた入口を使う設計をカプセル化といいます。"
+    en: "It is a variable \"for this sprite only\", so it is not shared with other sprites. Here the calling code is in the component's sprite, too. The contract does not cover calls at the same time. Using a component only through its set entrance like this is called encapsulation."
   local-state-practice-1:
-    ja: "Aの計算の後にBを呼ぶと、「結果」とA結果はどうなる？"
-    en: "If I call B after calculating A, what happens to result and to A result?"
+    ja: "Aの計算の後にBも呼んだら、「結果」とA結果はどうなるの？"
+    en: "If I calculate A and then call B as well, what happens to result and to A result?"
   local-state-practice-2:
-    ja: "実習を開始して上の「変数」を押すと、A結果6、B結果8、結果8。Aの呼出し「3,2,10」の単価を3へ変えて再実行。A結果9、B結果8になるか確認する。"
-    en: "Start the practice and click \"Variables\" at the top: A result is 6, B result is 8 and result is 8. In A's call \"3, 2, 10\", change the rate to 3 and run it again. Check that A result is 9 and B result is 8."
+    ja: "実習を開始して上の「変数」を押すと、A結果6、B結果8、結果8です。Aの呼出し「3,2,10」の単価を3へ変えて再実行し、A結果9、B結果8になるか確認してください。"
+    en: "Start the practice and click \"Variables\" at the top: A result is 6, B result is 8 and result is 8. In A's call \"3, 2, 10\", please change the rate to 3 and run it again. Check that A result is 9 and B result is 8."
   local-state-guide-1-ask:
-    ja: "Aの呼び出しはこれ。単価の2を3に変えて実行しよう。"
-    en: "This is the call for A. Change the 2, the rate, to 3 and run it."
+    ja: "Aの呼び出しはこちらです。単価の2を3に変えて、実行してください。"
+    en: "Here is the call for A. Please change the 2, the rate, to 3 and run it."
   local-state-guide-1-result:
-    ja: "A結果は9、B結果は8。「結果」はBで上書きされて8だけど、Aはその前に保存してあったから残ったよ。"
-    en: "A result is 9 and B result is 8. B wrote 8 over \"result\", but A was saved before that, so it's still there."
+    ja: "A結果は9、B結果は8。「結果」はBに上書きされて8だけど、Aはその前に取っといたから無事！ 先に取り分けるの、大事だね。"
+    en: "A result is 9 and B result is 8. B wrote 8 over \"result\", but I'd put A away before that, so it's safe! Saving your share first matters."
     figure:
       alt: {ja: "「得点を計算する 3 3 10」と、すぐ下の「A結果を結果にする」が赤い枠。A結果は9、B結果は8、結果は8。", en: "\"calculate score 3 3 10\" and \"set A result to result\" just below it are in red frames. A result is 9, B result is 8 and result is 8."}
       caption: {ja: "Aの単価を変えた後", en: "After changing A's rate"}
   local-state-guide-2-ask:
-    ja: "Aを戻して、次はBの個数を2から5に変えてみて。Aの結果も変わるかな？"
-    en: "Set A back, and change B's count from 2 to 5. Does A's result change too?"
+    ja: "上手に取り分けられましたね。Aを戻して、次はBの個数を2から5に変えてください。Aの結果も変わるでしょうか？"
+    en: "You saved it nicely. Now please set A back, and change B's count from 2 to 5. Does A's result change too?"
   local-state-guide-2-result:
-    ja: "Bは5×4が上限で止まって10、Aは6のまま。別々に保存したから、影響しないんだ。"
-    en: "For B, 5 × 4 stopped at the cap, 10, and A is still 6. They're saved separately, so one doesn't affect the other."
+    ja: "Bは5×4が上限で止まって10。Aは6のまんまだ。別々に取っといたから、とばっちりなし！"
+    en: "For B, 5 × 4 stopped at the cap, 10. A is still 6. They're saved separately, so A wasn't dragged into it!"
     figure:
       alt: {ja: "「得点を計算する 5 4 10」が赤い枠。A結果は6、B結果は10、結果は10。", en: "\"calculate score 5 4 10\" is in a red frame. A result is 6, B result is 10 and result is 10."}
       caption: {ja: "Bの個数を変えた後", en: "After changing B's count"}
   local-state-more-1:
-    ja: "Bの呼出し後の結果は8。でもA結果は9のままだ。結果を保存する役目は利用側なんだ。"
-    en: "After the call for B, result is 8. But A result is still 9. Saving the result is the caller's job."
+    ja: "さっきBを呼んだ後、結果は8でも、A結果は9のままだったもんね。取っとくのは部品じゃなくて、使うぼくの仕事なのか。めんどくさいけど、やるよ。"
+    en: "Right, after the call for B, result was 8 but A result was still 9. So saving isn't the component's job. It's mine, because I'm the one using it. It's a pain, but I'll do it."
     figure:
       alt: {ja: "Aを呼ぶと部品の結果は9になり、利用側がA結果に保存する。続けてBを呼ぶと結果は8に上書きされるが、A結果は9のまま残り、B結果に8を保存する。", en: "Calling A makes the component's result 9, and the caller saves it in A result. Then calling B writes 8 over the result, but A result is still 9, and 8 is saved in B result."}
       caption: {ja: "次に呼ぶ前に、結果を保存する", en: "Save the result before the next call"}
   local-state-more-2:
-    ja: "Bを追加したのにAの結果が変わらない理由を、引数・内部変数・利用側の保存変数に分けて説明しよう。"
-    en: "Adding B doesn't change A's result. Explain why, using the inputs, the variables inside and the variables where the caller saves."
+    ja: "よろしくお願いします。では、Bを追加したのにAの結果が変わらない理由を、引数・内部変数・利用側の保存変数に分けて説明してみましょう。"
+    en: "Thank you. Now, adding B does not change A's result. Please explain why, using the inputs, the variables inside and the variables where the caller saves."
 figures:
   figures/local-state.svg:
-    - ja: "Aを呼ぶ (3, 3, 10)"
-      en: "Call A (3, 3, 10)"
-    - ja: "A結果 9"
-      en: "A result 9"
-    - ja: "Bを呼ぶ (2, 4, 10)"
-      en: "Call B (2, 4, 10)"
-    - ja: "B結果 8"
-      en: "B result 8"
-    - ja: "「結果」は一つしかない。Aの値は保存した側に残る"
-      en: "There is only one result. A's value stays where it was saved"
-    - ja: "上書き"
-      en: "replace"
-    - ja: "保存"
-      en: "save"
-    - ja: "利用側の変数"
-      en: "Caller's variables"
-    - ja: "次に呼ぶ前に、結果を保存する"
-      en: "Save the result before the next call"
-    - ja: "部品の「結果」"
-      en: "Component's result"
+  - ja: "Aを呼ぶ (3, 3, 10)"
+    en: "Call A (3, 3, 10)"
+  - ja: "A結果 9"
+    en: "A result 9"
+  - ja: "Bを呼ぶ (2, 4, 10)"
+    en: "Call B (2, 4, 10)"
+  - ja: "B結果 8"
+    en: "B result 8"
+  - ja: "「結果」は一つしかない。Aの値は保存した側に残る"
+    en: "There is only one result. A's value stays where it was saved"
+  - ja: "上書き"
+    en: "replace"
+  - ja: "保存"
+    en: "save"
+  - ja: "利用側の変数"
+    en: "Caller's variables"
+  - ja: "次に呼ぶ前に、結果を保存する"
+    en: "Save the result before the next call"
+  - ja: "部品の「結果」"
+    en: "Component's result"

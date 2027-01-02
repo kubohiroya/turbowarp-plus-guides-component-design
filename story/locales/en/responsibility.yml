@@ -41,71 +41,76 @@ strings:
   en: "[\"prefix\", \"points\"]"
 lines:
   responsibility-motivation-1:
-    ja: "星を集めた点を計算して、画面に「得点: 6」と表示したい。ひとつのブロックに全部入れる？"
-    en: "I want to work out the points for the stars and show \"Points: 6\" on the screen. Do I put it all in one block?"
+    ja: "星の点を計算して、画面に「得点: 6」って出したい。一つのブロックに全部入れちゃえばいいよね？ 幕の内弁当みたいに。"
+    en: "I want to work out the points for the stars and show \"Points: 6\" on the screen. I can just put it all in one block, right? Like a lunch box with everything in it."
   responsibility-motivation-2:
-    ja: "計算部品には点を求める仕事、表示部品には文字列を組み立てる仕事を任せよう。"
-    en: "Give the job of working out the points to a calculation component, and the job of putting the text together to a display component."
+    ja: "豪華ですね。でも、計算部品には点を求める仕事、表示部品には文字列を組み立てる仕事を、それぞれ任せましょう。"
+    en: "That sounds grand. But let us give the job of working out the points to a calculation component, and the job of putting the text together to a display component."
   responsibility-feature-1:
-    ja: "どちらも得点を扱うのに、分ける理由は？"
-    en: "Both of them handle the score. Why separate them?"
+    ja: "どっちも得点を扱うのに、なんでわざわざ分けるの？ 二つ作るの、めんどくさいよ。"
+    en: "They both handle the score. Why go to the trouble of separating them? Making two is a pain."
   responsibility-feature-2:
-    ja: "責務が異なるから。表示する言葉を変えても計算規則は変えない。計算の結果を表示側に渡す。"
-    en: ["Because their ", {"span": {"text": "responsibilities", "style": "keyword"}}, " differ. Changing the words on the screen doesn't change the rule for the points. The result of the calculation is passed to the display side."]
+    ja: "それは責務が異なるからです。表示する言葉を変えても、計算規則は変えません。計算の結果を、表示側に渡してあげましょう。"
+    en:
+    - "That is because their "
+    - span:
+        text: responsibilities
+        style: keyword
+    - " differ. Changing the words on the screen does not change the rule for the points. We pass the result of the calculation to the display side."
     figure:
       alt: {ja: "個数3を計算部品に渡すと得点6になり、その値を表示部品に渡す。計算は点数の決まり、表示は見せ方が変わったときに直す。", en: "Passing 3 to the calculation component gives a score of 6, and that value is passed to the display component. You change the calculation when the rule for points changes, and the display when the look changes."}
       caption: {ja: "計算と表示は、変わる理由が違う", en: "Calculating and showing change for different reasons"}
   responsibility-practice-1:
-    ja: "表示を「得点: 」から「Score: 」に変えたら、得点も変わる？"
-    en: "If I change what's shown from \"Points:\" to \"Score:\", does the score change too?"
+    ja: "じゃあ、表示を「得点: 」から「Score: 」に変えたら、得点も変わっちゃう？"
+    en: "So if I change what's shown from \"Points:\" to \"Score:\", does the score change too?"
   responsibility-practice-2:
-    ja: "実習を開始し、上の「変数」を押して「得点」「表示」を確認。緑旗からの呼出し（会話付きでは実習スタート受信）の「表示する」の接頭語を「Score: 」に変更し再実行。"
-    en: "Start the practice, click \"Variables\" at the top and check score and display. In the script that starts with \"when I receive Start practice\" (the green flag in the practice-only project), change the prefix of \"show\" to \"Score: \" and run it again."
+    ja: "実習を開始し、上の「変数」を押して「得点」「表示」を確認してください。次に、緑旗からの呼出し（会話付きでは実習スタート受信）にある「表示する」の接頭語を「Score: 」に変更し、再実行しましょう。"
+    en: "Please start the practice, click \"Variables\" at the top and check score and display. Next, in the script that starts with \"when I receive Start practice\" (the green flag in the practice-only project), change the prefix of \"show\" to \"Score: \" and run it again."
   responsibility-guide-1-ask:
-    ja: "表示の言葉を変えるのはここ。「得点: 」を「Score: 」に変えて実行しよう。"
-    en: "The words on the screen are changed here. Change \"Points: \" to \"Score: \" and run it."
+    ja: "表示の言葉を変える場所はこちらです。「得点: 」を「Score: 」に変えて、実行してください。"
+    en: "The words on the screen are changed here. Please change \"Points: \" to \"Score: \" and run it."
   responsibility-guide-1-result:
-    ja: "表示は「Score: 6」に変わって、得点は6のまま。計算する部品には触らなかったよ。"
-    en: "The display is now \"Score: 6\", and score is still 6. We never touched the component that calculates."
+    ja: "表示は「Score: 6」に変わって、得点は6のまま。計算する部品は触ってないのに、ちゃんと動いてる！"
+    en: "The display is now \"Score: 6\", and score is still 6. I never touched the component that calculates, and it still works!"
     figure:
       alt: {ja: "「表示する」の接頭語が「Score: 」に変わっている。得点は6、表示は「Score: 6」。", en: "The prefix of \"show\" is now \"Score: \". Score is 6 and display is \"Score: 6\"."}
       caption: {ja: "表示だけを変えた後", en: "After changing only the display"}
   responsibility-guide-2-ask:
-    ja: "今度は計算の決まりを変えよう。直すのは「計算する」の定義の、この2だけ。4に変えてね。"
-    en: "Now let's change the rule for the points. You only change this 2, in the definition of \"calculate\". Make it 4."
+    ja: "今度は計算の決まりを変えましょう。直すのは「計算する」の定義の、この2だけです。4に変えてください。"
+    en: "Now let us change the rule for the points. You only need to change this 2, in the definition of \"calculate\". Please make it 4."
   responsibility-guide-2-result:
-    ja: "得点も表示も12になった。表示する部品は直していないのに、正しい点が出たね。"
-    en: "Score and display both show 12. We didn't change the display component, but the points it shows are right."
+    ja: "得点も表示も12になった。表示する部品は直してないのに、正しい点が出てる。分けたほうが、直すの一か所で楽じゃん！"
+    en: "Score and display both show 12. I didn't change the display component, but the points it shows are right. Keeping them apart means less to fix!"
     figure:
       alt: {ja: "「計算する」の定義が×4に変わっている。得点は12、表示は「得点: 12」。", en: "The definition of \"calculate\" now has × 4. Score is 12 and display is \"Points: 12\"."}
       caption: {ja: "計算だけを変えた後", en: "After changing only the calculation"}
   responsibility-more-1:
-    ja: "3個で得点6はそのまま、表示だけScore: 6になったね。"
-    en: "With 3 stars the score was still 6, and only the display became \"Score: 6\"."
+    ja: "さっきは3個で得点6のまま、表示だけScore: 6になったもんね。言葉だけ変えたいときも、こわがらなくていいんだ。"
+    en: "And before, with 3 stars the score stayed 6, and only the display became \"Score: 6\". So I don't have to worry when I just want to change the words."
   responsibility-more-2:
-    ja: "次は計算する部品の×2を×4へ。表示のコードを変更せず得点12を表示できるか確かめよう。"
-    en: "Next, change × 2 to × 4 in the component that calculates. See if it shows a score of 12 without any change to the display code."
+    ja: "分けた効果が出ましたね。仕上げに、計算する部品の×2を×4へ変え、表示のコードを変更せず得点12を表示できるか、もう一度確かめてください。"
+    en: "Separating them has paid off. To finish, please change × 2 to × 4 in the component that calculates, and check once more that it shows a score of 12 without any change to the display code."
 figures:
   figures/responsibility.svg:
-    - ja: "「得点: 」＋点"
-      en: "\"Points: \" + points"
-    - ja: "二つの間で渡すのは「得点」の値だけ"
-      en: "Only the value of score passes between them"
-    - ja: "個数 × 2"
-      en: "count × 2"
-    - ja: "個数"
-      en: "count"
-    - ja: "変わったら直す"
-      en: "changes"
-    - ja: "得点 6"
-      en: "score 6"
-    - ja: "点数の決まりが"
-      en: "Edit if the rule"
-    - ja: "表示する"
-      en: "show"
-    - ja: "見せ方が"
-      en: "Edit if the look"
-    - ja: "計算する"
-      en: "calculate"
-    - ja: "計算と表示は、変わる理由が違う"
-      en: "They change for different reasons"
+  - ja: "「得点: 」＋点"
+    en: "\"Points: \" + points"
+  - ja: "二つの間で渡すのは「得点」の値だけ"
+    en: "Only the value of score passes between them"
+  - ja: "個数 × 2"
+    en: "count × 2"
+  - ja: "個数"
+    en: "count"
+  - ja: "変わったら直す"
+    en: "changes"
+  - ja: "得点 6"
+    en: "score 6"
+  - ja: "点数の決まりが"
+    en: "Edit if the rule"
+  - ja: "表示する"
+    en: "show"
+  - ja: "見せ方が"
+    en: "Edit if the look"
+  - ja: "計算する"
+    en: "calculate"
+  - ja: "計算と表示は、変わる理由が違う"
+    en: "They change for different reasons"

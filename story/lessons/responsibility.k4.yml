@@ -91,7 +91,7 @@
       },
       {
         "Moko.say": {
-          "text": "星を集めた点を計算して、画面に「得点: 6」と表示したい。ひとつのブロックに全部入れる？",
+          "text": "星の点を計算して、画面に「得点: 6」って出したい。一つのブロックに全部入れちゃえばいいよね？ 幕の内弁当みたいに。",
           "waitFor": "advance",
           "anchor": "responsibility-motivation-1",
           "styles": [
@@ -101,7 +101,7 @@
       },
       {
         "Pura.say": {
-          "text": "計算部品には点を求める仕事、表示部品には文字列を組み立てる仕事を任せよう。",
+          "text": "豪華ですね。でも、計算部品には点を求める仕事、表示部品には文字列を組み立てる仕事を、それぞれ任せましょう。",
           "waitFor": "advance",
           "anchor": "responsibility-motivation-2",
           "styles": [
@@ -165,7 +165,7 @@
       },
       {
         "Moko.say": {
-          "text": "どちらも得点を扱うのに、分ける理由は？",
+          "text": "どっちも得点を扱うのに、なんでわざわざ分けるの？ 二つ作るの、めんどくさいよ。",
           "waitFor": "advance",
           "anchor": "responsibility-feature-1",
           "styles": [
@@ -176,14 +176,14 @@
       {
         "Pura.say": {
           "text": [
-            "",
+            "それは",
             {
               "span": {
                 "text": "責務",
                 "style": "keyword"
               }
             },
-            "が異なるから。表示する言葉を変えても計算規則は変えない。計算の結果を表示側に渡す。"
+            "が異なるからです。表示する言葉を変えても、計算規則は変えません。計算の結果を、表示側に渡してあげましょう。"
           ],
           "waitFor": "advance",
           "anchor": "responsibility-feature-2",
@@ -253,7 +253,7 @@
       },
       {
         "Moko.say": {
-          "text": "表示を「得点: 」から「Score: 」に変えたら、得点も変わる？",
+          "text": "じゃあ、表示を「得点: 」から「Score: 」に変えたら、得点も変わっちゃう？",
           "waitFor": "advance",
           "anchor": "responsibility-practice-1",
           "styles": [
@@ -263,7 +263,7 @@
       },
       {
         "Pura.say": {
-          "text": "実習を開始し、上の「変数」を押して「得点」「表示」を確認。緑旗からの呼出し（会話付きでは実習スタート受信）の「表示する」の接頭語を「Score: 」に変更し再実行。",
+          "text": "実習を開始し、上の「変数」を押して「得点」「表示」を確認してください。次に、緑旗からの呼出し（会話付きでは実習スタート受信）にある「表示する」の接頭語を「Score: 」に変更し、再実行しましょう。",
           "waitFor": "advance",
           "anchor": "responsibility-practice-2",
           "styles": [
@@ -276,7 +276,7 @@
       },
       {
         "Pura.say": {
-          "text": "表示の言葉を変えるのはここ。「得点: 」を「Score: 」に変えて実行しよう。",
+          "text": "表示の言葉を変える場所はこちらです。「得点: 」を「Score: 」に変えて、実行してください。",
           "waitFor": "advance",
           "anchor": "responsibility-guide-1-ask",
           "styles": [
@@ -290,7 +290,7 @@
       },
       {
         "Moko.say": {
-          "text": "表示は「Score: 6」に変わって、得点は6のまま。計算する部品には触らなかったよ。",
+          "text": "表示は「Score: 6」に変わって、得点は6のまま。計算する部品は触ってないのに、ちゃんと動いてる！",
           "waitFor": "advance",
           "anchor": "responsibility-guide-1-result",
           "styles": [
@@ -305,7 +305,7 @@
       },
       {
         "Pura.say": {
-          "text": "今度は計算の決まりを変えよう。直すのは「計算する」の定義の、この2だけ。4に変えてね。",
+          "text": "今度は計算の決まりを変えましょう。直すのは「計算する」の定義の、この2だけです。4に変えてください。",
           "waitFor": "advance",
           "anchor": "responsibility-guide-2-ask",
           "styles": [
@@ -319,7 +319,7 @@
       },
       {
         "Moko.say": {
-          "text": "得点も表示も12になった。表示する部品は直していないのに、正しい点が出たね。",
+          "text": "得点も表示も12になった。表示する部品は直してないのに、正しい点が出てる。分けたほうが、直すの一か所で楽じゃん！",
           "waitFor": "advance",
           "anchor": "responsibility-guide-2-result",
           "styles": [
@@ -388,7 +388,7 @@
       },
       {
         "Moko.say": {
-          "text": "3個で得点6はそのまま、表示だけScore: 6になったね。",
+          "text": "さっきは3個で得点6のまま、表示だけScore: 6になったもんね。言葉だけ変えたいときも、こわがらなくていいんだ。",
           "waitFor": "advance",
           "anchor": "responsibility-more-1",
           "styles": [
@@ -398,7 +398,7 @@
       },
       {
         "Pura.say": {
-          "text": "次は計算する部品の×2を×4へ。表示のコードを変更せず得点12を表示できるか確かめよう。",
+          "text": "分けた効果が出ましたね。仕上げに、計算する部品の×2を×4へ変え、表示のコードを変更せず得点12を表示できるか、もう一度確かめてください。",
           "waitFor": "advance",
           "anchor": "responsibility-more-2",
           "styles": [

@@ -27,56 +27,56 @@ strings:
   en: "Open the sprite3 and the blank project from the download page, load the score component and call it with 2, 3, 10. Open the star game and the quiz SB3s separately, and write down the results. If you can use the first part of the Git course, save before and after the change and look at the difference. The shared version of the component is called v1."
 lines:
   transfer-motivation-1:
-    ja: "得点部品を別の作品で使いたい。全部の作品をコピーするしかない？"
-    en: "I want to use the score component in another project. Do I have to copy the whole project?"
+    ja: "得点部品を別の作品でも使いたいんだけど、作品を丸ごとコピーするしかない？ 卵一個ほしいだけなのに、冷蔵庫ごと運ぶみたい。"
+    en: "I want to use the score component in another project. Do I have to copy the whole project? It's like moving the whole fridge when I just want one egg."
   transfer-motivation-2:
-    ja: "部品のスプライトだけをsprite3で渡せる。契約を保つ本体と利用側の呼出しコードを分けよう。"
-    en: "You can pass on just the component's sprite, as a sprite3. Keep the component, which holds the contract, apart from the caller's code."
+    ja: "部品のスプライトだけを、sprite3で渡せますよ。念のため、契約を保つ本体と、利用側の呼出しコードを分けておきましょう。"
+    en: "You can pass on just the component's sprite, as a sprite3. To be safe, let us keep the component, which holds the contract, apart from the caller's code."
   transfer-feature-1:
-    ja: "マイブロックはスプライトごとだよね。別スプライトから直接呼べるの？"
-    en: "Custom blocks belong to one sprite, right? Can I call one directly from another sprite?"
+    ja: "あれ、でもマイブロックってスプライトごとだよね。別のスプライトから直接呼べるの？"
+    en: "Wait, custom blocks belong to one sprite, right? Can I call one directly from another sprite?"
   transfer-feature-2:
-    ja: "直接は呼べない。読み込んだ得点部品スプライトの中に、利用側の呼出しコードを追加する方式だよ。標準機能だけで行う。これが部品の移植だよ。"
-    en: "Not directly. You add the calling code inside the score component sprite that you loaded. It works with standard features only. This is called moving a component."
+    ja: "直接は呼べません。読み込んだ得点部品スプライトの中に、利用側の呼出しコードを追加する方式です。標準機能だけでできます。これが部品の移植です。"
+    en: "No, you cannot call it directly. You add the calling code inside the score component sprite that you loaded. It works with standard features only. This is called moving a component."
     figure:
       alt: {ja: "得点部品スプライトをsprite3で新しい作品へ渡し、読み込んだスプライトの中に緑の旗からの呼び出しを追加する。定義ブロックは同じスプライトからだけ呼べる。", en: "The score component sprite goes to a new project as a sprite3, and a call from the green flag is added inside the loaded sprite. Definition blocks can be called only from the same sprite."}
       caption: {ja: "部品のスプライトごと、別の作品へ", en: "The whole component sprite goes to another project"}
   transfer-practice-1:
-    ja: "部品だけのsprite3に、星集めやクイズの呼出しコードまで必要？"
-    en: "The sprite3 is only the component. Does it need the calling code of the star game or the quiz?"
+    ja: "部品だけのsprite3に、星集めとかクイズの呼出しコードも入れとかなきゃダメ？"
+    en: "The sprite3 is only the component. Do I have to put in the calling code of the star game or the quiz as well?"
   transfer-practice-2:
-    ja: "実習を実行し、上の「変数」を押して結果6・OKを確認してから、配布ページへ。空の作品を開き、得点部品sprite3をスプライトのアップロードで追加。得点部品内に緑旗→得点を計算する(2,3,10)をつなぎ結果と状態を表示する。"
-    en: "Run the practice, click \"Variables\" at the top and check result 6 and OK. Then go to the download page. Open the blank project, and add the score component sprite3 by uploading a sprite. Inside the score component, join the green flag and calculate score (2,3,10), and show result and status."
+    ja: "実習を実行し、上の「変数」を押して結果6・OKを確認してから、配布ページへ進みます。空の作品を開き、得点部品sprite3をスプライトのアップロードで追加してください。得点部品内に緑旗→得点を計算する(2,3,10)をつなぎ、結果と状態を表示しましょう。"
+    en: "Run the practice, click \"Variables\" at the top and check result 6 and OK. Then go to the download page. Please open the blank project, and add the score component sprite3 by uploading a sprite. Inside the score component, join the green flag and calculate score (2,3,10), and show result and status."
   transfer-guide-1-ask:
-    ja: "渡す前に、上限もきちんと働くか試そう。個数を2から4に変えてね。"
-    en: "Before you pass it on, test that the cap works too. Change count from 2 to 4."
+    ja: "渡す前に、上限もきちんと働くか試しましょう。個数を2から4に変えてください。"
+    en: "Before you pass it on, let us test that the cap works too. Please change count from 2 to 4."
   transfer-guide-1-result:
-    ja: "4×3は12だけど、結果は10でOK。移した先でも、2なら6、4なら10になるか確かめればいいね。"
-    en: "4 × 3 is 12, but the result is 10 and it's OK. After moving it, I can check that 2 gives 6 and 4 gives 10."
+    ja: "4×3は12だけど、結果は10でOK。上限も元気！ 引っこした先でも、2なら6、4なら10になるか見ればいいね。"
+    en: "4 × 3 is 12, but the result is 10 and it's OK. The cap is alive and well! After the move, I can check that 2 gives 6 and 4 gives 10."
     figure:
       alt: {ja: "「個数を4にする」が赤い枠。結果は10、状態はOK。", en: "\"set count to 4\" is in a red frame. The result is 10 and the status is OK."}
       caption: {ja: "移す前に確かめた値", en: "Values checked before the move"}
   transfer-more-1:
-    ja: "新しい作品に移植しても結果6・OKになったよ。星集めはSpace、クイズはA/Bキーで、同じ契約を呼ぶ完成例も確かめよう。"
-    en: "In the new project, too, the result is 6 and OK. I'll also check the finished examples that call the same contract: Space for the star game, and the A and B keys for the quiz."
+    ja: "新しい作品でも結果6・OKになったよ！ 星集めはSpace、クイズはA/Bキー。同じ契約を呼んでる完成例も、ちゃんと動かして見とくね。"
+    en: "In the new project, too, the result is 6 and OK! Space for the star game, and the A and B keys for the quiz. I'll run the finished examples that call the same contract, too."
   transfer-more-2:
-    ja: "星集めとクイズのSB3を別々に開き、結果を記録。Git前編を使えるなら変更前後を保存して差分を確認する。部品の配布版はv1として識別する。"
-    en: "Open the star game and the quiz SB3s separately, and write down the results. If you can use the first part of the Git course, save before and after the change and look at the difference. The shared version of the component is called v1."
+    ja: "はい、星集めとクイズのSB3を別々に開き、結果を記録してください。Git前編を使えるなら、変更前後を保存して差分を確認しましょう。部品の配布版は、v1として識別します。"
+    en: "Yes, please open the star game and the quiz SB3s separately, and write down the results. If you can use the first part of the Git course, save before and after the change and look at the difference. The shared version of the component is called v1."
 figures:
   figures/transfer.svg:
-    - ja: "元の作品"
-      en: "First project"
-    - ja: "呼び出しを追加"
-      en: "Add a call"
-    - ja: "定義と変数"
-      en: "Definition, variables"
-    - ja: "定義ブロックは、同じスプライトの中からだけ呼べる"
-      en: "A definition can be called only from the same sprite"
-    - ja: "得点部品スプライト"
-      en: "Score component"
-    - ja: "新しい作品"
-      en: "New project"
-    - ja: "緑の旗 → (2,3,10)"
-      en: "Flag → (2,3,10)"
-    - ja: "部品のスプライトごと、別の作品へ"
-      en: "The whole component sprite goes to another project"
+  - ja: "元の作品"
+    en: "First project"
+  - ja: "呼び出しを追加"
+    en: "Add a call"
+  - ja: "定義と変数"
+    en: "Definition, variables"
+  - ja: "定義ブロックは、同じスプライトの中からだけ呼べる"
+    en: "A definition can be called only from the same sprite"
+  - ja: "得点部品スプライト"
+    en: "Score component"
+  - ja: "新しい作品"
+    en: "New project"
+  - ja: "緑の旗 → (2,3,10)"
+    en: "Flag → (2,3,10)"
+  - ja: "部品のスプライトごと、別の作品へ"
+    en: "The whole component sprite goes to another project"

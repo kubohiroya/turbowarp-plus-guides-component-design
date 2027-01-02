@@ -31,58 +31,58 @@ strings:
   en: "quiz result"
 lines:
   two-clients-motivation-1:
-    ja: "星の実習では4個×3点で上限10、クイズは2問×3点で6点。部品の変更を一方でしか試さないと？"
-    en: "The star game is 4 × 3 points with a cap of 10. The quiz is 2 questions × 3 points, 6 points. What if I test a change to the component with only one of them?"
+    ja: "星は4個×3点で上限10、クイズは2問×3点で6点。部品を変えたとき、試すの片方だけじゃダメ？ 両方はめんどくさくて。"
+    en: "The stars are 4 × 3 points with a cap of 10, and the quiz is 2 questions × 3 points, 6 points. When I change the component, can't I test just one? Both is such a pain."
   two-clients-motivation-2:
-    ja: "もう一方の要求が壊れるかもしれない。星とクイズの期待値、ゼロ、不正入力を一度に回帰テストする。"
-    en: "You might break what the other one needs. Run a regression test of the expected values for the stars and the quiz, zero and a wrong input, all at once."
+    ja: "もう一方の要求が、壊れるかもしれません。でもご安心ください。星とクイズの期待値、ゼロ、不正入力を、一度に回帰テストできます。"
+    en: "You might break what the other one needs. But please do not worry. You can run a regression test of the expected values for the stars and the quiz, zero and a wrong input, all at once."
   two-clients-feature-1:
-    ja: "片方で問題がなくても変更の影響は違うんだ。"
-    en: "So even if one has no problem, the change can affect the other in a different way."
+    ja: "同じ部品なのに、片方は平気で、もう片方だけこわれるなんてことあるの？"
+    en: "It's the same component. Can one be fine while only the other one breaks?"
   two-clients-feature-2:
-    ja: "上限を適用する箇所を壊すと星ケースは失敗してもクイズは成功し得る。部品と利用側の双方でテストする。"
-    en: "If you break the part that applies the cap, the star test can fail while the quiz still passes. Test both the component and its callers."
+    ja: "あります。たとえば上限を適用する箇所を壊すと、星ケースは失敗しても、クイズは成功し得ます。だから部品と利用側の双方でテストしましょう。"
+    en: "It can. For example, if you break the part that applies the cap, the star test can fail while the quiz still passes. So please test both the component and its callers."
   two-clients-practice-1:
-    ja: "上限の実装を意図的に壊すと、どの利用例のテストが失敗する？"
-    en: "If I break the cap on purpose, which caller's test fails?"
+    ja: "じゃあ、上限のとこをわざとこわしたら、どっちのテストが失敗するの？ ちょっとわくわくする。"
+    en: "So if I break the cap on purpose, which one's test fails? This is kind of exciting."
   two-clients-practice-2:
-    ja: "上の「変数」を押して成功4・失敗0を確認。得点部品の定義で積が上限を超えたときの「結果を上限にする」を、結果をそのままにするよう変更。星結果12・問結果6と失敗1を確認して復元。"
-    en: "Click \"Variables\" at the top and check pass 4, fail 0. In the definition of the score component, when the product is over the cap, change \"set result to cap\" so that the result stays as it is. Check star result 12, quiz result 6 and fail 1, then set it back."
+    ja: "上の「変数」を押して成功4・失敗0を確認してください。得点部品の定義で、積が上限を超えたときの「結果を上限にする」を、結果をそのままにするよう変更します。星結果12・問結果6と失敗1を確認したら、必ず復元しましょう。"
+    en: "Please click \"Variables\" at the top and check pass 4, fail 0. In the definition of the score component, when the product is over the cap, change \"set result to cap\" so that the result stays as it is. Check star result 12, quiz result 6 and fail 1, then be sure to set it back."
   two-clients-guide-1-ask:
-    ja: "壊すのはここ。上限で止める「もし」の中の「結果を上限にする」を外して実行しよう。"
-    en: "Break it here. Inside the \"if\" that stops at the cap, take out \"set result to cap\" and run it."
+    ja: "壊す場所はこちらです。上限で止める「もし」の中の「結果を上限にする」を外して、実行してください。"
+    en: "Here is the place to break. Inside the \"if\" that stops at the cap, please take out \"set result to cap\" and run it."
   two-clients-guide-1-result:
-    ja: "星結果は12になって、失敗が1件。問結果は6のままだ。クイズだけ試していたら、壊れたことに気づけなかったね。"
-    en: "Star result is 12, and there is 1 fail. Quiz result is still 6. If I had tested only the quiz, I wouldn't have noticed that it broke."
+    ja: "星結果が12になって、失敗が1件。でも問結果は6のまんまだ。クイズだけ試してたら、こわれたの気づけなかったよ！"
+    en: "Star result is 12, and there is 1 fail. But quiz result is still 6. If I'd tested only the quiz, I wouldn't have noticed that it broke!"
     figure:
       alt: {ja: "「もし 結果＞上限 なら」の中が空になっている。星結果は12、問結果は6、成功は3、失敗は1。", en: "The inside of \"if result > cap then\" is empty. Star result is 12, quiz result is 6, pass is 3 and fail is 1."}
       caption: {ja: "上限の処理を外した場合", en: "When the cap is taken out"}
   two-clients-more-1:
-    ja: "星は壊れたけどクイズは変わらなかった。4件のテストで壊れた箇所を早く見つけられた。"
-    en: "The stars broke, but the quiz didn't change. With 4 tests we quickly found what was broken."
+    ja: "星はこわれて、クイズは平気だった。4件のテストがすぐ教えてくれたから、ゲームを全部遊ばなくてすんだね。"
+    en: "The stars broke, and the quiz was fine. The 4 tests told me right away, so I didn't have to play through the whole games."
     figure:
       alt: {ja: "部品の上限の処理を壊した例。星集めは期待10に対して12になり失敗するが、クイズは積6が上限に届かないので成功する。", en: "The cap in the component is broken. The star game gets 12 instead of the expected 10 and fails. The quiz passes, because its product, 6, doesn't reach the cap."}
       caption: {ja: "片方だけ試すと、壊れたことを見逃す", en: "Test only one, and you miss what broke"}
   two-clients-more-2:
-    ja: "同じ部品で上限ちょうどのテストも追加し、全部を実行する。実際の星・クイズ作品での検証は第14単元でも行う。"
-    en: "Add a test exactly at the cap with the same component, and run them all. In unit 14 you also test it in the real star and quiz projects."
+    ja: "テストは頼れる味方ですね。つい語りたくなりますが、こらえて次へ。同じ部品で上限ちょうどのテストも追加し、全部を実行してください。実際の星・クイズ作品での検証は、第14単元でも行いますよ。"
+    en: "Tests are good friends. I would love to say more, but I will hold back. Please add a test exactly at the cap with the same component, and run them all. In unit 14 you also test it in the real star and quiz projects."
 figures:
   figures/two-clients.svg:
-    - ja: "クイズ 2×3、上限10"
-      en: "Quiz 2×3, cap 10"
-    - ja: "上限の処理を壊す"
-      en: "Cap is broken"
-    - ja: "使う側をすべて試して、初めて影響が分かる"
-      en: "Test every caller, and only then you see the effect"
-    - ja: "失敗：上限を超えた"
-      en: "Fail: over the cap"
-    - ja: "成功：上限に届かない"
-      en: "Pass: below the cap"
-    - ja: "星集め 4×3、上限10"
-      en: "Stars 4×3, cap 10"
-    - ja: "期待 10 ／ 実際 12"
-      en: "expected 10 / actual 12"
-    - ja: "期待 6 ／ 実際 6"
-      en: "expected 6 / actual 6"
-    - ja: "片方だけ試すと、壊れたことを見逃す"
-      en: "Test only one, and you miss what broke"
+  - ja: "クイズ 2×3、上限10"
+    en: "Quiz 2×3, cap 10"
+  - ja: "上限の処理を壊す"
+    en: "Cap is broken"
+  - ja: "使う側をすべて試して、初めて影響が分かる"
+    en: "Test every caller, and only then you see the effect"
+  - ja: "失敗：上限を超えた"
+    en: "Fail: over the cap"
+  - ja: "成功：上限に届かない"
+    en: "Pass: below the cap"
+  - ja: "星集め 4×3、上限10"
+    en: "Stars 4×3, cap 10"
+  - ja: "期待 10 ／ 実際 12"
+    en: "expected 10 / actual 12"
+  - ja: "期待 6 ／ 実際 6"
+    en: "expected 6 / actual 6"
+  - ja: "片方だけ試すと、壊れたことを見逃す"
+    en: "Test only one, and you miss what broke"

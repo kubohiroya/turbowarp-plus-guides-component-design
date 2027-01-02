@@ -21,73 +21,78 @@ strings:
   en: "Run it with count 4, rate 3 and cap 10. Change cap to 15 and run it again. Try count 0 and cap 0 separately, too. Does it need to change anything besides \"result\" and \"status\"? Write the contract in one sentence."
 lines:
   contract-motivation-1:
-    ja: "星集めとクイズで得点を計算したい。名前が「計算」だけだと何を渡すのか分からない。"
-    en: "I want to work out points for a star game and a quiz. If the name is just \"calculate\", I can't tell what to pass."
+    ja: "星集めとクイズで得点を計算したいんだ。でも名前が「計算」だけだと、何を渡すのか分かんない。「料理」としか書いてないメニューみたい。"
+    en: "I want to work out points for a star game and a quiz. But if the name is just \"calculate\", I can't tell what to pass. It's like a menu that only says \"food\"."
   contract-motivation-2:
-    ja: "「得点を計算する (個数) (単価) (上限)」と名前を付けよう。今回の入力は0〜100の整数と約束する。"
-    en: "Let's name it \"calculate score (count) (rate) (cap)\". The rate is the points for each one, and the cap is the most points you can get. For now we promise that the inputs are whole numbers from 0 to 100."
+    ja: "では「得点を計算する (個数) (単価) (上限)」と名付けましょう。名前だけで渡すものが分かります。今回の入力は0〜100の整数、と約束してください。"
+    en: "Then let us name it \"calculate score (count) (rate) (cap)\". The rate is the points for each one, and the cap is the most points you can get. The name tells you what to pass. For now, please promise that the inputs are whole numbers from 0 to 100."
   contract-feature-1:
-    ja: "Scratchのマイブロックは結果をレポーターブロックとして返せないよね。"
-    en: "Scratch custom blocks can't return a result like a reporter block, can they?"
+    ja: "あれ、でもScratchのマイブロックって、結果をレポーターブロックとして返せないよね。答えはどこで受け取るの？"
+    en: "Wait, Scratch custom blocks can't return a result like a reporter block, can they? So where do I pick up the answer?"
   contract-feature-2:
-    ja: "そう。スプライトだけの変数「結果」「状態」に書く約束にするよ。今回は正しい入力だけを使い、入力検証は第11単元で足す。関数講座の知識を部品の契約に応用しよう。"
-    en: ["Right. We promise to write it to the variables \"result\" and \"status\", for this sprite only. For now we use only correct inputs. We'll add input checks in unit 11. Use what you learned about functions for the component's ", {"span": {"text": "contract", "style": "keyword"}}, "."]
+    ja: "よくご存じですね。そこで、スプライトだけの変数「結果」「状態」に書く約束にします。今回は正しい入力だけを使い、入力検証は第11単元で足しましょう。関数講座の知識を、部品の契約に応用するんです。"
+    en:
+    - "You know it well. So we promise to write it to the variables \"result\" and \"status\", for this sprite only. For now we use only correct inputs, and we will add input checks in unit 11. Here you use what you learned about functions for the component's "
+    - span:
+        text: contract
+        style: keyword
+    - .
     figure:
       alt: {ja: "部品「得点を計算する」の約束。個数・単価・上限を0から100の整数で渡すと、結果と状態がスプライトの変数に書かれ、利用側がそれを読む。", en: "The promise of the component \"calculate score\". Pass count, rate and cap as whole numbers from 0 to 100, and result and status are written to variables of the sprite, where the caller reads them."}
       caption: {ja: "入れるものと、返るものを決める", en: "Decide what goes in and what comes back"}
   contract-practice-1:
-    ja: "個数4、単価3、上限10なら、結果は12か10か？"
-    en: "With count 4, rate 3 and cap 10, is the result 12 or 10?"
+    ja: "個数4、単価3、上限10だと、結果は12？ それとも10？"
+    en: "With count 4, rate 3 and cap 10, is the result 12? Or 10?"
   contract-practice-2:
-    ja: "実習を開始。結果10・状態OKを予想したら、上の「変数」を押して確かめよう。「上限を10にする」の10を15に置換して再実行。定義を変更せず結果12になるか見る。"
-    en: "Start the practice. Predict result 10 and status OK, then click \"Variables\" at the top to check. Change the 10 in \"set cap to 10\" to 15 and run it again. See if the result is 12 without changing the definition."
+    ja: "結果10・状態OKと予想したら、実習を開始し、上の「変数」を押して確かめてください。次に「上限を10にする」の10を15に置換して再実行します。定義を変更せず、結果が12になるか見ましょう。"
+    en: "Please predict result 10 and status OK, then start the practice and click \"Variables\" at the top to check. Next, change the 10 in \"set cap to 10\" to 15 and run it again. See if the result is 12 without changing the definition."
   contract-guide-1-ask:
-    ja: "上限をここで10から15に変えよう。部品の定義には触らないよ。"
-    en: "Change cap here, from 10 to 15. Don't touch the definition of the component."
+    ja: "上限は、ここで10から15に変えてください。念のため、部品の定義には触らないでくださいね。"
+    en: "Please change cap here, from 10 to 15. To be safe, please do not touch the definition of the component."
   contract-guide-1-result:
-    ja: "結果は12。4×3がそのまま出た。入力を変えるだけで、部品の中は知らなくても使えるね。"
-    en: "The result is 12. 4 × 3 came out as it is. I only changed the input. I can use the component without knowing what's inside."
+    ja: "結果は12。4×3がそのまま出た！ 入力を変えただけで、部品の中は見てないよ。中を知らなくても使えるの、いいね。"
+    en: "The result is 12. 4 × 3 came out as it is! I only changed the input, and never looked inside. I like that I can use it without knowing what's in there."
     figure:
       alt: {ja: "「上限を15にする」が赤い枠。結果は12、状態はOK。", en: "\"set cap to 15\" is in a red frame. The result is 12 and the status is OK."}
       caption: {ja: "上限を15に変えた後", en: "After changing cap to 15"}
   contract-guide-2-ask:
-    ja: "上限を10に戻して、個数を0にしてみよう。計算できなかったのかどうか、どこを見れば分かる？"
-    en: "Set cap back to 10, and make count 0. Where do you look to tell whether the calculation failed?"
+    ja: "次は上限を10に戻して、個数を0にしてみましょう。計算できなかったのかどうか、どこを見れば分かるでしょうか？"
+    en: "Next, please set cap back to 10 and make count 0. Where do you look to tell whether the calculation failed?"
   contract-guide-2-result:
-    ja: "結果は0でも、状態はOK。正しく計算した0点だと分かる。結果と状態は、いつも一緒に見るんだね。"
-    en: "The result is 0, but the status is OK. So it's a real 0 points, worked out correctly. Always look at the result and the status together."
+    ja: "結果は0だけど、状態はOK。ってことは、ちゃんと計算した0点なんだ。結果だけ見て「こわれた！」って言うとこだった。いつも状態も一緒に見るね。"
+    en: "The result is 0, but the status is OK. So it's a real 0 points, worked out correctly. I nearly looked at the result alone and shouted \"It's broken!\" I'll always look at the status too."
     figure:
       alt: {ja: "「個数を0にする」が赤い枠。結果は0、状態はOK。", en: "\"set count to 0\" is in a red frame. The result is 0 and the status is OK."}
       caption: {ja: "0個のとき", en: "With 0 items"}
   contract-more-1:
-    ja: "上限10なら10、15なら12。入力と結果が見えるから、他の人も同じ呼出しを書けるね。"
-    en: "With cap 10 it's 10, and with 15 it's 12. The inputs and the result are easy to see, so anyone can write the same call."
+    ja: "上限10なら10、15なら12。入れるものと出てくるものが見えてるから、ぼくじゃない人でも同じ呼出しを書けるね。代わりに書いてもらおうかな。"
+    en: "With cap 10 it's 10, and with 15 it's 12. You can see what goes in and what comes out, so other people can write the same call too. Maybe somebody can write it for me."
   contract-more-2:
-    ja: "個数0・上限0も別々に試す。「結果」「状態」以外を書き換える必要があるか、契約を一文で記録しよう。"
-    en: "Try count 0 and cap 0 separately, too. Does it need to change anything besides \"result\" and \"status\"? Write the contract in one sentence."
+    ja: "ふふ、まずはご自分でどうぞ。個数0・上限0も別々に試してください。「結果」「状態」以外を書き換える必要があるかどうか、契約を一文で記録しましょう。"
+    en: "Please try it yourself first. Test count 0 and cap 0 separately, too. Does it need to change anything besides \"result\" and \"status\"? Please write the contract in one sentence."
 figures:
   figures/contract.svg:
-    - ja: "0〜100の整数"
-      en: "0 to 100, whole"
-    - ja: "スプライトの変数へ書く"
-      en: "Written to variables"
-    - ja: "上限"
-      en: "cap"
-    - ja: "中の作り方を知らなくても、この約束だけで使える"
-      en: "You can use it with this promise, without knowing what's inside"
-    - ja: "個数"
-      en: "count"
-    - ja: "入れるものと、返るものを決める"
-      en: "Decide what goes in and what comes back"
-    - ja: "利用側が読む"
-      en: "The caller reads"
-    - ja: "単価"
-      en: "rate"
-    - ja: "得点を計算する"
-      en: "calculate score"
-    - ja: "状態"
-      en: "status"
-    - ja: "積を上限までにする"
-      en: "product, up to cap"
-    - ja: "結果"
-      en: "result"
+  - ja: "0〜100の整数"
+    en: "0 to 100, whole"
+  - ja: "スプライトの変数へ書く"
+    en: "Written to variables"
+  - ja: "上限"
+    en: "cap"
+  - ja: "中の作り方を知らなくても、この約束だけで使える"
+    en: "You can use it with this promise, without knowing what's inside"
+  - ja: "個数"
+    en: "count"
+  - ja: "入れるものと、返るものを決める"
+    en: "Decide what goes in and what comes back"
+  - ja: "利用側が読む"
+    en: "The caller reads"
+  - ja: "単価"
+    en: "rate"
+  - ja: "得点を計算する"
+    en: "calculate score"
+  - ja: "状態"
+    en: "status"
+  - ja: "積を上限までにする"
+    en: "product, up to cap"
+  - ja: "結果"
+    en: "result"

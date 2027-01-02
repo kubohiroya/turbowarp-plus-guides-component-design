@@ -41,69 +41,69 @@ strings:
   en: "[\"count\"]"
 lines:
   parameter-motivation-1:
-    ja: "星3個は6点、クイズ2問は6点にしたい。でも固定単価2の部品は両方に使えるかな？"
-    en: "I want 6 points for 3 stars, and 6 points for 2 quiz questions. Can both use a component with a fixed rate of 2?"
+    ja: "星3個は6点、クイズ2問も6点にしたいんだ。固定単価2の部品、そのまま両方に使えるかな？ 作り直したくないなあ。"
+    en: "I want 6 points for 3 stars, and 6 points for 2 quiz questions. Can both use the component with a fixed rate of 2 as it is? I don't feel like making another."
   parameter-motivation-2:
-    ja: "二つの具体的な利用側を見ると、変える必要があるのは単価だと分かる。上限も今回の契約に含めよう。"
-    en: "Look at two real callers, and you see that only the rate has to change. We'll put the cap in the contract, too."
+    ja: "二つの具体的な利用側を見比べると、変える必要があるのは単価だと分かります。上限も、今回の契約に含めておきましょう。"
+    en: "When you compare two real callers, you see that only the rate has to change. Let us put the cap in the contract, too."
   parameter-feature-1:
-    ja: "全部の設定を引数にしたらもっと再利用できる？"
-    en: "If I make every setting an input, can it be reused even more?"
+    ja: "じゃあ、設定を全部引数にしちゃえば、もっと使い回せるじゃん。全部のせ！"
+    en: "Then if I make every setting an input, I can reuse it even more. One with everything on it!"
   parameter-feature-2:
-    ja: "必要な違いだけを引数にする。今回の共通責務は個数×単価を上限までにすること。背景色や音は関係ない。必要な値の違いを引数にすることをパラメータ化という。"
-    en: "Make only the differences you need into inputs. The shared job here is count × rate, up to the cap. The background color and the sounds have nothing to do with it. Making a needed difference into an input is called parameterization."
+    ja: "全部のせではなく、必要な違いだけを引数にしましょう。今回の共通責務は、個数×単価を上限までにすることです。背景色や音は関係ありません。このように、必要な値の違いを引数にすることをパラメータ化といいます。"
+    en: "Not everything, please. Make only the differences you need into inputs. The shared job here is count × rate, up to the cap. The background color and the sounds have nothing to do with it. Making a needed difference into an input like this is called parameterization."
     figure:
       alt: {ja: "星集めは3、2、10、クイズは2、3、10を同じ部品に渡し、どちらも6点を得る。違う値だけを引数にする。", en: "The star game passes 3, 2, 10 and the quiz passes 2, 3, 10 to the same component, and both get 6 points. Only the values that differ are inputs."}
       caption: {ja: "違うところだけを、引数で渡す", en: "Pass only what differs, as inputs"}
   parameter-practice-1:
-    ja: "星1個2点、クイズ1問3点なら、固定単価2でクイズ2問の得点は合う？"
-    en: "A star is 2 points and a quiz question is 3. With a fixed rate of 2, is the score for 2 questions right?"
+    ja: "星1個は2点、クイズ1問は3点。固定単価2のままで、クイズ2問の得点って合うの？"
+    en: "A star is 2 points and a quiz question is 3. If the rate stays fixed at 2, is the score for 2 questions right?"
   parameter-practice-2:
-    ja: "実習を開始して上の「変数」を押すと、星固定6・問固定4、星部品6・問部品6。最後の呼出しの単価3を4へ変えると、問部品だけ8になるか確かめる。"
-    en: "Start the practice and click \"Variables\" at the top: star fixed 6, quiz fixed 4, star component 6 and quiz component 6. Change the rate 3 to 4 in the last call, and check that only quiz component becomes 8."
+    ja: "実習を開始して上の「変数」を押すと、星固定6・問固定4、星部品6・問部品6です。最後の呼出しの単価3を4へ変えて、問部品だけが8になるか確かめてください。"
+    en: "Start the practice and click \"Variables\" at the top: star fixed 6, quiz fixed 4, star component 6 and quiz component 6. Please change the rate 3 to 4 in the last call, and check that only quiz component becomes 8."
   parameter-guide-1-ask:
-    ja: "クイズの単価はここ。最後の呼び出しの3を4に変えて実行しよう。"
-    en: "The quiz's rate is here. Change the 3 in the last call to 4 and run it."
+    ja: "クイズの単価はこちらです。最後の呼び出しの3を4に変えて、実行してください。"
+    en: "The quiz's rate is here. Please change the 3 in the last call to 4 and run it."
   parameter-guide-1-result:
-    ja: "問部品だけが8になって、星部品は6のまま。違いを引数で渡しているから、星には影響しないね。"
-    en: "Only quiz component is 8, and star component is still 6. The difference is passed as an input, so it doesn't affect the stars."
+    ja: "問部品だけ8になって、星部品は6のまま。違うとこを引数で渡してるから、星には関係ないんだね。"
+    en: "Only quiz component is 8, and star component is still 6. The part that differs is passed as an input, so it's nothing to do with the stars."
     figure:
       alt: {ja: "最後の「得点を計算する 2 4 10」が赤い枠。星部品は6、問部品は8。", en: "The last \"calculate score 2 4 10\" is in a red frame. Star component is 6 and quiz component is 8."}
       caption: {ja: "クイズの単価を変えた後", en: "After changing the quiz's rate"}
   parameter-guide-2-ask:
-    ja: "では、固定のほうはどうだろう。クイズを1問3点にしようと、「固定得点」の定義のこの2を3に変えたら？"
-    en: "What about the fixed one? To give 3 points for each question, what if you change this 2 to 3 in the definition of \"fixed score\"?"
+    ja: "では、固定のほうはどうでしょう。クイズを1問3点にするつもりで、「固定得点」の定義にあるこの2を、3に変えてみてください。"
+    en: "What about the fixed one? To give 3 points for each question, please try changing this 2 to 3 in the definition of \"fixed score\"."
   parameter-guide-2-result:
-    ja: "問固定は6に直ったのに、星固定まで9に変わっちゃった！ 決まりを中に書き込むと、使う側を分けられないんだ。"
-    en: "Quiz fixed is now 6, which is right, but star fixed became 9 too! If the rule is written inside, you can't have a different one for each caller."
+    ja: "問固定は6に直った！ ……けど、星固定まで9になってる！ 決まりを中に書き込むと、使う側ごとに変えられないんだ。"
+    en: "Quiz fixed is now 6. Fixed! ...But star fixed became 9 too! If the rule is written inside, you can't have a different one for each caller."
     figure:
       alt: {ja: "「固定得点」の定義が×3に変わっている。星固定は9、問固定は6。", en: "The definition of \"fixed score\" now has × 3. Star fixed is 9 and quiz fixed is 6."}
       caption: {ja: "定義の単価を直接変えた場合", en: "When the rate in the definition is changed"}
   parameter-more-1:
-    ja: "同じ部品でクイズの要望を変えられた。星のルールには影響しない。"
-    en: "The same component could meet the quiz's wish, and the rule for the stars wasn't affected."
+    ja: "同じ部品のまま、クイズのお願いだけ聞けたよ。星のルールはそのまんま。ソースだけ別にかける感じだね。"
+    en: "I could do what the quiz wanted with the same component, and the stars' rule stayed the same. It's like putting a different sauce on each plate."
   parameter-more-2:
-    ja: "星の上限を5にしたい。利用側の引数だけを変えて確認し、部品に設定を増やさない理由を説明する。"
-    en: "Now you want a cap of 5 for the stars. Change only the caller's input to check it, and explain why the component needs no new setting."
+    ja: "おいしそうな理解ですね。では、星の上限を5にしたいときは？ 利用側の引数だけを変えて確認し、部品に設定を増やさない理由を説明してみてください。"
+    en: "That is a tasty way to put it. Now, what if you want a cap of 5 for the stars? Please change only the caller's input to check it, and explain why the component needs no new setting."
 figures:
   figures/parameter.svg:
-    - ja: "2問 × 3点"
-      en: "2 × 3 points"
-    - ja: "3個 × 2点"
-      en: "3 × 2 points"
-    - ja: "6点"
-      en: "6 points"
-    - ja: "クイズ"
-      en: "Quiz"
-    - ja: "上限までにする"
-      en: "up to the cap"
-    - ja: "個数×単価を"
-      en: "count × rate,"
-    - ja: "共通の部品"
-      en: "Shared"
-    - ja: "星集め"
-      en: "Stars"
-    - ja: "背景色や音は、得点の仕事と関係ないので渡さない"
-      en: "Don't pass colors or sounds: they aren't part of scoring"
-    - ja: "違うところだけを、引数で渡す"
-      en: "Pass only what differs, as inputs"
+  - ja: "2問 × 3点"
+    en: "2 × 3 points"
+  - ja: "3個 × 2点"
+    en: "3 × 2 points"
+  - ja: "6点"
+    en: "6 points"
+  - ja: "クイズ"
+    en: "Quiz"
+  - ja: "上限までにする"
+    en: "up to the cap"
+  - ja: "個数×単価を"
+    en: "count × rate,"
+  - ja: "共通の部品"
+    en: "Shared"
+  - ja: "星集め"
+    en: "Stars"
+  - ja: "背景色や音は、得点の仕事と関係ないので渡さない"
+    en: "Don't pass colors or sounds: they aren't part of scoring"
+  - ja: "違うところだけを、引数で渡す"
+    en: "Pass only what differs, as inputs"
