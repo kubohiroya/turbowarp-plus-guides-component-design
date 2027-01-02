@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.140",
-    "@kubohiroya/turbowarp-plus-guides-template": "0.13.2"
+    "@kubohiroya/turbowarp-plus-guides-template": "0.15.0"
   },
   "type": "module",
   "engines": {
