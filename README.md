@@ -75,7 +75,7 @@
 
 ## 編集・検証・公開
 
-Node 24、Python 3.12。guides-template（版は package.json を参照） と kamishibai-app 4.0.136、
+Node 24、Python 3.12。guides-template と kamishibai-app（版はどちらも package.json を参照）、
 ベース作品のハッシュを固定。公開時に生成するのでランタイムやSB3をGitに重複保存しない。
 
 ```sh
