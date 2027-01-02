@@ -27,57 +27,57 @@ strings:
   en: "Predict result and status for count −1, 0, 100, 101 and 2.5, then run them. Keep count at 3, and try rate −1 and cap −1 separately. The caller shows NG, so you can tell it from 0 points with OK."
 lines:
   invalid-input-motivation-1:
-    ja: "個数を−1にすると得点が負になってしまう。どうしたら？"
-    en: "With a count of −1 the score is negative. What can I do?"
+    ja: "個数を−1にしたら、得点がマイナスになっちゃった。星を集めて減るって、なんで？ どうしたらいいの？"
+    en: "I made count −1, and the score went negative. Why do I lose points for collecting stars? What can I do?"
   invalid-input-motivation-2:
-    ja: "入力条件を守れない場合も結果を決めよう。3入力は0〜100の整数。範囲外または小数は結果0・状態NGにする。"
-    en: "Decide the result for inputs that break the conditions, too. The 3 inputs are whole numbers from 0 to 100. Outside that, or for a decimal, result is 0 and status is NG."
+    ja: "入力条件を守れない場合の結果も、決めておきましょう。3入力は0〜100の整数です。範囲外または小数なら、結果0・状態NGにします。"
+    en: "Let us decide the result for inputs that break the conditions, too. The 3 inputs are whole numbers from 0 to 100. Outside that, or for a decimal, result is 0 and status is NG."
   invalid-input-feature-1:
-    ja: "結果0だけなら、正しい0点とエラーを区別できないね。"
-    en: "With only a result of 0, I can't tell a real 0 points from an error."
+    ja: "結果が0って出ただけだと、ほんとの0点なのかエラーなのか、分かんなくない？"
+    en: "If all I see is a result of 0, how do I know whether it's a real 0 points or an error?"
   invalid-input-feature-2:
-    ja: "状態OK/NGを併せて確認する。Scratchの数値変換があるため、この教材では数値として入力した値を扱う。任意の文字列を検証できるとは約束しないよ。これを境界条件の確認と呼ぶよ。"
-    en: "Look at status, OK or NG, as well. Scratch converts values to numbers, so this lesson uses values typed as numbers. We don't promise to check any text at all. This is called checking the boundary conditions."
+    ja: "よい疑問です。そこで状態OK/NGも併せて確認します。Scratchには数値変換があるため、この教材では数値として入力した値を扱い、任意の文字列を検証できるとは約束しません。これを境界条件の確認と呼びます。"
+    en: "That is a good question. So please look at status, OK or NG, as well. Scratch converts values to numbers, so this lesson uses values typed as numbers, and we do not promise to check any text at all. This is called checking the boundary conditions."
   invalid-input-practice-1:
-    ja: "負の個数、0、100、101、小数2.5はそれぞれOKかNGか？"
-    en: "For a negative count, 0, 100, 101 and the decimal 2.5, is each one OK or NG?"
+    ja: "じゃあ、マイナスの個数、0、100、101、小数2.5。それぞれOKかな、NGかな？"
+    en: "So, a negative count, 0, 100, 101 and the decimal 2.5. Is each one OK or NG?"
   invalid-input-practice-2:
-    ja: "初期値−1で実行し、上の「変数」を押して結果0・状態NGを確認。個数の初期値を0、100、101、2.5、3の順で変え、毎回再実行。単価3・上限10を維持する。"
-    en: "Run it with −1, the starting value, and click \"Variables\" at the top to check result 0 and status NG. Change the starting value of count to 0, 100, 101, 2.5 and 3 in that order, and run it each time. Keep rate 3 and cap 10."
+    ja: "初期値−1で実行し、上の「変数」を押して結果0・状態NGを確認してください。次に、個数の初期値を0、100、101、2.5、3の順で変え、毎回再実行します。単価3・上限10はそのままにしましょう。"
+    en: "Please run it with −1, the starting value, and click \"Variables\" at the top to check result 0 and status NG. Next, change the starting value of count to 0, 100, 101, 2.5 and 3 in that order, and run it each time. Keep rate 3 and cap 10."
   invalid-input-guide-1-ask:
-    ja: "最初の-1では、結果0でNGだったね。ここを0に変えて実行しよう。"
-    en: "With −1 at the start, the result was 0 and the status was NG. Change it here to 0 and run it."
+    ja: "最初の-1では、結果0でNGでしたね。では、ここを0に変えて実行してください。"
+    en: "With -1 at the start, the result was 0 and the status was NG. Now please change it here to 0 and run it."
   invalid-input-guide-1-result:
-    ja: "結果は同じ0なのに、今度はOK。結果だけ見ていたら、-1のときと区別できないよ。"
-    en: "The result is 0 again, but this time it's OK. If I looked only at the result, I couldn't tell it from −1."
+    ja: "結果はおんなじ0なのに、今度はOKだ。結果だけ見てたら、-1のときと区別つかないね。あぶない、あぶない。"
+    en: "The result is 0 again, but this time it's OK. If I'd looked only at the result, I couldn't tell it from -1. That was close."
     figure:
       alt: {ja: "「個数を0にする」が赤い枠。結果は0、状態はOK。", en: "\"set count to 0\" is in a red frame. The result is 0 and the status is OK."}
       caption: {ja: "0個のとき", en: "With 0 items"}
   invalid-input-guide-2-ask:
-    ja: "次は範囲のすぐ外。101にしてみよう。その後で100とも比べてね。"
-    en: "Next, just outside the range. Make it 101, and then compare it with 100."
+    ja: "次は範囲のすぐ外を試しましょう。境目は間違いが隠れやすくて、調べるほどおもしろく……おっと、101にしてください。その後で、100とも比べてくださいね。"
+    en: "Next, let us try just outside the range. Mistakes like to hide at the edges, and the more you look, the more... oh, excuse me. Please make it 101, and then compare it with 100."
   invalid-input-guide-2-result:
-    ja: "101は結果0でNG。100なら結果10でOKだったよ。境目の両側を試すと、決めた範囲どおりか確かめられるね。"
-    en: "For 101 the result is 0 and it's NG. For 100 the result was 10 and it was OK. Trying both sides of the edge shows whether it follows the range we decided."
+    ja: "101は結果0でNG。100なら結果10でOKだった。たった1違うだけなのに！ 境目の両側を試すと、決めた範囲どおりか分かるんだ。"
+    en: "For 101 the result is 0 and it's NG. For 100 the result was 10 and it was OK. Just 1 apart! Trying both sides of the edge shows whether it follows the range we decided."
     figure:
       alt: {ja: "「個数を101にする」が赤い枠。結果は0、状態はNG。", en: "\"set count to 101\" is in a red frame. The result is 0 and the status is NG."}
       caption: {ja: "範囲をひとつ超えたとき", en: "Just one over the range"}
   invalid-input-more-1:
-    ja: "0はOK、100は結果10・OK、101と2.5はNG、3は結果9・OK。NGでは前の点を残さないね。"
-    en: "0 is OK, 100 gives 10 and OK, 101 and 2.5 are NG, and 3 gives 9 and OK. When it's NG, it doesn't leave the old score."
+    ja: "全部やったよ。0はOK、100は結果10でOK、101と2.5はNG、3は結果9でOK。NGのとき、前の点が残ってないのもえらい。"
+    en: "I did them all. 0 is OK, 100 gives 10 and OK, 101 and 2.5 are NG, and 3 gives 9 and OK. And when it's NG, the old score isn't left there. Good job, component."
     figure:
       alt: {ja: "個数の範囲を示す数直線。0と100はOK、−1と101は範囲外でNG、2.5は整数ではないのでNG。結果が0でも、状態がOKなら0点、NGなら入力の誤り。", en: "A number line of the range for count. 0 and 100 are OK, −1 and 101 are out of range and NG, and 2.5 is NG because it isn't a whole number. If the result is 0, OK means a real 0 points and NG means a wrong input."}
       caption: {ja: "使える入力の範囲と、端の値", en: "The range of inputs, and the values at its ends"}
   invalid-input-more-2:
-    ja: "個数3のまま単価−1、上限−1を別々に試す。利用側はNGを表示し、0点のOKと区別しよう。"
-    en: "Keep count at 3, and try rate −1 and cap −1 separately. The caller shows NG, so you can tell it from 0 points with OK."
+    ja: "ていねいに確かめましたね。続けて、個数3のまま単価−1、上限−1を別々に試しましょう。利用側ではNGを表示し、0点のOKと区別してください。"
+    en: "You checked that carefully. Next, please keep count at 3, and try rate −1 and cap −1 separately. In the caller, please show NG, so that it is different from 0 points with OK."
 figures:
   figures/invalid-input.svg:
-    - ja: "0 で NG → 入力の誤り"
-      en: "0 and NG → wrong input"
-    - ja: "0 で OK → 本当の0点"
-      en: "0 and OK → a real 0 points"
-    - ja: "0〜100の整数は OK"
-      en: "Whole numbers 0 to 100 are OK"
-    - ja: "使える入力の範囲と、端の値"
-      en: "The range of inputs, and its ends"
+  - ja: "0 で NG → 入力の誤り"
+    en: "0 and NG → wrong input"
+  - ja: "0 で OK → 本当の0点"
+    en: "0 and OK → a real 0 points"
+  - ja: "0〜100の整数は OK"
+    en: "Whole numbers 0 to 100 are OK"
+  - ja: "使える入力の範囲と、端の値"
+    en: "The range of inputs, and its ends"
